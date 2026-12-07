@@ -495,7 +495,7 @@ class DERReplayBuffer:
         )
         ids_cpu = input_ids.detach().to("cpu", dtype=torch.int32)
         mask_cpu = attention_mask.detach().to("cpu", dtype=torch.uint8)
-        vals_cpu = top_vals.detach().to("cpu", dtype=torch.float16)
+        vals_cpu = top_vals.clamp(-100.0, 100.0).detach().to("cpu", dtype=torch.float16)
         idx_cpu = top_idx.detach().to("cpu", dtype=torch.int32)
 
         for i in range(ids_cpu.size(0)):

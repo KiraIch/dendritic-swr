@@ -164,8 +164,14 @@ def build_fineweb_edu_stream(
             {
                 "task_id": item["task_id"],
                 "domain": item["domain"],
-                "train": TaskDataset(item["train_ids"], item["train_mask"]),
-                "eval": TaskDataset(item["eval_ids"], item["eval_mask"]),
+                "train": TaskDataset(
+                    item["train_ids"].to(dtype=torch.long),
+                    item["train_mask"].to(dtype=torch.long),
+                ),
+                "eval": TaskDataset(
+                    item["eval_ids"].to(dtype=torch.long),
+                    item["eval_mask"].to(dtype=torch.long),
+                ),
             }
             for item in cached
         ]
@@ -270,42 +276,42 @@ HIGH_SHIFT_SPECS: list[dict[str, Any]] = [
         "dataset": "iamtarun/python_code_instructions_18k_alpaca",
         "config": None,
         "split": "train",
-        "formatter": lambda r: f"Instruction:\n{r.get('instruction', '')}\n\nInput:\n{r.get('input', '')}\n\nOutput:\n{r.get('output', '')}",
+        "formatter": lambda r: f"Instruction:\n{r.get('instruction') or ''}\n\nInput:\n{r.get('input') or ''}\n\nOutput:\n{r.get('output') or ''}",
     },
     {
         "domain": "gsm8k_math",
         "dataset": "openai/gsm8k",
         "config": "main",
         "split": "train",
-        "formatter": lambda r: f"Question: {r.get('question', '')}\nAnswer: {r.get('answer', '')}",
+        "formatter": lambda r: f"Question: {r.get('question') or ''}\nAnswer: {r.get('answer') or ''}",
     },
     {
         "domain": "pubmed_medical",
         "dataset": "qiaojin/PubMedQA",
         "config": "pqa_artificial",
         "split": "train",
-        "formatter": lambda r: f"Question: {r.get('question', '')}\nAnalysis: {r.get('long_answer', '')}",
+        "formatter": lambda r: f"Question: {r.get('question') or ''}\nAnalysis: {r.get('long_answer') or ''}",
     },
     {
         "domain": "finance_alpaca",
         "dataset": "gbharti/finance-alpaca",
         "config": None,
         "split": "train",
-        "formatter": lambda r: f"Instruction: {r.get('instruction', '')}\nResponse: {r.get('output', '')}",
+        "formatter": lambda r: f"Instruction: {r.get('instruction') or ''}\nResponse: {r.get('output') or ''}",
     },
     {
         "domain": "japanese_wiki",
         "dataset": "wikimedia/wikipedia",
         "config": "20231101.ja",
         "split": "train",
-        "formatter": lambda r: str(r.get("text", "")),
+        "formatter": lambda r: str(r.get("text") or ""),
     },
     {
         "domain": "german_wiki",
         "dataset": "wikimedia/wikipedia",
         "config": "20231101.de",
         "split": "train",
-        "formatter": lambda r: str(r.get("text", "")),
+        "formatter": lambda r: str(r.get("text") or ""),
     },
 ]
 
@@ -334,8 +340,14 @@ def build_high_shift_stream(
             {
                 "task_id": item["task_id"],
                 "domain": item["domain"],
-                "train": TaskDataset(item["train_ids"], item["train_mask"]),
-                "eval": TaskDataset(item["eval_ids"], item["eval_mask"]),
+                "train": TaskDataset(
+                    item["train_ids"].to(dtype=torch.long),
+                    item["train_mask"].to(dtype=torch.long),
+                ),
+                "eval": TaskDataset(
+                    item["eval_ids"].to(dtype=torch.long),
+                    item["eval_mask"].to(dtype=torch.long),
+                ),
             }
             for item in cached
         ]

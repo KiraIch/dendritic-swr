@@ -185,7 +185,36 @@ def main() -> None:
         for l, b in zip(m_test.dendritic_layers, before_usage):
             assert torch.allclose(l.branch_usage, b), "teacher_mode mutated branch_usage!"
 
-        print("SMOKE TEST PASSED: full run + auto-resume + eval.py + all 11 new methods + #8 unit test verified.")
+        # 6. Regression test: cached int32/uint8 datasets MUST reload as torch.long
+        from src.data.stream_dataset import build_fineweb_edu_stream
+
+        cache_dir = tmp_root / "cache_test"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        torch.save(
+            [
+                {
+                    "task_id": 0,
+                    "domain": "physics_astronomy",
+                    "train_ids": torch.randint(0, 64, (4, 16), dtype=torch.int32),
+                    "train_mask": torch.ones((4, 16), dtype=torch.uint8),
+                    "eval_ids": torch.randint(0, 64, (2, 16), dtype=torch.int32),
+                    "eval_mask": torch.ones((2, 16), dtype=torch.uint8),
+                }
+            ],
+            cache_dir / "fineweb_1domains_6_16_s42.pt",
+        )
+        loaded_tasks = build_fineweb_edu_stream(
+            tokenizer=None,
+            cache_dir=cache_dir,
+            num_tasks=1,
+            samples_per_task=6,
+            seq_len=16,
+            seed=42,
+        )
+        assert loaded_tasks[0]["train"][0]["input_ids"].dtype == torch.long
+        assert loaded_tasks[0]["eval"][0]["attention_mask"].dtype == torch.long
+
+        print("SMOKE TEST PASSED: full run + auto-resume + eval.py + all 11 new methods + #8 & cache-dtype tests verified.")
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
 

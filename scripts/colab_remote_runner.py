@@ -71,39 +71,47 @@ def do_run() -> None:
         f"[Runner] Starting method={METHOD} | model={MODEL_NAME} | benchmark={BENCHMARK} | seed={SEED}",
         flush=True,
     )
-    run_cmd(
-        [
-            sys.executable,
-            "-u",
-            "train.py",
-            "--method",
-            METHOD,
-            "--benchmark",
-            BENCHMARK,
-            "--model_name",
-            MODEL_NAME,
-            "--checkpoint_dir",
-            str(CKPT_DIR),
-            "--local_mode",
-            "--num_tasks",
-            "6",
-            "--samples_per_task",
-            SAMPLES_PER_TASK,
-            "--save_steps",
-            "200",
-            "--sleep_steps",
-            "50",
-            "--batch_size",
-            BATCH_SIZE,
-            "--grad_accum",
-            GRAD_ACCUM,
-            "--seq_len",
-            "256",
-            "--seed",
-            SEED,
-        ],
-        cwd=WORK_DIR,
-    )
+    try:
+        run_cmd(
+            [
+                sys.executable,
+                "-u",
+                "train.py",
+                "--method",
+                METHOD,
+                "--benchmark",
+                BENCHMARK,
+                "--model_name",
+                MODEL_NAME,
+                "--checkpoint_dir",
+                str(CKPT_DIR),
+                "--local_mode",
+                "--num_tasks",
+                "6",
+                "--samples_per_task",
+                SAMPLES_PER_TASK,
+                "--save_steps",
+                "200",
+                "--sleep_steps",
+                "50",
+                "--batch_size",
+                BATCH_SIZE,
+                "--grad_accum",
+                GRAD_ACCUM,
+                "--seq_len",
+                "256",
+                "--seed",
+                SEED,
+            ],
+            cwd=WORK_DIR,
+        )
+    except subprocess.CalledProcessError:
+        log_file = CKPT_DIR / "train.log"
+        if log_file.exists():
+            lines = log_file.read_text(encoding="utf-8", errors="replace").splitlines()[-50:]
+            print("=== REMOTE train.log TAIL (last 50 lines) ===", flush=True)
+            print("\n".join(lines), flush=True)
+        raise
 
     for fname in ("best.pt", "final_results.json", "metrics.jsonl", "train.log"):
         fpath = CKPT_DIR / fname

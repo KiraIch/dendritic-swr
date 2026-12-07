@@ -100,7 +100,9 @@ class SWRConsolidator:
                 torch.amp.autocast("cuda", dtype=amp_dtype) if use_amp else nullcontext()
             )
 
-            # Teacher forward (stationary frozen pre-sleep slow weights unless freeze_teacher=False ablation)
+            sleep_optimizer.zero_grad(set_to_none=True)
+
+            # 1) Stationary Teacher + Student KL forward & backward (released before clean CE forward)
             teacher_ctx = model.teacher_mode(frozen_slow) if self.freeze_teacher else model.dendrites_enabled(True)
             with torch.no_grad(), teacher_ctx, autocast_ctx:
                 teacher_out = model(
@@ -109,7 +111,6 @@ class SWRConsolidator:
                 )
                 teacher_logits = teacher_out.logits[:, :-1, :]
 
-            # Student KL forward on perturbed embeddings (dendrites OFF, updates slow_A/slow_B only)
             with model.dendrites_enabled(False), autocast_ctx:
                 student_out = model(
                     inputs_embeds=perturbed_embeds,
@@ -117,7 +118,6 @@ class SWRConsolidator:
                 )
                 student_logits = student_out.logits[:, :-1, :]
 
-            # KL distillation in float32
             t_temp = self.temperature
             log_p_s = F.log_softmax(student_logits.float() / t_temp, dim=-1)
             p_t = F.softmax(teacher_logits.float() / t_temp, dim=-1)
@@ -126,8 +126,12 @@ class SWRConsolidator:
             token_kl = F.kl_div(log_p_s, p_t, reduction="none").sum(dim=-1) * (t_temp**2)
             seq_kl = (token_kl * shift_mask).sum(dim=-1) / shift_mask.sum(dim=-1).clamp(min=1.0)
             kl_loss = (seq_kl * weights).mean()
+            kl_val = float(kl_loss.detach().item())
 
-            # Clean CE anchor on unperturbed input_ids
+            sleep_scaler.scale(kl_loss).backward()
+            del teacher_out, teacher_logits, student_out, student_logits, log_p_s, p_t, token_kl, seq_kl, kl_loss
+
+            # 2) Clean CE anchor + Pre-sleep slow-weight L2 anchor backward
             ce_loss = torch.tensor(0.0, device=device, dtype=torch.float32)
             if self.ce_weight > 0.0:
                 with model.dendrites_enabled(False), autocast_ctx:
@@ -143,7 +147,6 @@ class SWRConsolidator:
                 seq_ce = (token_ce * shift_mask).sum(dim=-1) / shift_mask.sum(dim=-1).clamp(min=1.0)
                 ce_loss = (seq_ce * weights).mean()
 
-            # Pre-sleep slow-weight L2 anchor to prevent destructive drift
             anchor_loss = torch.tensor(0.0, device=device, dtype=torch.float32)
             if self.anchor_lambda > 0.0:
                 for layer, (w_a_prev, w_b_prev) in zip(model.dendritic_layers, frozen_slow):
@@ -151,16 +154,14 @@ class SWRConsolidator:
                     anchor_loss = anchor_loss + (layer.slow_B.weight.float() - w_b_prev.float()).pow(2).sum()
                 anchor_loss = 0.5 * self.anchor_lambda * anchor_loss
 
-            loss = kl_loss + self.ce_weight * ce_loss + anchor_loss
+            aux_loss = self.ce_weight * ce_loss + anchor_loss
+            if aux_loss.requires_grad:
+                sleep_scaler.scale(aux_loss).backward()
 
-            sleep_optimizer.zero_grad(set_to_none=True)
-            sleep_scaler.scale(loss).backward()
             sleep_scaler.unscale_(sleep_optimizer)
             torch.nn.utils.clip_grad_norm_(model.sleep_parameters(), self.max_grad_norm)
             sleep_scaler.step(sleep_optimizer)
             sleep_scaler.update()
-
-            kl_val = float(kl_loss.detach().item())
             if step_idx == 0:
                 kl_start = kl_val
             kl_end = kl_val
