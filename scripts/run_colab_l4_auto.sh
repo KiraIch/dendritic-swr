@@ -69,14 +69,31 @@ if [[ ${#PENDING_METHODS[@]} -gt 0 ]]; then
     exit 1
   fi
 
+  run_exec_with_retry() {
+    local max_exec_retries=3
+    local attempt=1
+    while [[ ${attempt} -le ${max_exec_retries} ]]; do
+      if "$@"; then
+        return 0
+      fi
+      if [[ ${attempt} -lt ${max_exec_retries} ]]; then
+        echo "  -> [Warn] colab exec failed (attempt ${attempt}/${max_exec_retries}); retrying in 5s..."
+        sleep 5
+      fi
+      attempt=$((attempt + 1))
+    done
+    return 1
+  }
+
   echo "[3/5] Uploading repository tarball & running remote setup..."
   colab --config "${COLAB_CFG}" upload -s "${SESSION_NAME}" /tmp/dendritic-swr.tar.gz /content/dendritic-swr.tar.gz
-  colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py --env "PHASE=setup" --timeout 600
+  run_exec_with_retry colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py --env "PHASE=setup" --timeout 600
+  sleep 3
 
   echo "[4/5] Running ${#PENDING_METHODS[@]} pending method(s) one-by-one on L4..."
   for m in "${PENDING_METHODS[@]}"; do
     echo "  -> Executing method '${m}' @ ${MODEL_NAME} (${BENCHMARK}, seed=${SEED})..."
-    colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py \
+    run_exec_with_retry colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py \
       --env "PHASE=run" \
       --env "MODEL_NAME=${MODEL_NAME}" \
       --env "METHOD=${m}" \
@@ -86,6 +103,7 @@ if [[ ${#PENDING_METHODS[@]} -gt 0 ]]; then
       --env "GRAD_ACCUM=${GRAD_ACCUM}" \
       --env "SEED=${SEED}" \
       --timeout 3600
+    sleep 3
 
     echo "  -> Downloading '${m}' artifacts immediately to ${RESULTS_DIR}/per_method/..."
     colab --config "${COLAB_CFG}" download -s "${SESSION_NAME}" /content/dendritic_swr_ckpt/final_results.json "${RESULTS_DIR}/per_method/${m}_final_results.json"

@@ -61,11 +61,18 @@ def do_setup() -> None:
 
 def do_run() -> None:
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove previous method's checkpoint/log files while preserving data_cache/
-    for fname in ("latest.pt", "best.pt", "final_results.json", "metrics.jsonl", "train.log"):
-        fpath = CKPT_DIR / fname
-        if fpath.exists():
-            fpath.unlink()
+    marker = CKPT_DIR / ".current_method"
+    prev_method = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
+
+    if prev_method != METHOD:
+        # Switching to a new method: clear previous method's checkpoint/log files while preserving data_cache/
+        for fname in ("latest.pt", "best.pt", "final_results.json", "metrics.jsonl", "train.log"):
+            fpath = CKPT_DIR / fname
+            if fpath.exists():
+                fpath.unlink()
+        marker.write_text(METHOD, encoding="utf-8")
+    else:
+        print(f"[Runner] Retrying same method={METHOD}; preserving latest.pt for auto-resume.", flush=True)
 
     print(
         f"[Runner] Starting method={METHOD} | model={MODEL_NAME} | benchmark={BENCHMARK} | seed={SEED}",
