@@ -2,6 +2,8 @@
 
 **Two-Compartment Dendritic Gating + Sleep Sharp-Wave Ripple (SWR) Consolidation Continual Learner**
 
+> 📄 **完整技術報告與實驗紀錄**：請參閱 [REPORT.md](REPORT.md)（含架構數學公式、v1→v2 診斷消融、跨尺度縮放分析與完整 L4 執行履歷）。
+
 `dendritic-swr` prevents catastrophic forgetting in continual LLM fine-tuning by pairing a frozen pretrained backbone (`Qwen/Qwen2.5-0.5B` or `Qwen/Qwen3.5-0.8B`) with:
 1. **Two-Compartment Pyramidal FFN (`src/models/dendritic_layer.py`)**:
    - **Basal Pathway**: Frozen pretrained MLP + Rank-4 neocortical slow-weight adapter.
