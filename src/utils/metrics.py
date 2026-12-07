@@ -96,21 +96,42 @@ def format_comparison_table(results_by_method: dict[str, dict[str, Any]]) -> str
     """Render a Markdown comparison table across evaluated methods."""
     headers = (
         "| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | "
-        "Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) |"
+        "Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |"
     )
-    sep = "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
+    sep = "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
     rows = [headers, sep]
-    ordered = ["dendritic_swr", "lora_replay", "lora", "ewc"]
+    ordered = [
+        "dendritic_swr",
+        "dendritic_random_replay",
+        "dendritic_no_frozen_teacher",
+        "dendritic_no_ce_anchor",
+        "dendritic_no_l2_anchor",
+        "dendritic_no_sleep",
+        "lora_kl_replay",
+        "lora_surprisal_replay",
+        "lora_replay",
+        "lora_param_matched",
+        "o_lora",
+        "der",
+        "si",
+        "lora",
+        "ewc",
+    ]
     keys = [k for k in ordered if k in results_by_method] + [
         k for k in results_by_method if k not in ordered
     ]
 
     for method in keys:
         m = results_by_method[method]
+        wc = m.get("wall_clock_sec", "-")
+        wc_str = f"{wc:.1f}" if isinstance(wc, (int, float)) else str(wc)
+        ep = m.get("trainable_params_eval", "-")
+        ep_str = f"{ep:,}" if isinstance(ep, int) else str(ep)
         rows.append(
             f"| `{method}` | {m.get('avg_final_ppl', 0.0):.4f} | "
             f"{m.get('bwt_nll', 0.0):+.4f} | {m.get('bwt_ppl', 0.0):+.4f} | "
             f"{m.get('forgetting_rate_pct', 0.0):.2f}% | "
-            f"{m.get('fwt_nll', 0.0):+.4f} | {m.get('peak_vram_gb', 0.0):.3f} |"
+            f"{m.get('fwt_nll', 0.0):+.4f} | {m.get('peak_vram_gb', 0.0):.3f} | "
+            f"{wc_str} | {ep_str} |"
         )
     return "\n".join(rows)

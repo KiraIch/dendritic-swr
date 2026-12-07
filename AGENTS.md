@@ -23,10 +23,10 @@ All heavy model training MUST run remotely via `google-colab-cli` targeting an *
 3. **Custom Timeout Override**:
    - Always pass an explicit `--timeout` flag to `google-colab-cli` (e.g., `--timeout 14400` for 4 hours) so training runs are never prematurely killed by short default command timeouts.
 4. **Mandatory Session Termination (Zero Idle Drain)**:
-   - Wrap the entire training and evaluation entry point in a Python `try ... finally:` block AND chain shell cleanup (`; colab session stop <session_id> || true`).
+   - Wrap the entire training and evaluation entry point in a Python `try ... finally:` block AND chain shell cleanup (`; colab stop -s <session_name> || true`).
    - Immediately upon completion, unrecoverable failure, or timeout:
      1. Verify that `best.pt` and `final_results.json` exist and are non-empty on Google Drive.
-     2. Execute `colab session stop` (and verify via `colab session list`) to destroy the L4 runtime immediately so zero Compute Units are wasted.
+     2. Execute `colab stop -s <session_name>` (and verify via `colab sessions`) to destroy the L4 runtime immediately so zero Compute Units are wasted.
 
 ## 3. PyTorch & L4 Hardware Optimization Standards
 - Default precision: `torch.bfloat16` (`torch.amp.autocast('cuda', dtype=torch.bfloat16)`).

@@ -17,9 +17,9 @@
 3. **固定 Teacher 離線睡眠鞏固（`SWRConsolidator` v2）**：在睡眠期對慢權重建立固定快照作為 Teacher，透過 KL 散度蒸餾 ＋ 乾淨 CE 錨點 ＋ 睡眠前 L2 慢權重錨點，將頂端樹突學到的新知識平穩寫入新皮層慢權重，隨後重置飽和樹突分支以恢復可塑性。
 
 ### 關鍵實驗成果
-- **零遺忘與正向回溯遷移（0.00% Forgetting, Positive BWT）**：在 `Qwen/Qwen2.5-0.5B`（`14.4958` PPL，`BWT NLL = +0.0019`）與 `Qwen/Qwen3.5-0.8B`（`16.1949` PPL，`BWT NLL = +0.0052`）兩個尺度上均達成 **`0.00%` 遺忘率**，且已學領域在後續任務後呈現單調改善。
-- **跨尺度正縮放優勢（Positive Scaling）**：從 `0.5B` 擴展至 `0.8B` 時，`dendritic_swr` 相對 `Standard LoRA` 的 Avg Final PPL 領先幅度從 `-0.0105` 擴大至 **`-0.2726`**（放大約 **26 倍**），同時在 **PPL、BWT、Forgetting Rate、FWT** 四項指標全面第一。
-- **精準消融剝離（Ablation Isolation）**：在 `Qwen/Qwen3.5-0.8B` 上補做等預算的 `LoRA + Random Replay (25%)`（`lora_replay`）對照，結果 `lora_replay` 僅解釋約 **6%** 的 PPL 改善（`16.4675 → 16.4520`）且仍遺忘 `1.59%`；剩餘約 **94%** 的改善（`16.4520 → 16.1949`）與徹底歸零遺忘（`1.59% → 0.00%`）皆來自 **雙隔室樹突門控 ＋ 驚奇度 SWR 篩選 ＋ 固定 Teacher 睡眠蒸餾**。
+- **零遺忘與正向回溯遷移（0.00% Forgetting, Positive BWT）**：在 `Qwen/Qwen2.5-0.5B`（`14.4958` PPL，`BWT NLL = +0.0019`）與 `Qwen/Qwen3.5-0.8B`（`16.1949` PPL，`BWT NLL = +0.0052`）兩個尺度上均達成 **`0.00%` 遺忘率**，且已學領域的 PPL 在後續任務後整體持平或小幅改善（0.8B 的 T0–T2 欄各有一處 ≤0.0003 的微幅回升，並非嚴格單調）。評估時樹突分支關閉，因此該數值反映凍結基底＋睡眠後慢 adapter；0.5B 三個方法皆落在 zero-shot ±0.5% 內，0% 遺忘的解讀需審慎。
+- **跨尺度優勢擴大（Qwen2.5-0.5B → Qwen3.5-0.8B；注意兩者為不同模型家族，非純縮放）**：從 `0.5B` 擴展至 `0.8B` 時，`dendritic_swr` 相對 `Standard LoRA` 的 Avg Final PPL 領先幅度從 `-0.0105` 擴大至 **`-0.2726`**（放大約 **26 倍**），同時在 **PPL、BWT、Forgetting Rate、FWT** 四項指標全面第一。
+- **精準消融剝離（Ablation Isolation）**：在 `Qwen/Qwen3.5-0.8B` 上補做等記憶容量的 `LoRA + Random Replay (25%)`（`lora_replay`）對照，結果 `lora_replay` 僅解釋約 **6%** 的 PPL 改善（`16.4675 → 16.4520`）且仍遺忘 `1.59%`；剩餘約 **94%** 的改善（`16.4520 → 16.1949`）與歸零遺忘（`1.59% → 0.00%`）在此比較中歸因於以下組合（尚未做元件級拆解，亦未對齊參數量與步數）： **雙隔室樹突門控 ＋ 驚奇度 SWR 篩選 ＋ 固定 Teacher 睡眠蒸餾**。
 
 ---
 
@@ -76,7 +76,17 @@ $$\mathcal{L}_{\text{sleep}} = \underbrace{T^2 \, \text{KL}\!\left(\sigma(\mathb
 | 樣本與切分 | 每領域 2,000 筆（1,800 訓練 / 200 驗證），`seq_len=256` |
 | 訓練超參數 | `batch_size=4`, `grad_accum=4`（有效 batch=16，450 steps/task），`wake_lr=5e-4`, `sleep_lr=1e-4`, `sleep_steps=50`, `seed=42` |
 | 對照基線 | `Standard LoRA` (Rank=4, $\alpha=8$)、`EWC` ($\lambda=100$, Fisher max 32 batches)、`LoRA + Random Replay` (`lora_replay`, capacity=512, 25% reservoir, 50 replay steps) |
-| 評估指標 | $\text{Avg Final PPL}$、$\text{BWT}_{\text{NLL}} = \frac{1}{T-1}\sum_{j=0}^{T-2}(L_{j,j}-L_{T-1,j})$（$>0$ 為正向遷移）、$\text{Forgetting Rate} = \frac{1}{T-1}\sum_{j=0}^{T-2}\max(0, \frac{\text{PPL}_{T-1,j}-\text{PPL}_{j,j}}{\text{PPL}_{j,j}})\times 100\%$、$\text{FWT}_{\text{NLL}}$ |
+| 評估指標 | $\text{Avg Final PPL}$、$\text{BWT}_{\text{NLL}} = \frac{1}{T-1}\sum_{j=0}^{T-2}(L_{j,j}-L_{T-1,j})$（$>0$ 為正向遷移）、$\text{Forgetting Rate} = \frac{1}{T-1}\sum_{j=0}^{T-2}\max(0, \frac{\text{PPL}_{T-1,j}-\text{PPL}_{j,j}}{\text{PPL}_{j,j}})\times 100\%$、$\text{FWT}_{\text{NLL}} = \frac{1}{T-1}\sum_{j=1}^{T-1}(L_{-1,j} - L_{j-1,j})$（$L_{-1,j}$ 為 Zero-shot 基準，$>0$ 為正向遷移） |
+| 評估模型來源 | `final_results.json` 量測每個任務結束當下的最終模型狀態（`loss_matrix[T-1]`，而非 `best.pt`） |
+
+### 3.1 參數量與計算預算對照（每層 FFN）
+
+| 模組 / 模式 | 可訓練參數量（每層） | 相對 Rank-4 LoRA 倍率 | 備註 |
+| --- | ---: | ---: | --- |
+| `Standard LoRA` (`rank=4`) | $8H$ | $1.0\times$ | 訓練與推論相同 |
+| `dendritic_swr` **推論／評估（`use_dendrites=False`）** | $8H$ | **$1.0\times$** | 僅啟用新皮層慢權重轉接器 |
+| `dendritic_swr` **清醒期訓練（`use_dendrites=True`）** | $523H$ | $65.4\times$ | 含暫存頂端分支（$512H$）與路由/門控（$11H$），睡眠後重置 |
+| `lora_param_matched` (`rank=260`) | $520H$ | $65.0\times$ | 用於訓練參數量嚴格對齊之對照組 |
 
 ---
 
@@ -91,7 +101,7 @@ $$\mathcal{L}_{\text{sleep}} = \underbrace{T^2 \, \text{KL}\!\left(\sigma(\mathb
 | `lora` (Standard LoRA) | 14.5063 | -0.0105 | -0.1522 | 1.06% | +0.0006 | 3.986 |
 | `ewc` (LoRA + EWC) | 14.5019 | -0.0107 | -0.1547 | 1.08% | **+0.0012** | 4.855 |
 
-<sub>*v1 因 Task 1 睡眠共飄移導致該輪 PPL 暴衝至 27,194 後回落，造成數值虛高。詳見 [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) 與 [EXPERIMENT_LOG_v1.md](EXPERIMENT_LOG_v1.md)。</sub>
+<sub>*v1 因 Task 1 睡眠共飄移導致該輪 PPL 暴衝（Task 1 後 6 領域平均約 24,605）後回落，造成數值虛高。詳見 [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) 與 [EXPERIMENT_LOG_v1.md](EXPERIMENT_LOG_v1.md)。</sub>
 
 ### 4.2 `Qwen/Qwen3.5-0.8B` 四組完整對比結果（NVIDIA L4 24GB）
 
@@ -102,7 +112,7 @@ $$\mathcal{L}_{\text{sleep}} = \underbrace{T^2 \, \text{KL}\!\left(\sigma(\mathb
 | `lora` (Standard LoRA) | 16.4675 | -0.0170 | -0.2772 | 1.72% | +0.0665 | 6.221 |
 | `ewc` (LoRA + EWC) | 16.4796 | -0.0184 | -0.2993 | 1.86% | +0.0679 | 7.639 |
 
-### 4.3 跨尺度縮放效應（`0.5B → 0.8B`）
+### 4.3 跨尺度效應（`0.5B → 0.8B`；骨幹家族不同，僅 n=2、單一 seed，不可視為縮放律）
 
 | 指標 | `Qwen2.5-0.5B` | `Qwen3.5-0.8B` | 趨勢判讀 |
 | --- | ---: | ---: | --- |
@@ -116,15 +126,15 @@ $$\mathcal{L}_{\text{sleep}} = \underbrace{T^2 \, \text{KL}\!\left(\sigma(\mathb
 ## 5. 消融實驗與失敗診斷（Ablations & Post-Mortem）
 
 ### 5.1 消融 A：v1 睡眠共飄移診斷（`v1 → v2`）
-- **現象**：v1 在 Task 0（`physics_astronomy`）後 PPL 為 `16.4791`，但在 Task 1（`biology_medicine`）睡眠後，所有任務 PPL 同時暴衝至 `17,741–34,934`（平均 `27,194.25`），雖然 KL 表面上從 `0.0403` 收斂至 `0.0170`。
+- **現象**：v1 在 Task 0（`physics_astronomy`）後 PPL 為 `16.4791`，但在 Task 1（`biology_medicine`）睡眠後，所有任務 PPL 同時暴衝至 `17,741–34,934`（6 領域平均 `24,605.37`，取自 `results_v1/final_results.json` 的 `ppl_matrix[1]`），雖然 KL 表面上從 `0.0403` 收斂至 `0.0170`。
 - **根因**：Teacher 與 Student 共用同一份正在更新的 `slow_A / slow_B`，且 `ce_weight=0.1` 套在帶有 `noise_scale=0.05, mix_prob=0.25` 的擾動嵌入上，加上 `sleep_lr=3e-4` 過大，導致兩者一起飄離真實語言分布。
 - **修正驗證**：v2 加入固定快照 Teacher（`teacher_mode`）、乾淨 CE 錨點（`ce_weight=0.5`）、L2 慢權重錨點（`anchor_lambda=0.5`）與 `sleep_lr=1e-4` 後，6 次睡眠皆於 12–50 步內平穩收斂（KL 範圍 `0.0054–0.0131`），Avg Final PPL 由 `27.3674` 降至 **`14.4958`**。
 
 ### 5.2 消融 B：對等預算 `LoRA + Random Replay`（`lora_replay` vs `dendritic_swr`）
-- 在 `Qwen/Qwen3.5-0.8B` 上以完全相同的記憶容量（512）、25% 跨任務保留池與 50 步重播預算測試純重播基線 `lora_replay`：
+- 在 `Qwen/Qwen3.5-0.8B` 上以相同的記憶容量（512）與 25% 跨任務保留池測試（重播預算：`lora_replay` 每任務固定 50 步、共 300 步；`dendritic_swr` 睡眠為 50/25/12/12/13/12 步、共 124 步，兩者並非等步數）純重播基線 `lora_replay`：
   - `lora` → `lora_replay`：`16.4675 → 16.4520`（僅改善 `0.0155` PPL，約佔總改善 `0.2726` 的 **5.7%**），遺忘率仍達 **`1.59%`**。
   - `lora_replay` → `dendritic_swr`：`16.4520 → 16.1949`（再改善 `0.2571` PPL，佔總改善的 **94.3%**），遺忘率徹底歸零至 **`0.00%`**。
-- 這證明 `dendritic_swr` 的效能優勢並非單純來自「看過舊樣本重播」，而是雙隔室樹突快/慢權重解耦與固定 Teacher SWR 蒸餾的結構性貢獻。
+- 此結果顯示優勢不只來自「看過舊樣本重播」；但 `lora_replay` 與 `dendritic_swr` 同時在架構、回放選擇、睡眠損失與參數量上不同，各元件的獨立貢獻仍待消融確認。
 
 ---
 

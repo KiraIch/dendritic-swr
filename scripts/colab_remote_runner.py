@@ -1,4 +1,4 @@
-"""Remote runner executed on Colab T4 VM via `colab exec -f`."""
+"""Remote runner executed on Colab VM via `colab exec -f`."""
 
 import os
 import shutil
@@ -10,8 +10,14 @@ from pathlib import Path
 WORK_DIR = Path("/content/dendritic-swr")
 CKPT_DIR = Path("/content/dendritic_swr_ckpt")
 TAR_PATH = Path("/content/dendritic-swr.tar.gz")
+
 MODEL_NAME = os.environ.get("MODEL_NAME", "Qwen/Qwen2.5-0.5B")
 METHOD = os.environ.get("METHOD", "all")
+BENCHMARK = os.environ.get("BENCHMARK", "fineweb_edu")
+SAMPLES_PER_TASK = os.environ.get("SAMPLES_PER_TASK", "2000")
+BATCH_SIZE = os.environ.get("BATCH_SIZE", "4")
+GRAD_ACCUM = os.environ.get("GRAD_ACCUM", "4")
+SEED = os.environ.get("SEED", "42")
 
 
 def run_cmd(cmd: list[str], cwd: Path | None = None) -> None:
@@ -47,7 +53,10 @@ def main() -> None:
         ]
     )
 
-    print(f"[Runner] Starting continual learning with method={METHOD}, model={MODEL_NAME}", flush=True)
+    print(
+        f"[Runner] Starting method={METHOD} | model={MODEL_NAME} | benchmark={BENCHMARK} | seed={SEED}",
+        flush=True,
+    )
     run_cmd(
         [
             sys.executable,
@@ -55,6 +64,8 @@ def main() -> None:
             "train.py",
             "--method",
             METHOD,
+            "--benchmark",
+            BENCHMARK,
             "--model_name",
             MODEL_NAME,
             "--checkpoint_dir",
@@ -63,19 +74,19 @@ def main() -> None:
             "--num_tasks",
             "6",
             "--samples_per_task",
-            "2000",
+            SAMPLES_PER_TASK,
             "--save_steps",
             "200",
             "--sleep_steps",
             "50",
             "--batch_size",
-            "4",
+            BATCH_SIZE,
             "--grad_accum",
-            "4",
+            GRAD_ACCUM,
             "--seq_len",
             "256",
             "--seed",
-            "42",
+            SEED,
         ],
         cwd=WORK_DIR,
     )

@@ -316,3 +316,274 @@ class RandomReplayBuffer:
         self.episodes = [
             (ep[0].clone(), ep[1].clone(), int(ep[2])) for ep in state.get("episodes", [])
         ]
+
+
+class OLoRABaseline(StandardLoRABaseline):
+    """Orthogonal LoRA (O-LoRA): penalizes subspace overlap with previous tasks' lora_A."""
+
+    def __init__(
+        self,
+        model_name: str = "Qwen/Qwen2.5-0.5B",
+        dummy_mode: bool = False,
+        torch_dtype: torch.dtype = torch.bfloat16,
+        rank: int = 4,
+        alpha: float = 8.0,
+    ) -> None:
+        super().__init__(
+            model_name=model_name,
+            dummy_mode=dummy_mode,
+            torch_dtype=torch_dtype,
+            rank=rank,
+            alpha=alpha,
+        )
+        self.past_A_list: list[list[torch.Tensor]] = [[] for _ in self.adapter_layers]
+
+    def commit_task_subspace(self) -> None:
+        """Store detached clones of current task lora_A matrices on CPU."""
+        for idx, layer in enumerate(self.adapter_layers):
+            self.past_A_list[idx].append(layer.lora_A.weight.detach().float().cpu().clone())
+
+    def orthogonal_penalty(self, orth_lambda: float = 0.5) -> torch.Tensor:
+        """Compute Frobenius-norm subspace orthogonality penalty in float32."""
+        device = next(self.adapter_layers.parameters()).device
+        if not any(self.past_A_list):
+            return torch.tensor(0.0, device=device, dtype=torch.float32)
+
+        penalty = torch.tensor(0.0, device=device, dtype=torch.float32)
+        for idx, layer in enumerate(self.adapter_layers):
+            a_curr = layer.lora_A.weight.float()
+            for a_prev_cpu in self.past_A_list[idx]:
+                a_prev = a_prev_cpu.to(device=device, dtype=torch.float32)
+                gram = a_curr @ a_prev.t()
+                penalty = penalty + gram.pow(2).sum()
+        return float(orth_lambda) * penalty
+
+    def get_adapter_state_dict(self) -> dict[str, object]:
+        state = super().get_adapter_state_dict()
+        state["past_A_list"] = [[t.clone() for t in lst] for lst in self.past_A_list]
+        return state
+
+    def load_adapter_state_dict(self, state: dict[str, object]) -> None:
+        super().load_adapter_state_dict(state)
+        past = state.get("past_A_list")
+        if isinstance(past, list):
+            self.past_A_list = [[t.clone() for t in lst] for lst in past]
+
+
+class SIBaseline(StandardLoRABaseline):
+    """Synaptic Intelligence (SI): online path-integral quadratic regularization."""
+
+    def __init__(
+        self,
+        model_name: str = "Qwen/Qwen2.5-0.5B",
+        dummy_mode: bool = False,
+        torch_dtype: torch.dtype = torch.bfloat16,
+        rank: int = 4,
+        alpha: float = 8.0,
+    ) -> None:
+        super().__init__(
+            model_name=model_name,
+            dummy_mode=dummy_mode,
+            torch_dtype=torch_dtype,
+            rank=rank,
+            alpha=alpha,
+        )
+        self.omega_importance: dict[str, torch.Tensor] = {}
+        self.prev_task_params: dict[str, torch.Tensor] = {}
+        self.omega_accum: dict[str, torch.Tensor] = {}
+        self.task_start_params: dict[str, torch.Tensor] = {}
+
+    def _named_trainable_params(self) -> list[tuple[str, nn.Parameter]]:
+        items: list[tuple[str, nn.Parameter]] = []
+        for idx, layer in enumerate(self.adapter_layers):
+            items.append((f"layer_{idx}.lora_A", layer.lora_A.weight))
+            items.append((f"layer_{idx}.lora_B", layer.lora_B.weight))
+        return items
+
+    def begin_task(self) -> None:
+        """Snapshot task-start parameters and zero online path-integral accumulators."""
+        for name, p in self._named_trainable_params():
+            self.task_start_params[name] = p.detach().float().cpu().clone()
+            self.omega_accum[name] = torch.zeros_like(p.detach(), dtype=torch.float32, device="cpu")
+
+    def snapshot_step_params(self) -> dict[str, torch.Tensor]:
+        """Capture current parameters on CPU before an optimizer step."""
+        return {name: p.detach().float().cpu().clone() for name, p in self._named_trainable_params()}
+
+    def accumulate_step(
+        self,
+        prev_step_params: dict[str, torch.Tensor],
+        grads_snapshot: dict[str, torch.Tensor],
+    ) -> None:
+        """Update SI path integral: omega += -grad * (theta_new - theta_old)."""
+        for name, p in self._named_trainable_params():
+            if name not in grads_snapshot or name not in prev_step_params:
+                continue
+            delta = p.detach().float().cpu() - prev_step_params[name]
+            self.omega_accum[name] += -grads_snapshot[name] * delta
+
+    def end_task(self, damping: float = 1e-3) -> None:
+        """Consolidate path integral into cumulative SI importance Omega."""
+        for name, p in self._named_trainable_params():
+            p_end = p.detach().float().cpu()
+            p_start = self.task_start_params.get(name, p_end)
+            delta_task = p_end - p_start
+            contrib = self.omega_accum.get(name, torch.zeros_like(p_end)).clamp(min=0.0) / (
+                delta_task.pow(2) + float(damping)
+            )
+            if name in self.omega_importance:
+                self.omega_importance[name] = self.omega_importance[name] + contrib
+            else:
+                self.omega_importance[name] = contrib
+            self.prev_task_params[name] = p_end.clone()
+
+    def si_penalty(self, si_lambda: float = 1.0) -> torch.Tensor:
+        """Compute quadratic SI penalty in float32."""
+        device = next(self.adapter_layers.parameters()).device
+        if not self.omega_importance:
+            return torch.tensor(0.0, device=device, dtype=torch.float32)
+
+        penalty = torch.tensor(0.0, device=device, dtype=torch.float32)
+        for name, p in self._named_trainable_params():
+            if name not in self.omega_importance:
+                continue
+            omega = self.omega_importance[name].to(device=device, dtype=torch.float32)
+            prev = self.prev_task_params[name].to(device=device, dtype=torch.float32)
+            penalty = penalty + (omega * (p.float() - prev).pow(2)).sum()
+        return 0.5 * float(si_lambda) * penalty
+
+    def get_adapter_state_dict(self) -> dict[str, object]:
+        state = super().get_adapter_state_dict()
+        state["omega_importance"] = {k: v.clone() for k, v in self.omega_importance.items()}
+        state["prev_task_params"] = {k: v.clone() for k, v in self.prev_task_params.items()}
+        state["omega_accum"] = {k: v.clone() for k, v in self.omega_accum.items()}
+        state["task_start_params"] = {k: v.clone() for k, v in self.task_start_params.items()}
+        return state
+
+    def load_adapter_state_dict(self, state: dict[str, object]) -> None:
+        super().load_adapter_state_dict(state)
+        for attr in ("omega_importance", "prev_task_params", "omega_accum", "task_start_params"):
+            val = state.get(attr)
+            if isinstance(val, dict):
+                setattr(self, attr, {k: v.clone() for k, v in val.items()})
+
+
+class DERReplayBuffer:
+    """Dark Experience Replay (DER++) buffer storing top-k logits alongside replay inputs."""
+
+    def __init__(self, capacity: int = 512, topk_logits: int = 16, seed: int = 42) -> None:
+        self.capacity = int(capacity)
+        self.topk_logits = int(topk_logits)
+        self.rng = random.Random(seed)
+        self.seen: int = 0
+        self.episodes: list[dict[str, Any]] = []
+
+    def __len__(self) -> int:
+        return len(self.episodes)
+
+    @torch.no_grad()
+    def add_batch(
+        self,
+        input_ids: torch.Tensor,
+        attention_mask: torch.Tensor,
+        logits: torch.Tensor,
+        task_id: int,
+    ) -> None:
+        shift_logits = logits[:, :-1, :].float()
+        top_vals, top_idx = torch.topk(
+            shift_logits, k=min(self.topk_logits, shift_logits.size(-1)), dim=-1
+        )
+        ids_cpu = input_ids.detach().to("cpu", dtype=torch.int32)
+        mask_cpu = attention_mask.detach().to("cpu", dtype=torch.uint8)
+        vals_cpu = top_vals.detach().to("cpu", dtype=torch.float16)
+        idx_cpu = top_idx.detach().to("cpu", dtype=torch.int32)
+
+        for i in range(ids_cpu.size(0)):
+            self.seen += 1
+            ep = {
+                "input_ids": ids_cpu[i].clone(),
+                "attention_mask": mask_cpu[i].clone(),
+                "topk_vals": vals_cpu[i].clone(),
+                "topk_idx": idx_cpu[i].clone(),
+                "task_id": int(task_id),
+            }
+            if len(self.episodes) < self.capacity:
+                self.episodes.append(ep)
+            else:
+                j = self.rng.randrange(self.seen)
+                if j < self.capacity:
+                    self.episodes[j] = ep
+
+    def sample(self, batch_size: int, device: torch.device) -> dict[str, torch.Tensor]:
+        if not self.episodes:
+            raise RuntimeError("Cannot sample from an empty DERReplayBuffer.")
+        k = min(batch_size, len(self.episodes))
+        chosen = self.rng.choices(self.episodes, k=k)
+        return {
+            "input_ids": torch.stack([ep["input_ids"] for ep in chosen]).to(device=device, dtype=torch.long),
+            "attention_mask": torch.stack([ep["attention_mask"] for ep in chosen]).to(
+                device=device, dtype=torch.long
+            ),
+            "topk_vals": torch.stack([ep["topk_vals"] for ep in chosen]).to(device=device, dtype=torch.float32),
+            "topk_idx": torch.stack([ep["topk_idx"] for ep in chosen]).to(device=device, dtype=torch.long),
+        }
+
+    def prune_to_reservoir(self, keep_ratio: float = 0.25) -> int:
+        total_before = len(self.episodes)
+        target_keep = max(0, int(self.capacity * keep_ratio))
+        if total_before == 0 or target_keep == 0:
+            self.episodes.clear()
+            return total_before
+
+        by_task: dict[int, list[dict[str, Any]]] = {}
+        for ep in self.episodes:
+            by_task.setdefault(int(ep["task_id"]), []).append(ep)
+
+        per_task = max(1, target_keep // len(by_task))
+        retained: list[dict[str, Any]] = []
+        for tid in sorted(by_task.keys()):
+            eps = by_task[tid]
+            if len(eps) > per_task:
+                retained.extend(self.rng.sample(eps, k=per_task))
+            else:
+                retained.extend(eps)
+
+        if len(retained) > target_keep:
+            retained = self.rng.sample(retained, k=target_keep)
+        self.episodes = retained
+        return total_before - len(self.episodes)
+
+    def state_dict(self) -> dict[str, Any]:
+        return {
+            "capacity": self.capacity,
+            "topk_logits": self.topk_logits,
+            "seen": self.seen,
+            "rng_state": self.rng.getstate(),
+            "episodes": [
+                {
+                    "input_ids": ep["input_ids"],
+                    "attention_mask": ep["attention_mask"],
+                    "topk_vals": ep["topk_vals"],
+                    "topk_idx": ep["topk_idx"],
+                    "task_id": ep["task_id"],
+                }
+                for ep in self.episodes
+            ],
+        }
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        self.capacity = int(state.get("capacity", self.capacity))
+        self.topk_logits = int(state.get("topk_logits", self.topk_logits))
+        self.seen = int(state.get("seen", 0))
+        if "rng_state" in state:
+            self.rng.setstate(state["rng_state"])
+        self.episodes = [
+            {
+                "input_ids": ep["input_ids"].clone(),
+                "attention_mask": ep["attention_mask"].clone(),
+                "topk_vals": ep["topk_vals"].clone(),
+                "topk_idx": ep["topk_idx"].clone(),
+                "task_id": int(ep["task_id"]),
+            }
+            for ep in state.get("episodes", [])
+        ]

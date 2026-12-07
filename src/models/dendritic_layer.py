@@ -286,7 +286,7 @@ class TwoCompartmentFFN(nn.Module):
 
         h_apical = h_apical_flat.view(batch_size, seq_len, hidden_size)
 
-        if self.training:
+        if self.training and self._override_slow is None:
             with torch.no_grad():
                 self.branch_usage.mul_(0.95).add_(0.05 * usage_counts.to(self.branch_usage.device))
                 self.branch_steps.add_((usage_counts > 0).float().to(self.branch_steps.device))

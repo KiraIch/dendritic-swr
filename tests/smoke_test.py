@@ -130,26 +130,31 @@ def main() -> None:
         if eval_res.returncode != 0:
             raise RuntimeError(f"eval.py failed:\n{eval_res.stdout}\n{eval_res.stderr}")
 
-        # 4. Verify lora_replay ablation baseline end-to-end
-        replay_dir = tmp_root / "lora_replay_run"
+        # 4. Verify all ablations & recent CL baselines end-to-end
+        all_new_methods = (
+            "dendritic_no_sleep,dendritic_random_replay,lora_surprisal_replay,"
+            "lora_kl_replay,dendritic_no_frozen_teacher,dendritic_no_ce_anchor,"
+            "dendritic_no_l2_anchor,lora_param_matched,o_lora,der,si"
+        )
+        new_dir = tmp_root / "new_methods_run"
         _run_train(
             [
                 "--dummy_mode",
                 "--local_mode",
                 "--checkpoint_dir",
-                str(replay_dir),
+                str(new_dir),
                 "--method",
-                "lora_replay",
+                all_new_methods,
                 "--num_tasks",
-                "3",
+                "2",
                 "--samples_per_task",
-                "24",
+                "16",
                 "--max_steps_per_task",
-                "4",
+                "2",
                 "--save_steps",
                 "2",
                 "--sleep_steps",
-                "3",
+                "2",
                 "--batch_size",
                 "2",
                 "--grad_accum",
@@ -158,9 +163,29 @@ def main() -> None:
                 "32",
             ]
         )
-        replay_json = json.loads((replay_dir / "final_results.json").read_text(encoding="utf-8"))
-        assert "lora_replay" in replay_json["results"], "Missing lora_replay in final_results.json"
-        print("SMOKE TEST PASSED: full run + interrupt/auto-resume + eval.py + lora_replay verified.")
+        new_json = json.loads((new_dir / "final_results.json").read_text(encoding="utf-8"))
+        for m in all_new_methods.split(","):
+            assert m in new_json["results"], f"Missing {m} in final_results.json"
+            assert "wall_clock_sec" in new_json["results"][m], f"Missing wall_clock_sec for {m}"
+            assert "trainable_params_eval" in new_json["results"][m], f"Missing trainable_params_eval for {m}"
+        assert "wake_pre_sleep_ppls" in new_json["results"]["dendritic_no_sleep"]
+        assert "dendrite_on_final_ppl" in new_json["results"]["dendritic_random_replay"]
+
+        # 5. Unit test #8: teacher_mode must NOT mutate branch_usage during sleep
+        sys.path.insert(0, str(REPO_ROOT))
+        from src.models.dendritic_layer import DendriticSWRModel
+
+        m_test = DendriticSWRModel(dummy_mode=True, torch_dtype=torch.float32)
+        m_test.train()
+        snap = m_test.snapshot_slow_weights()
+        before_usage = [l.branch_usage.clone() for l in m_test.dendritic_layers]
+        dummy_x = torch.randint(0, 64, (2, 16))
+        with torch.no_grad(), m_test.teacher_mode(snap):
+            _ = m_test(input_ids=dummy_x)
+        for l, b in zip(m_test.dendritic_layers, before_usage):
+            assert torch.allclose(l.branch_usage, b), "teacher_mode mutated branch_usage!"
+
+        print("SMOKE TEST PASSED: full run + auto-resume + eval.py + all 11 new methods + #8 unit test verified.")
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
 

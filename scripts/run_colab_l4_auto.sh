@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fully automated, isolated Colab L4 runner with allocation retries, artifact download,
-# mandatory session termination, and EXPERIMENT_LOG.md generation.
+# mandatory session termination, and EXPERIMENT_LOG generation.
 
 set -euo pipefail
 
@@ -8,6 +8,11 @@ COLAB_CFG="/tmp/colab_dendritic_swr.json"
 SESSION_NAME="${1:-dendritic-swr-l4}"
 MODEL_NAME="${MODEL_NAME:-Qwen/Qwen2.5-0.5B}"
 METHOD="${METHOD:-all}"
+BENCHMARK="${BENCHMARK:-fineweb_edu}"
+SAMPLES_PER_TASK="${SAMPLES_PER_TASK:-2000}"
+BATCH_SIZE="${BATCH_SIZE:-4}"
+GRAD_ACCUM="${GRAD_ACCUM:-4}"
+SEED="${SEED:-42}"
 RESULTS_DIR="${RESULTS_DIR:-results}"
 LOG_FILE="${LOG_FILE:-EXPERIMENT_LOG.md}"
 MAX_RETRIES=10
@@ -45,8 +50,16 @@ fi
 echo "[3/5] Uploading repository tarball..."
 colab --config "${COLAB_CFG}" upload -s "${SESSION_NAME}" /tmp/dendritic-swr.tar.gz /content/dendritic-swr.tar.gz
 
-echo "[4/5] Running full training & evaluation on L4 (--timeout 14400) for ${METHOD} @ ${MODEL_NAME}..."
-colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py --env "MODEL_NAME=${MODEL_NAME}" --env "METHOD=${METHOD}" --timeout 14400
+echo "[4/5] Running full training & evaluation on L4 (--timeout 14400)..."
+colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py \
+  --env "MODEL_NAME=${MODEL_NAME}" \
+  --env "METHOD=${METHOD}" \
+  --env "BENCHMARK=${BENCHMARK}" \
+  --env "SAMPLES_PER_TASK=${SAMPLES_PER_TASK}" \
+  --env "BATCH_SIZE=${BATCH_SIZE}" \
+  --env "GRAD_ACCUM=${GRAD_ACCUM}" \
+  --env "SEED=${SEED}" \
+  --timeout 14400
 
 echo "[5/5] Downloading results into ./${RESULTS_DIR}/..."
 mkdir -p "${RESULTS_DIR}"

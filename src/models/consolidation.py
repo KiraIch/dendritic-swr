@@ -25,6 +25,7 @@ class SWRConsolidator:
         noise_scale: float = 0.015,
         max_grad_norm: float = 0.5,
         reservoir_keep_ratio: float = 0.25,
+        freeze_teacher: bool = True,
     ) -> None:
         self.temperature = float(temperature)
         self.ce_weight = float(ce_weight)
@@ -33,11 +34,12 @@ class SWRConsolidator:
         self.noise_scale = float(noise_scale)
         self.max_grad_norm = float(max_grad_norm)
         self.reservoir_keep_ratio = float(reservoir_keep_ratio)
+        self.freeze_teacher = bool(freeze_teacher)
 
     def consolidate(
         self,
         model: DendriticSWRModel,
-        swr_buffer: HippocampalSWRBuffer,
+        swr_buffer: Any,
         sleep_optimizer: torch.optim.Optimizer,
         sleep_steps: int,
         batch_size: int,
@@ -78,22 +80,29 @@ class SWRConsolidator:
             batch = swr_buffer.sample(batch_size=batch_size, device=device)
             input_ids = batch["input_ids"]
             attention_mask = batch["attention_mask"]
-            weights = batch["weights"]  # [B]
+            weights = batch.get(
+                "weights",
+                torch.ones(input_ids.size(0), device=device, dtype=torch.float32),
+            )
 
             with torch.no_grad():
                 base_embeds = embed_layer(input_ids)
-                perturbed_embeds = swr_buffer.apply_counterfactual_perturbation(
-                    base_embeds,
-                    noise_scale=self.noise_scale,
-                    mix_prob=0.0,
-                )
+                if hasattr(swr_buffer, "apply_counterfactual_perturbation"):
+                    perturbed_embeds = swr_buffer.apply_counterfactual_perturbation(
+                        base_embeds,
+                        noise_scale=self.noise_scale,
+                        mix_prob=0.0,
+                    )
+                else:
+                    perturbed_embeds = base_embeds
 
             autocast_ctx = (
                 torch.amp.autocast("cuda", dtype=amp_dtype) if use_amp else nullcontext()
             )
 
-            # Stationary Teacher forward (dendrites ON + frozen pre-sleep slow weights)
-            with torch.no_grad(), model.teacher_mode(frozen_slow), autocast_ctx:
+            # Teacher forward (stationary frozen pre-sleep slow weights unless freeze_teacher=False ablation)
+            teacher_ctx = model.teacher_mode(frozen_slow) if self.freeze_teacher else model.dendrites_enabled(True)
+            with torch.no_grad(), teacher_ctx, autocast_ctx:
                 teacher_out = model(
                     inputs_embeds=perturbed_embeds,
                     attention_mask=attention_mask,

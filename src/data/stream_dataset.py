@@ -174,6 +174,7 @@ def build_fineweb_edu_stream(
 
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right"
 
     if logger:
         logger.info(
@@ -260,6 +261,159 @@ def build_fineweb_edu_stream(
     atomic_torch_save(serialized, cache_path)
     if logger:
         logger.info(f"Saved FineWeb-Edu stream cache to {cache_path}")
+    return tasks_out
+
+
+HIGH_SHIFT_SPECS: list[dict[str, Any]] = [
+    {
+        "domain": "python_code",
+        "dataset": "iamtarun/python_code_instructions_18k_alpaca",
+        "config": None,
+        "split": "train",
+        "formatter": lambda r: f"Instruction:\n{r.get('instruction', '')}\n\nInput:\n{r.get('input', '')}\n\nOutput:\n{r.get('output', '')}",
+    },
+    {
+        "domain": "gsm8k_math",
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "train",
+        "formatter": lambda r: f"Question: {r.get('question', '')}\nAnswer: {r.get('answer', '')}",
+    },
+    {
+        "domain": "pubmed_medical",
+        "dataset": "qiaojin/PubMedQA",
+        "config": "pqa_artificial",
+        "split": "train",
+        "formatter": lambda r: f"Question: {r.get('question', '')}\nAnalysis: {r.get('long_answer', '')}",
+    },
+    {
+        "domain": "finance_alpaca",
+        "dataset": "gbharti/finance-alpaca",
+        "config": None,
+        "split": "train",
+        "formatter": lambda r: f"Instruction: {r.get('instruction', '')}\nResponse: {r.get('output', '')}",
+    },
+    {
+        "domain": "japanese_wiki",
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.ja",
+        "split": "train",
+        "formatter": lambda r: str(r.get("text", "")),
+    },
+    {
+        "domain": "german_wiki",
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.de",
+        "split": "train",
+        "formatter": lambda r: str(r.get("text", "")),
+    },
+]
+
+
+def build_high_shift_stream(
+    tokenizer: Any,
+    cache_dir: Path,
+    num_tasks: int = 6,
+    samples_per_task: int = 1000,
+    eval_split: float = 0.1,
+    seq_len: int = 256,
+    seed: int = 42,
+    logger: logging.Logger | None = None,
+) -> list[dict[str, Any]]:
+    """Build or load cached 6-task high-forgetting stress benchmark (code/math/med/fin/ja/de)."""
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    specs = HIGH_SHIFT_SPECS[:num_tasks]
+    cache_path = cache_dir / f"high_shift_{num_tasks}tasks_{samples_per_task}_{seq_len}_s{seed}.pt"
+
+    if cache_path.exists() and cache_path.stat().st_size > 0:
+        if logger:
+            logger.info(f"Loading cached high-shift stream from {cache_path}")
+        cached = torch.load(cache_path, map_location="cpu", weights_only=False)
+        return [
+            {
+                "task_id": item["task_id"],
+                "domain": item["domain"],
+                "train": TaskDataset(item["train_ids"], item["train_mask"]),
+                "eval": TaskDataset(item["eval_ids"], item["eval_mask"]),
+            }
+            for item in cached
+        ]
+
+    from datasets import load_dataset
+
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right"
+
+    rng = random.Random(seed)
+    serialized: list[dict[str, Any]] = []
+    tasks_out: list[dict[str, Any]] = []
+
+    for task_id, spec in enumerate(specs):
+        domain = spec["domain"]
+        if logger:
+            logger.info(f"[High-Shift] Streaming {spec['dataset']} ({domain})...")
+        ds_kwargs: dict[str, Any] = {"split": spec["split"], "streaming": True}
+        if spec["config"] is not None:
+            ds_kwargs["name"] = spec["config"]
+        stream = load_dataset(spec["dataset"], **ds_kwargs)
+
+        items: list[tuple[torch.Tensor, torch.Tensor]] = []
+        for row in stream:
+            text = spec["formatter"](row).strip()
+            if len(text) < 80:
+                continue
+            enc = tokenizer(
+                text,
+                truncation=True,
+                max_length=seq_len,
+                padding="max_length",
+                return_tensors="pt",
+            )
+            ids = enc["input_ids"].squeeze(0).to(dtype=torch.int32)
+            mask = enc["attention_mask"].squeeze(0).to(dtype=torch.uint8)
+            if int(mask.sum().item()) < 24:
+                continue
+            items.append((ids, mask))
+            if len(items) >= samples_per_task:
+                break
+
+        if len(items) < 10:
+            raise RuntimeError(f"Insufficient samples collected for high-shift domain '{domain}': {len(items)}")
+
+        rng.shuffle(items)
+        n_eval = max(1, int(len(items) * eval_split))
+        eval_items = items[:n_eval]
+        train_items = items[n_eval:]
+
+        train_ids = torch.stack([x[0] for x in train_items]).to(dtype=torch.long)
+        train_mask = torch.stack([x[1] for x in train_items]).to(dtype=torch.long)
+        eval_ids = torch.stack([x[0] for x in eval_items]).to(dtype=torch.long)
+        eval_mask = torch.stack([x[1] for x in eval_items]).to(dtype=torch.long)
+
+        serialized.append(
+            {
+                "task_id": task_id,
+                "domain": domain,
+                "train_ids": train_ids.to(dtype=torch.int32),
+                "train_mask": train_mask.to(dtype=torch.uint8),
+                "eval_ids": eval_ids.to(dtype=torch.int32),
+                "eval_mask": eval_mask.to(dtype=torch.uint8),
+            }
+        )
+        tasks_out.append(
+            {
+                "task_id": task_id,
+                "domain": domain,
+                "train": TaskDataset(train_ids, train_mask),
+                "eval": TaskDataset(eval_ids, eval_mask),
+            }
+        )
+
+    atomic_torch_save(serialized, cache_path)
+    if logger:
+        logger.info(f"Saved high-shift stream cache to {cache_path}")
     return tasks_out
 
 

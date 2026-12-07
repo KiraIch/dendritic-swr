@@ -13,7 +13,12 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from src.data.stream_dataset import build_fineweb_edu_stream, build_synthetic_stream
-from src.models.baselines import EWCBaseline, StandardLoRABaseline
+from src.models.baselines import (
+    EWCBaseline,
+    OLoRABaseline,
+    SIBaseline,
+    StandardLoRABaseline,
+)
 from src.models.dendritic_layer import DendriticSWRModel
 from src.utils.metrics import compute_cl_metrics, get_amp_dtype
 from src.utils.persistence import DEFAULT_DRIVE_DIR
@@ -106,23 +111,40 @@ def main() -> None:
     model_name = ckpt.get("model_name", args.model_name)
 
     dtype = get_amp_dtype(device)
-    if method == "dendritic_swr":
+    rank = int(ckpt.get("lora_rank", 4))
+    if method.startswith("dendritic"):
         model: torch.nn.Module = DendriticSWRModel(
             model_name=model_name,
             dummy_mode=args.dummy_mode,
             torch_dtype=dtype,
         )
-    elif method in ("lora", "lora_replay"):
+    elif method == "o_lora":
+        model = OLoRABaseline(
+            model_name=model_name,
+            dummy_mode=args.dummy_mode,
+            torch_dtype=dtype,
+            rank=rank,
+        )
+    elif method == "si":
+        model = SIBaseline(
+            model_name=model_name,
+            dummy_mode=args.dummy_mode,
+            torch_dtype=dtype,
+            rank=rank,
+        )
+    elif method in ("lora", "lora_replay", "lora_surprisal_replay", "lora_kl_replay", "lora_param_matched", "der"):
         model = StandardLoRABaseline(
             model_name=model_name,
             dummy_mode=args.dummy_mode,
             torch_dtype=dtype,
+            rank=rank,
         )
     elif method == "ewc":
         model = EWCBaseline(
             model_name=model_name,
             dummy_mode=args.dummy_mode,
             torch_dtype=dtype,
+            rank=rank,
         )
     else:
         raise ValueError(f"Unsupported method '{method}' in checkpoint.")
