@@ -7,6 +7,7 @@ set -euo pipefail
 COLAB_CFG="/tmp/colab_dendritic_swr.json"
 SESSION_NAME="${1:-dendritic-swr-l4}"
 MODEL_NAME="${MODEL_NAME:-Qwen/Qwen2.5-0.5B}"
+METHOD="${METHOD:-all}"
 RESULTS_DIR="${RESULTS_DIR:-results}"
 LOG_FILE="${LOG_FILE:-EXPERIMENT_LOG.md}"
 MAX_RETRIES=10
@@ -44,8 +45,8 @@ fi
 echo "[3/5] Uploading repository tarball..."
 colab --config "${COLAB_CFG}" upload -s "${SESSION_NAME}" /tmp/dendritic-swr.tar.gz /content/dendritic-swr.tar.gz
 
-echo "[4/5] Running full training & evaluation on L4 (--timeout 14400) for ${MODEL_NAME}..."
-colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py --env "MODEL_NAME=${MODEL_NAME}" --timeout 14400
+echo "[4/5] Running full training & evaluation on L4 (--timeout 14400) for ${METHOD} @ ${MODEL_NAME}..."
+colab --config "${COLAB_CFG}" exec -s "${SESSION_NAME}" -f scripts/colab_remote_runner.py --env "MODEL_NAME=${MODEL_NAME}" --env "METHOD=${METHOD}" --timeout 14400
 
 echo "[5/5] Downloading results into ./${RESULTS_DIR}/..."
 mkdir -p "${RESULTS_DIR}"

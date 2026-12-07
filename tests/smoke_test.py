@@ -129,7 +129,38 @@ def main() -> None:
         )
         if eval_res.returncode != 0:
             raise RuntimeError(f"eval.py failed:\n{eval_res.stdout}\n{eval_res.stderr}")
-        print("SMOKE TEST PASSED: full run + interrupt/auto-resume + eval.py verified.")
+
+        # 4. Verify lora_replay ablation baseline end-to-end
+        replay_dir = tmp_root / "lora_replay_run"
+        _run_train(
+            [
+                "--dummy_mode",
+                "--local_mode",
+                "--checkpoint_dir",
+                str(replay_dir),
+                "--method",
+                "lora_replay",
+                "--num_tasks",
+                "3",
+                "--samples_per_task",
+                "24",
+                "--max_steps_per_task",
+                "4",
+                "--save_steps",
+                "2",
+                "--sleep_steps",
+                "3",
+                "--batch_size",
+                "2",
+                "--grad_accum",
+                "2",
+                "--seq_len",
+                "32",
+            ]
+        )
+        replay_json = json.loads((replay_dir / "final_results.json").read_text(encoding="utf-8"))
+        assert "lora_replay" in replay_json["results"], "Missing lora_replay in final_results.json"
+        print("SMOKE TEST PASSED: full run + interrupt/auto-resume + eval.py + lora_replay verified.")
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
 

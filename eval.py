@@ -112,7 +112,7 @@ def main() -> None:
             dummy_mode=args.dummy_mode,
             torch_dtype=dtype,
         )
-    elif method == "lora":
+    elif method in ("lora", "lora_replay"):
         model = StandardLoRABaseline(
             model_name=model_name,
             dummy_mode=args.dummy_mode,

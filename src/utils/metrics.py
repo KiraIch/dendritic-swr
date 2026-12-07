@@ -100,7 +100,7 @@ def format_comparison_table(results_by_method: dict[str, dict[str, Any]]) -> str
     )
     sep = "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
     rows = [headers, sep]
-    ordered = ["dendritic_swr", "lora", "ewc"]
+    ordered = ["dendritic_swr", "lora_replay", "lora", "ewc"]
     keys = [k for k in ordered if k in results_by_method] + [
         k for k in results_by_method if k not in ordered
     ]

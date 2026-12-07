@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import math
+import random
 from contextlib import nullcontext
+from typing import Any
 
 import torch
 import torch.nn as nn
@@ -236,3 +238,81 @@ class EWCBaseline(StandardLoRABaseline):
             self.fisher_dict = {k: v.clone() for k, v in fisher.items()}
         if isinstance(prev, dict):
             self.prev_params_dict = {k: v.clone() for k, v in prev.items()}
+
+
+class RandomReplayBuffer:
+    """Uniform random reservoir buffer (no surprisal gating) for LoRA+Replay ablation."""
+
+    def __init__(self, capacity: int = 512, seed: int = 42) -> None:
+        self.capacity = int(capacity)
+        self.rng = random.Random(seed)
+        self.seen: int = 0
+        self.episodes: list[tuple[torch.Tensor, torch.Tensor, int]] = []
+
+    def __len__(self) -> int:
+        return len(self.episodes)
+
+    def add_batch(self, input_ids: torch.Tensor, attention_mask: torch.Tensor, task_id: int) -> None:
+        ids_cpu = input_ids.detach().to("cpu", dtype=torch.int32)
+        mask_cpu = attention_mask.detach().to("cpu", dtype=torch.uint8)
+        for i in range(ids_cpu.size(0)):
+            self.seen += 1
+            item = (ids_cpu[i].clone(), mask_cpu[i].clone(), int(task_id))
+            if len(self.episodes) < self.capacity:
+                self.episodes.append(item)
+            else:
+                j = self.rng.randrange(self.seen)
+                if j < self.capacity:
+                    self.episodes[j] = item
+
+    def sample(self, batch_size: int, device: torch.device) -> dict[str, torch.Tensor]:
+        if not self.episodes:
+            raise RuntimeError("Cannot sample from an empty RandomReplayBuffer.")
+        k = min(batch_size, len(self.episodes))
+        chosen = self.rng.choices(self.episodes, k=k)
+        return {
+            "input_ids": torch.stack([ep[0] for ep in chosen]).to(device=device, dtype=torch.long),
+            "attention_mask": torch.stack([ep[1] for ep in chosen]).to(device=device, dtype=torch.long),
+        }
+
+    def prune_to_reservoir(self, keep_ratio: float = 0.25) -> int:
+        total_before = len(self.episodes)
+        target_keep = max(0, int(self.capacity * keep_ratio))
+        if total_before == 0 or target_keep == 0:
+            self.episodes.clear()
+            return total_before
+
+        by_task: dict[int, list[tuple[torch.Tensor, torch.Tensor, int]]] = {}
+        for ep in self.episodes:
+            by_task.setdefault(ep[2], []).append(ep)
+
+        per_task = max(1, target_keep // len(by_task))
+        retained: list[tuple[torch.Tensor, torch.Tensor, int]] = []
+        for tid in sorted(by_task.keys()):
+            eps = by_task[tid]
+            if len(eps) > per_task:
+                retained.extend(self.rng.sample(eps, k=per_task))
+            else:
+                retained.extend(eps)
+
+        if len(retained) > target_keep:
+            retained = self.rng.sample(retained, k=target_keep)
+        self.episodes = retained
+        return total_before - len(self.episodes)
+
+    def state_dict(self) -> dict[str, Any]:
+        return {
+            "capacity": self.capacity,
+            "seen": self.seen,
+            "rng_state": self.rng.getstate(),
+            "episodes": [(ep[0], ep[1], ep[2]) for ep in self.episodes],
+        }
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        self.capacity = int(state.get("capacity", self.capacity))
+        self.seen = int(state.get("seen", 0))
+        if "rng_state" in state:
+            self.rng.setstate(state["rng_state"])
+        self.episodes = [
+            (ep[0].clone(), ep[1].clone(), int(ep[2])) for ep in state.get("episodes", [])
+        ]

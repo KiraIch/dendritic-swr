@@ -18,7 +18,7 @@ from torch.utils.data import DataLoader
 
 from eval import evaluate_all_tasks
 from src.data.stream_dataset import build_fineweb_edu_stream, build_synthetic_stream
-from src.models.baselines import EWCBaseline, StandardLoRABaseline
+from src.models.baselines import EWCBaseline, RandomReplayBuffer, StandardLoRABaseline
 from src.models.consolidation import SWRConsolidator
 from src.models.dendritic_layer import DendriticSWRModel
 from src.models.swr_buffer import HippocampalSWRBuffer
@@ -76,7 +76,7 @@ def _build_model(
             dummy_mode=dummy_mode,
             torch_dtype=dtype,
         )
-    elif method == "lora":
+    elif method in ("lora", "lora_replay"):
         model = StandardLoRABaseline(
             model_name=model_name,
             dummy_mode=dummy_mode,
@@ -108,7 +108,7 @@ def _make_checkpoint_payload(
     model: torch.nn.Module,
     wake_optimizer: torch.optim.Optimizer,
     sleep_optimizer: torch.optim.Optimizer | None = None,
-    swr_buffer: HippocampalSWRBuffer | None = None,
+    swr_buffer: HippocampalSWRBuffer | RandomReplayBuffer | None = None,
 ) -> dict[str, Any]:
     return {
         "current_method": method,
@@ -156,7 +156,7 @@ def run_method(
 
     eval_loaders = [DataLoader(t["eval"], batch_size=args.batch_size, shuffle=False) for t in tasks]
 
-    swr_buffer: HippocampalSWRBuffer | None = None
+    swr_buffer: HippocampalSWRBuffer | RandomReplayBuffer | None = None
     consolidator: SWRConsolidator | None = None
     sleep_optimizer: torch.optim.Optimizer | None = None
 
@@ -182,6 +182,11 @@ def run_method(
     else:
         assert isinstance(model, StandardLoRABaseline)
         wake_optimizer = torch.optim.AdamW(model.trainable_parameters(), lr=args.wake_lr, weight_decay=0.01)
+        if method == "lora_replay":
+            swr_buffer = RandomReplayBuffer(capacity=args.buffer_capacity, seed=args.seed)
+            sleep_optimizer = torch.optim.AdamW(
+                model.trainable_parameters(), lr=args.sleep_lr, weight_decay=0.01
+            )
 
     start_task_id = 0
     start_step_in_task = 0
@@ -283,7 +288,7 @@ def run_method(
                 accum_count += 1
 
                 if method == "dendritic_swr":
-                    assert swr_buffer is not None
+                    assert isinstance(swr_buffer, HippocampalSWRBuffer)
                     surprisals = swr_buffer.compute_episode_surprisal(out.logits, input_ids, attention_mask)
                     swr_buffer.add_batch(
                         input_ids=input_ids,
@@ -291,6 +296,13 @@ def run_method(
                         surprisals=surprisals,
                         task_id=task_id,
                         step=global_step,
+                    )
+                elif method == "lora_replay":
+                    assert isinstance(swr_buffer, RandomReplayBuffer)
+                    swr_buffer.add_batch(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        task_id=task_id,
                     )
 
                 step_in_task += 1
@@ -408,6 +420,51 @@ def run_method(
                 assert isinstance(model, EWCBaseline)
                 model.update_fisher(train_loader, device=device, max_batches=32, use_bf16=use_bf16)
                 logger.info(f"[{method}] Updated diagonal Fisher matrix after Task {task_id}")
+            elif method == "lora_replay":
+                assert isinstance(model, StandardLoRABaseline)
+                assert isinstance(swr_buffer, RandomReplayBuffer) and sleep_optimizer is not None
+                if len(swr_buffer) > 0:
+                    model.train()
+                    replay_losses: list[float] = []
+                    for _ in range(args.sleep_steps):
+                        rep_batch = swr_buffer.sample(batch_size=args.batch_size, device=device)
+                        rep_ids = rep_batch["input_ids"]
+                        rep_mask = rep_batch["attention_mask"]
+                        autocast_ctx = (
+                            torch.amp.autocast("cuda", dtype=amp_dtype) if use_bf16 else nullcontext()
+                        )
+                        with autocast_ctx:
+                            rep_out = model(input_ids=rep_ids, attention_mask=rep_mask)
+                            rep_loss = _compute_causal_lm_loss(rep_out.logits, rep_ids, rep_mask)
+                        sleep_optimizer.zero_grad(set_to_none=True)
+                        scaler.scale(rep_loss).backward()
+                        scaler.unscale_(sleep_optimizer)
+                        torch.nn.utils.clip_grad_norm_(model.trainable_parameters(), 0.5)
+                        scaler.step(sleep_optimizer)
+                        scaler.update()
+                        replay_losses.append(float(rep_loss.detach().item()))
+                    sleep_optimizer.zero_grad(set_to_none=True)
+                    cleared = swr_buffer.prune_to_reservoir(keep_ratio=0.25)
+                    append_jsonl(
+                        {
+                            "event": "replay_consolidation",
+                            "method": method,
+                            "task_id": task_id,
+                            "domain": task["domain"],
+                            "global_step": global_step,
+                            "replay_loss_start": round(replay_losses[0], 6),
+                            "replay_loss_end": round(replay_losses[-1], 6),
+                            "replay_steps_run": len(replay_losses),
+                            "cleared_items": cleared,
+                            "retained_reservoir": len(swr_buffer),
+                        },
+                        metrics_path,
+                    )
+                    logger.info(
+                        f"[{method}] Random replay after Task {task_id}: "
+                        f"loss {replay_losses[0]:.4f} -> {replay_losses[-1]:.4f}, "
+                        f"cleared={cleared}, retained={len(swr_buffer)}"
+                    )
 
             # Evaluate across all tasks (dendrites OFF for dendritic_swr to test neocortical retention)
             if method == "dendritic_swr":
@@ -524,7 +581,7 @@ def parse_args() -> argparse.Namespace:
         "--method",
         type=str,
         default="all",
-        choices=["dendritic_swr", "lora", "ewc", "all"],
+        choices=["dendritic_swr", "lora", "ewc", "lora_replay", "all"],
     )
     parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-0.5B")
     parser.add_argument("--checkpoint_dir", type=str, default=DEFAULT_DRIVE_DIR)

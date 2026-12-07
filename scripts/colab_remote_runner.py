@@ -11,6 +11,7 @@ WORK_DIR = Path("/content/dendritic-swr")
 CKPT_DIR = Path("/content/dendritic_swr_ckpt")
 TAR_PATH = Path("/content/dendritic-swr.tar.gz")
 MODEL_NAME = os.environ.get("MODEL_NAME", "Qwen/Qwen2.5-0.5B")
+METHOD = os.environ.get("METHOD", "all")
 
 
 def run_cmd(cmd: list[str], cwd: Path | None = None) -> None:
@@ -46,14 +47,14 @@ def main() -> None:
         ]
     )
 
-    print(f"[Runner] Starting continual learning with model={MODEL_NAME}", flush=True)
+    print(f"[Runner] Starting continual learning with method={METHOD}, model={MODEL_NAME}", flush=True)
     run_cmd(
         [
             sys.executable,
             "-u",
             "train.py",
             "--method",
-            "all",
+            METHOD,
             "--model_name",
             MODEL_NAME,
             "--checkpoint_dir",
