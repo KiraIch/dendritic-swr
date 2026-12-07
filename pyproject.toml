@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dendritic-swr"
+version = "0.1.0"
+description = "Two-Compartment Dendritic Gating + Sleep Sharp-Wave Ripple (SWR) Consolidation Continual Learner"
+readme = "AGENTS.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.44",
+    "datasets>=2.20",
+    "accelerate>=0.33",
+    "numpy",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

@@ -1,0 +1,63 @@
+{"event": "train_step", "method": "dendritic_swr", "task_id": 0, "domain": "physics_astronomy", "step_in_task": 200, "global_step": 200, "loss": 2.685057, "swr_buffer_len": 369}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 0, "domain": "physics_astronomy", "step_in_task": 400, "global_step": 400, "loss": 2.66773, "swr_buffer_len": 512}
+{"event": "sleep_consolidation", "method": "dendritic_swr", "task_id": 0, "domain": "physics_astronomy", "global_step": 450, "sleep_kl_start": 0.007741, "sleep_kl_end": 0.006757, "sleep_steps_run": 12, "branches_reset": 69, "cleared_items": 384, "retained_reservoir": 128}
+{"event": "task_eval", "method": "dendritic_swr", "task_id": 0, "domain": "physics_astronomy", "global_step": 450, "avg_seen_ppl": 15.3743, "eval_losses": [2.732696, 2.496494, 2.772853, 2.746031, 2.623501, 2.665618]}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 1, "domain": "biology_medicine", "step_in_task": 150, "global_step": 600, "loss": 2.563747, "swr_buffer_len": 331}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 1, "domain": "biology_medicine", "step_in_task": 350, "global_step": 800, "loss": 2.528897, "swr_buffer_len": 512}
+{"event": "sleep_consolidation", "method": "dendritic_swr", "task_id": 1, "domain": "biology_medicine", "global_step": 900, "sleep_kl_start": 0.006135, "sleep_kl_end": 0.00668, "sleep_steps_run": 12, "branches_reset": 77, "cleared_items": 384, "retained_reservoir": 128}
+{"event": "task_eval", "method": "dendritic_swr", "task_id": 1, "domain": "biology_medicine", "global_step": 900, "avg_seen_ppl": 13.7479, "eval_losses": [2.732097, 2.495743, 2.77241, 2.745503, 2.623359, 2.665502]}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 2, "domain": "computer_science", "step_in_task": 100, "global_step": 1000, "loss": 2.764996, "swr_buffer_len": 339}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 2, "domain": "computer_science", "step_in_task": 300, "global_step": 1200, "loss": 2.77706, "swr_buffer_len": 512}
+{"event": "sleep_consolidation", "method": "dendritic_swr", "task_id": 2, "domain": "computer_science", "global_step": 1350, "sleep_kl_start": 0.007013, "sleep_kl_end": 0.006236, "sleep_steps_run": 12, "branches_reset": 79, "cleared_items": 386, "retained_reservoir": 126}
+{"event": "task_eval", "method": "dendritic_swr", "task_id": 2, "domain": "computer_science", "global_step": 1350, "avg_seen_ppl": 14.4831, "eval_losses": [2.730947, 2.495062, 2.771297, 2.745199, 2.62256, 2.664988]}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 3, "domain": "history_humanities", "step_in_task": 50, "global_step": 1400, "loss": 2.752191, "swr_buffer_len": 241}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 3, "domain": "history_humanities", "step_in_task": 250, "global_step": 1600, "loss": 2.799553, "swr_buffer_len": 512}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 3, "domain": "history_humanities", "step_in_task": 450, "global_step": 1800, "loss": 2.797436, "swr_buffer_len": 512}
+{"event": "sleep_consolidation", "method": "dendritic_swr", "task_id": 3, "domain": "history_humanities", "global_step": 1800, "sleep_kl_start": 0.006189, "sleep_kl_end": 0.005406, "sleep_steps_run": 12, "branches_reset": 83, "cleared_items": 384, "retained_reservoir": 128}
+{"event": "task_eval", "method": "dendritic_swr", "task_id": 3, "domain": "history_humanities", "global_step": 1800, "avg_seen_ppl": 14.7451, "eval_losses": [2.730215, 2.49461, 2.771025, 2.744209, 2.622213, 2.664336]}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 4, "domain": "mathematics", "step_in_task": 200, "global_step": 2000, "loss": 2.564253, "swr_buffer_len": 377}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 4, "domain": "mathematics", "step_in_task": 400, "global_step": 2200, "loss": 2.575826, "swr_buffer_len": 512}
+{"event": "sleep_consolidation", "method": "dendritic_swr", "task_id": 4, "domain": "mathematics", "global_step": 2250, "sleep_kl_start": 0.008013, "sleep_kl_end": 0.005622, "sleep_steps_run": 12, "branches_reset": 82, "cleared_items": 387, "retained_reservoir": 125}
+{"event": "task_eval", "method": "dendritic_swr", "task_id": 4, "domain": "mathematics", "global_step": 2250, "avg_seen_ppl": 14.5399, "eval_losses": [2.729727, 2.494531, 2.770169, 2.7437, 2.620954, 2.664018]}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 5, "domain": "economics_law", "step_in_task": 150, "global_step": 2400, "loss": 2.664939, "swr_buffer_len": 336}
+{"event": "train_step", "method": "dendritic_swr", "task_id": 5, "domain": "economics_law", "step_in_task": 350, "global_step": 2600, "loss": 2.638013, "swr_buffer_len": 512}
+{"event": "sleep_consolidation", "method": "dendritic_swr", "task_id": 5, "domain": "economics_law", "global_step": 2700, "sleep_kl_start": 0.007646, "sleep_kl_end": 0.00692, "sleep_steps_run": 12, "branches_reset": 92, "cleared_items": 386, "retained_reservoir": 126}
+{"event": "task_eval", "method": "dendritic_swr", "task_id": 5, "domain": "economics_law", "global_step": 2700, "avg_seen_ppl": 14.4958, "eval_losses": [2.729144, 2.494214, 2.769438, 2.74289, 2.619559, 2.662454]}
+{"event": "train_step", "method": "lora", "task_id": 0, "domain": "physics_astronomy", "step_in_task": 200, "global_step": 200, "loss": 2.685217, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 0, "domain": "physics_astronomy", "step_in_task": 400, "global_step": 400, "loss": 2.651662, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "lora", "task_id": 0, "domain": "physics_astronomy", "global_step": 450, "avg_seen_ppl": 15.1367, "eval_losses": [2.717122, 2.495871, 2.769092, 2.74857, 2.619807, 2.665877]}
+{"event": "train_step", "method": "lora", "task_id": 1, "domain": "biology_medicine", "step_in_task": 150, "global_step": 600, "loss": 2.535134, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 1, "domain": "biology_medicine", "step_in_task": 350, "global_step": 800, "loss": 2.54499, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "lora", "task_id": 1, "domain": "biology_medicine", "global_step": 900, "avg_seen_ppl": 13.6637, "eval_losses": [2.727309, 2.487884, 2.770589, 2.743946, 2.620677, 2.662479]}
+{"event": "train_step", "method": "lora", "task_id": 2, "domain": "computer_science", "step_in_task": 100, "global_step": 1000, "loss": 2.776686, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 2, "domain": "computer_science", "step_in_task": 300, "global_step": 1200, "loss": 2.756656, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "lora", "task_id": 2, "domain": "computer_science", "global_step": 1350, "avg_seen_ppl": 14.4172, "eval_losses": [2.727928, 2.496433, 2.760732, 2.747487, 2.620062, 2.662921]}
+{"event": "train_step", "method": "lora", "task_id": 3, "domain": "history_humanities", "step_in_task": 50, "global_step": 1400, "loss": 2.823654, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 3, "domain": "history_humanities", "step_in_task": 250, "global_step": 1600, "loss": 2.767221, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 3, "domain": "history_humanities", "step_in_task": 450, "global_step": 1800, "loss": 2.804215, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "lora", "task_id": 3, "domain": "history_humanities", "global_step": 1800, "avg_seen_ppl": 14.7618, "eval_losses": [2.735023, 2.498966, 2.773097, 2.738191, 2.624426, 2.661444]}
+{"event": "train_step", "method": "lora", "task_id": 4, "domain": "mathematics", "step_in_task": 200, "global_step": 2000, "loss": 2.574462, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 4, "domain": "mathematics", "step_in_task": 400, "global_step": 2200, "loss": 2.545238, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "lora", "task_id": 4, "domain": "mathematics", "global_step": 2250, "avg_seen_ppl": 14.5271, "eval_losses": [2.730617, 2.499749, 2.767708, 2.747011, 2.609755, 2.663924]}
+{"event": "train_step", "method": "lora", "task_id": 5, "domain": "economics_law", "step_in_task": 150, "global_step": 2400, "loss": 2.644112, "swr_buffer_len": 0}
+{"event": "train_step", "method": "lora", "task_id": 5, "domain": "economics_law", "step_in_task": 350, "global_step": 2600, "loss": 2.656257, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "lora", "task_id": 5, "domain": "economics_law", "global_step": 2700, "avg_seen_ppl": 14.5063, "eval_losses": [2.733856, 2.499072, 2.769619, 2.745027, 2.618747, 2.655961]}
+{"event": "train_step", "method": "ewc", "task_id": 0, "domain": "physics_astronomy", "step_in_task": 200, "global_step": 200, "loss": 2.676761, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 0, "domain": "physics_astronomy", "step_in_task": 400, "global_step": 400, "loss": 2.640402, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "ewc", "task_id": 0, "domain": "physics_astronomy", "global_step": 450, "avg_seen_ppl": 15.1516, "eval_losses": [2.718106, 2.493733, 2.769132, 2.746742, 2.619134, 2.665311]}
+{"event": "train_step", "method": "ewc", "task_id": 1, "domain": "biology_medicine", "step_in_task": 150, "global_step": 600, "loss": 2.562774, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 1, "domain": "biology_medicine", "step_in_task": 350, "global_step": 800, "loss": 2.525915, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "ewc", "task_id": 1, "domain": "biology_medicine", "global_step": 900, "avg_seen_ppl": 13.6441, "eval_losses": [2.726435, 2.485732, 2.771312, 2.743409, 2.621656, 2.661654]}
+{"event": "train_step", "method": "ewc", "task_id": 2, "domain": "computer_science", "step_in_task": 100, "global_step": 1000, "loss": 2.782362, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 2, "domain": "computer_science", "step_in_task": 300, "global_step": 1200, "loss": 2.747485, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "ewc", "task_id": 2, "domain": "computer_science", "global_step": 1350, "avg_seen_ppl": 14.4106, "eval_losses": [2.728561, 2.494898, 2.760042, 2.746035, 2.620324, 2.662897]}
+{"event": "train_step", "method": "ewc", "task_id": 3, "domain": "history_humanities", "step_in_task": 50, "global_step": 1400, "loss": 2.828761, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 3, "domain": "history_humanities", "step_in_task": 250, "global_step": 1600, "loss": 2.778621, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 3, "domain": "history_humanities", "step_in_task": 450, "global_step": 1800, "loss": 2.791709, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "ewc", "task_id": 3, "domain": "history_humanities", "global_step": 1800, "avg_seen_ppl": 14.7565, "eval_losses": [2.736041, 2.497693, 2.772044, 2.737894, 2.624814, 2.662332]}
+{"event": "train_step", "method": "ewc", "task_id": 4, "domain": "mathematics", "step_in_task": 200, "global_step": 2000, "loss": 2.571858, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 4, "domain": "mathematics", "step_in_task": 400, "global_step": 2200, "loss": 2.549656, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "ewc", "task_id": 4, "domain": "mathematics", "global_step": 2250, "avg_seen_ppl": 14.5313, "eval_losses": [2.731359, 2.499086, 2.768037, 2.747099, 2.610564, 2.663077]}
+{"event": "train_step", "method": "ewc", "task_id": 5, "domain": "economics_law", "step_in_task": 150, "global_step": 2400, "loss": 2.670691, "swr_buffer_len": 0}
+{"event": "train_step", "method": "ewc", "task_id": 5, "domain": "economics_law", "step_in_task": 350, "global_step": 2600, "loss": 2.667485, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "ewc", "task_id": 5, "domain": "economics_law", "global_step": 2700, "avg_seen_ppl": 14.5019, "eval_losses": [2.734937, 2.497887, 2.769624, 2.744802, 2.618647, 2.654243]}

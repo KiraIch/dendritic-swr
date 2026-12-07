@@ -1,0 +1,92 @@
+2026-12-06 15:16:41 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-06 15:16:49 | INFO | Streaming HuggingFaceFW/fineweb-edu (sample-10BT) to collect 2000 samples x 6 domains (seq_len=256)...
+2026-12-06 15:17:25 | INFO | FineWeb-Edu scanned 10000 docs | counts={'physics_astronomy': 200, 'biology_medicine': 1631, 'computer_science': 309, 'history_humanities': 744, 'mathematics': 37, 'economics_law': 258}
+2026-12-06 15:18:50 | INFO | FineWeb-Edu scanned 70000 docs | counts={'physics_astronomy': 1350, 'biology_medicine': 2000, 'computer_science': 2000, 'history_humanities': 2000, 'mathematics': 276, 'economics_law': 1797}
+2026-12-06 15:24:38 | INFO | Saved FineWeb-Edu stream cache to /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-06 15:24:38 | INFO | === Starting method 'dendritic_swr' | model=Qwen/Qwen2.5-0.5B | dummy=False ===
+2026-12-06 15:25:11 | INFO | [dendritic_swr] Zero-shot baseline losses: [2.7331, 2.4968, 2.7729, 2.746, 2.6238, 2.6657]
+2026-12-06 15:26:36 | INFO | [dendritic_swr] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.6851 | swr_buf=369
+2026-12-06 15:27:56 | INFO | [dendritic_swr] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.6677 | swr_buf=512
+2026-12-06 15:28:21 | INFO | [dendritic_swr] Sleep consolidation after Task 0: KL 0.0077 -> 0.0068, branches_reset=69, cleared=384
+2026-12-06 15:28:36 | INFO | [dendritic_swr] Post-Task 0 eval | avg_seen_ppl=15.3743 | losses=[2.7327, 2.4965, 2.7729, 2.746, 2.6235, 2.6656]
+2026-12-06 15:28:36 | INFO | [dendritic_swr] Saved new best.pt & dendritic_swr_best.pt (avg_seen_ppl=15.3743)
+2026-12-06 15:29:37 | INFO | [dendritic_swr] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.5637 | swr_buf=331
+2026-12-06 15:30:55 | INFO | [dendritic_swr] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.5289 | swr_buf=512
+2026-12-06 15:31:39 | INFO | [dendritic_swr] Sleep consolidation after Task 1: KL 0.0061 -> 0.0067, branches_reset=77, cleared=384
+2026-12-06 15:31:54 | INFO | [dendritic_swr] Post-Task 1 eval | avg_seen_ppl=13.7479 | losses=[2.7321, 2.4957, 2.7724, 2.7455, 2.6234, 2.6655]
+2026-12-06 15:31:54 | INFO | [dendritic_swr] Saved new best.pt & dendritic_swr_best.pt (avg_seen_ppl=13.7479)
+2026-12-06 15:32:34 | INFO | [dendritic_swr] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.7650 | swr_buf=339
+2026-12-06 15:33:51 | INFO | [dendritic_swr] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.7771 | swr_buf=512
+2026-12-06 15:34:53 | INFO | [dendritic_swr] Sleep consolidation after Task 2: KL 0.0070 -> 0.0062, branches_reset=79, cleared=386
+2026-12-06 15:35:08 | INFO | [dendritic_swr] Post-Task 2 eval | avg_seen_ppl=14.4831 | losses=[2.7309, 2.4951, 2.7713, 2.7452, 2.6226, 2.665]
+2026-12-06 15:35:28 | INFO | [dendritic_swr] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.7522 | swr_buf=241
+2026-12-06 15:36:44 | INFO | [dendritic_swr] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.7996 | swr_buf=512
+2026-12-06 15:38:00 | INFO | [dendritic_swr] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.7974 | swr_buf=512
+2026-12-06 15:38:06 | INFO | [dendritic_swr] Sleep consolidation after Task 3: KL 0.0062 -> 0.0054, branches_reset=83, cleared=384
+2026-12-06 15:38:21 | INFO | [dendritic_swr] Post-Task 3 eval | avg_seen_ppl=14.7451 | losses=[2.7302, 2.4946, 2.771, 2.7442, 2.6222, 2.6643]
+2026-12-06 15:39:37 | INFO | [dendritic_swr] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.5643 | swr_buf=377
+2026-12-06 15:40:53 | INFO | [dendritic_swr] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.5758 | swr_buf=512
+2026-12-06 15:41:17 | INFO | [dendritic_swr] Sleep consolidation after Task 4: KL 0.0080 -> 0.0056, branches_reset=82, cleared=387
+2026-12-06 15:41:32 | INFO | [dendritic_swr] Post-Task 4 eval | avg_seen_ppl=14.5399 | losses=[2.7297, 2.4945, 2.7702, 2.7437, 2.621, 2.664]
+2026-12-06 15:42:28 | INFO | [dendritic_swr] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.6649 | swr_buf=336
+2026-12-06 15:43:43 | INFO | [dendritic_swr] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.6380 | swr_buf=512
+2026-12-06 15:44:25 | INFO | [dendritic_swr] Sleep consolidation after Task 5: KL 0.0076 -> 0.0069, branches_reset=92, cleared=386
+2026-12-06 15:44:40 | INFO | [dendritic_swr] Post-Task 5 eval | avg_seen_ppl=14.4958 | losses=[2.7291, 2.4942, 2.7694, 2.7429, 2.6196, 2.6625]
+2026-12-06 15:44:41 | INFO | === Starting method 'lora' | model=Qwen/Qwen2.5-0.5B | dummy=False ===
+2026-12-06 15:44:57 | INFO | [lora] Zero-shot baseline losses: [2.7331, 2.4968, 2.7729, 2.746, 2.6238, 2.6657]
+2026-12-06 15:45:18 | INFO | [lora] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.6852 | swr_buf=0
+2026-12-06 15:45:40 | INFO | [lora] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.6517 | swr_buf=0
+2026-12-06 15:46:00 | INFO | [lora] Post-Task 0 eval | avg_seen_ppl=15.1367 | losses=[2.7171, 2.4959, 2.7691, 2.7486, 2.6198, 2.6659]
+2026-12-06 15:46:17 | INFO | [lora] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.5351 | swr_buf=0
+2026-12-06 15:46:38 | INFO | [lora] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.5450 | swr_buf=0
+2026-12-06 15:47:04 | INFO | [lora] Post-Task 1 eval | avg_seen_ppl=13.6637 | losses=[2.7273, 2.4879, 2.7706, 2.7439, 2.6207, 2.6625]
+2026-12-06 15:47:04 | INFO | [lora] Saved new best.pt & lora_best.pt (avg_seen_ppl=13.6637)
+2026-12-06 15:47:15 | INFO | [lora] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.7767 | swr_buf=0
+2026-12-06 15:47:37 | INFO | [lora] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.7567 | swr_buf=0
+2026-12-06 15:48:08 | INFO | [lora] Post-Task 2 eval | avg_seen_ppl=14.4172 | losses=[2.7279, 2.4964, 2.7607, 2.7475, 2.6201, 2.6629]
+2026-12-06 15:48:14 | INFO | [lora] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.8237 | swr_buf=0
+2026-12-06 15:48:35 | INFO | [lora] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.7672 | swr_buf=0
+2026-12-06 15:48:57 | INFO | [lora] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.8042 | swr_buf=0
+2026-12-06 15:49:12 | INFO | [lora] Post-Task 3 eval | avg_seen_ppl=14.7618 | losses=[2.735, 2.499, 2.7731, 2.7382, 2.6244, 2.6614]
+2026-12-06 15:49:34 | INFO | [lora] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.5745 | swr_buf=0
+2026-12-06 15:49:56 | INFO | [lora] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.5452 | swr_buf=0
+2026-12-06 15:50:16 | INFO | [lora] Post-Task 4 eval | avg_seen_ppl=14.5271 | losses=[2.7306, 2.4997, 2.7677, 2.747, 2.6098, 2.6639]
+2026-12-06 15:50:33 | INFO | [lora] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.6441 | swr_buf=0
+2026-12-06 15:50:54 | INFO | [lora] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.6563 | swr_buf=0
+2026-12-06 15:51:20 | INFO | [lora] Post-Task 5 eval | avg_seen_ppl=14.5063 | losses=[2.7339, 2.4991, 2.7696, 2.745, 2.6187, 2.656]
+2026-12-06 15:51:20 | INFO | === Starting method 'ewc' | model=Qwen/Qwen2.5-0.5B | dummy=False ===
+2026-12-06 15:51:36 | INFO | [ewc] Zero-shot baseline losses: [2.7331, 2.4968, 2.7729, 2.746, 2.6238, 2.6657]
+2026-12-06 15:51:58 | INFO | [ewc] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.6768 | swr_buf=0
+2026-12-06 15:52:20 | INFO | [ewc] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.6404 | swr_buf=0
+2026-12-06 15:52:29 | INFO | [ewc] Updated diagonal Fisher matrix after Task 0
+2026-12-06 15:52:44 | INFO | [ewc] Post-Task 0 eval | avg_seen_ppl=15.1516 | losses=[2.7181, 2.4937, 2.7691, 2.7467, 2.6191, 2.6653]
+2026-12-06 15:53:02 | INFO | [ewc] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.5628 | swr_buf=0
+2026-12-06 15:53:26 | INFO | [ewc] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.5259 | swr_buf=0
+2026-12-06 15:53:41 | INFO | [ewc] Updated diagonal Fisher matrix after Task 1
+2026-12-06 15:53:56 | INFO | [ewc] Post-Task 1 eval | avg_seen_ppl=13.6441 | losses=[2.7264, 2.4857, 2.7713, 2.7434, 2.6217, 2.6617]
+2026-12-06 15:53:56 | INFO | [ewc] Saved new best.pt & ewc_best.pt (avg_seen_ppl=13.6441)
+2026-12-06 15:54:08 | INFO | [ewc] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.7824 | swr_buf=0
+2026-12-06 15:54:32 | INFO | [ewc] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.7475 | swr_buf=0
+2026-12-06 15:54:53 | INFO | [ewc] Updated diagonal Fisher matrix after Task 2
+2026-12-06 15:55:09 | INFO | [ewc] Post-Task 2 eval | avg_seen_ppl=14.4106 | losses=[2.7286, 2.4949, 2.76, 2.746, 2.6203, 2.6629]
+2026-12-06 15:55:15 | INFO | [ewc] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.8288 | swr_buf=0
+2026-12-06 15:55:38 | INFO | [ewc] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.7786 | swr_buf=0
+2026-12-06 15:56:02 | INFO | [ewc] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.7917 | swr_buf=0
+2026-12-06 15:56:06 | INFO | [ewc] Updated diagonal Fisher matrix after Task 3
+2026-12-06 15:56:21 | INFO | [ewc] Post-Task 3 eval | avg_seen_ppl=14.7565 | losses=[2.736, 2.4977, 2.772, 2.7379, 2.6248, 2.6623]
+2026-12-06 15:56:45 | INFO | [ewc] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.5719 | swr_buf=0
+2026-12-06 15:57:09 | INFO | [ewc] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.5497 | swr_buf=0
+2026-12-06 15:57:18 | INFO | [ewc] Updated diagonal Fisher matrix after Task 4
+2026-12-06 15:57:33 | INFO | [ewc] Post-Task 4 eval | avg_seen_ppl=14.5313 | losses=[2.7314, 2.4991, 2.768, 2.7471, 2.6106, 2.6631]
+2026-12-06 15:57:51 | INFO | [ewc] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.6707 | swr_buf=0
+2026-12-06 15:58:15 | INFO | [ewc] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.6675 | swr_buf=0
+2026-12-06 15:58:30 | INFO | [ewc] Updated diagonal Fisher matrix after Task 5
+2026-12-06 15:58:45 | INFO | [ewc] Post-Task 5 eval | avg_seen_ppl=14.5019 | losses=[2.7349, 2.4979, 2.7696, 2.7448, 2.6186, 2.6542]
+2026-12-06 15:58:45 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dendritic_swr` | 14.4958 | +0.0019 | +0.0285 | 0.00% | +0.0010 | 7.154 |
+| `lora` | 14.5063 | -0.0105 | -0.1522 | 1.06% | +0.0006 | 3.986 |
+| `ewc` | 14.5019 | -0.0107 | -0.1547 | 1.08% | +0.0012 | 4.855 |
+2026-12-06 15:58:45 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-06 15:58:45 | INFO | Training entrypoint exiting with code=0
