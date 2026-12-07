@@ -21,7 +21,7 @@ echo "[2/5] Mounting Google Drive at /content/drive..."
 colab drivemount -s "${SESSION_NAME}" /content/drive
 
 echo "[3/5] Uploading repository to /content/dendritic-swr..."
-tar -czf /tmp/dendritic-swr.tar.gz --exclude='.venv' --exclude='.git' --exclude='__pycache__' .
+tar -czf /tmp/dendritic-swr.tar.gz --exclude='__pycache__' --exclude='*.pyc' src train.py eval.py pyproject.toml requirements.txt scripts
 colab upload -s "${SESSION_NAME}" /tmp/dendritic-swr.tar.gz /content/dendritic-swr.tar.gz
 colab exec -s "${SESSION_NAME}" --timeout 300 <<'EOF'
 %%bash

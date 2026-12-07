@@ -53,13 +53,14 @@ def main() -> None:
             if rec.get("event") == "sleep_consolidation":
                 sleep_events.append(rec)
 
+    bench_name = final_data.get("benchmark", "fineweb_edu")
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     lines: list[str] = [
         "# `dendritic-swr` Experiment Log",
         "",
         f"- **Generated**: {ts}",
         f"- **Backbone Model**: `{final_data.get('model_name', 'Qwen/Qwen2.5-0.5B')}`",
-        f"- **Benchmark**: `HuggingFaceFW/fineweb-edu` ({final_data.get('num_tasks', 6)} domains × {final_data.get('samples_per_task', 2000)} samples/domain)",
+        f"- **Benchmark**: `{bench_name}` ({final_data.get('num_tasks', 6)} tasks × {final_data.get('samples_per_task', 2000)} samples/task)",
         f"- **Seed**: `{final_data.get('seed', 42)}`",
         "",
         "## 1. Overall Continual Learning Comparison",
@@ -99,6 +100,13 @@ def main() -> None:
         fpath = results_dir / fname
         if fpath.exists():
             lines.append(f"- `{args.results_dir}/{fname}`: {fpath.stat().st_size:,} bytes")
+        elif fname == "best.pt" and (results_dir / "per_method").exists():
+            ckpts = sorted((results_dir / "per_method").glob("*_best.pt"))
+            if ckpts:
+                for c in ckpts:
+                    lines.append(f"- `{args.results_dir}/per_method/{c.name}`: {c.stat().st_size:,} bytes")
+            else:
+                lines.append(f"- `{args.results_dir}/best.pt`: MISSING")
         else:
             lines.append(f"- `{args.results_dir}/{fname}`: MISSING")
 

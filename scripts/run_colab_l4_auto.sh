@@ -91,7 +91,7 @@ if [[ ${#PENDING_METHODS[@]} -gt 0 ]]; then
     colab --config "${COLAB_CFG}" download -s "${SESSION_NAME}" /content/dendritic_swr_ckpt/final_results.json "${RESULTS_DIR}/per_method/${m}_final_results.json"
     colab --config "${COLAB_CFG}" download -s "${SESSION_NAME}" /content/dendritic_swr_ckpt/metrics.jsonl "${RESULTS_DIR}/per_method/${m}_metrics.jsonl"
     colab --config "${COLAB_CFG}" download -s "${SESSION_NAME}" /content/dendritic_swr_ckpt/train.log "${RESULTS_DIR}/per_method/${m}_train.log"
-    colab --config "${COLAB_CFG}" download -s "${SESSION_NAME}" /content/dendritic_swr_ckpt/best.pt "${RESULTS_DIR}/per_method/${m}_best.pt"
+    colab --config "${COLAB_CFG}" download -s "${SESSION_NAME}" /content/dendritic_swr_ckpt/best.pt "${RESULTS_DIR}/per_method/${m}_best.pt" || echo "  -> [Warn] ${m}_best.pt download timed out; JSON/logs already saved."
     test -s "${RESULTS_DIR}/per_method/${m}_final_results.json"
   done
 else

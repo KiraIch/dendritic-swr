@@ -15,5 +15,5 @@ for s in 123 2026; do
 done
 
 python3 scripts/analyze_multiseed.py \
-  --inputs results_qwen35_0.8b/final_results.json results_qwen35_0.8b_s123/final_results.json results_qwen35_0.8b_s2026/final_results.json \
+  --inputs results_qwen35_0.8b/final_results.json results_qwen35_0.8b_lora_replay/final_results.json results_qwen35_0.8b_s123/final_results.json results_qwen35_0.8b_s2026/final_results.json \
   --output MULTISEED_SUMMARY_qwen35_0.8b.md
