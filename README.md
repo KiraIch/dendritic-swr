@@ -13,9 +13,11 @@
 
 ---
 
-## Verified Benchmark Results (NVIDIA L4 24GB, `Qwen/Qwen2.5-0.5B`)
+## Verified Benchmark Results (NVIDIA L4 24GB)
 
-Evaluated on a 6-domain continual stream from `HuggingFaceFW/fineweb-edu` (`physics_astronomy`, `biology_medicine`, `computer_science`, `history_humanities`, `mathematics`, `economics_law`; 2,000 samples/domain, `seq_len=256`, `bfloat16` AMP + TF32, `seed=42`):
+Evaluated on a 6-domain continual stream from `HuggingFaceFW/fineweb-edu` (`physics_astronomy`, `biology_medicine`, `computer_science`, `history_humanities`, `mathematics`, `economics_law`; 2,000 samples/domain, `seq_len=256`, `bfloat16` AMP + TF32, `seed=42`).
+
+### 1. `Qwen/Qwen2.5-0.5B`
 
 | Method | Avg Final PPL (↓) | BWT (NLL, ↑) | BWT (PPL, ↑) | Forgetting Rate (↓) | FWT (NLL, ↑) | Peak VRAM (GB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -25,6 +27,16 @@ Evaluated on a 6-domain continual stream from `HuggingFaceFW/fineweb-edu` (`phys
 | `ewc` (LoRA + EWC) | 14.5019 | -0.0107 | -0.1547 | 1.08% | **+0.0012** | 4.855 |
 
 <sub>*v1 ablation lacked the stationary Teacher snapshot, clean CE anchor, and L2 slow-weight anchor, causing Teacher-Student co-drift during Task 1 sleep consolidation. See [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) and [EXPERIMENT_LOG_v1.md](EXPERIMENT_LOG_v1.md).</sub>
+
+### 2. `Qwen/Qwen3.5-0.8B`
+
+| Method | Avg Final PPL (↓) | BWT (NLL, ↑) | BWT (PPL, ↑) | Forgetting Rate (↓) | FWT (NLL, ↑) | Peak VRAM (GB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`dendritic_swr` (v2)** | **16.1949** | **+0.0052** | **+0.0851** | **0.00%** | **+0.0785** | 11.156 |
+| `lora` (Standard LoRA) | 16.4675 | -0.0170 | -0.2772 | 1.72% | +0.0665 | 6.221 |
+| `ewc` (LoRA + EWC) | 16.4796 | -0.0184 | -0.2993 | 1.86% | +0.0679 | 7.639 |
+
+<sub>Scaling from 0.5B to 0.8B widens `dendritic_swr`'s lead over LoRA/EWC from `-0.01` to `-0.27` PPL while maintaining `0.00%` forgetting and leading all methods on both BWT and FWT. See [EXPERIMENT_LOG_qwen35_0.8b.md](EXPERIMENT_LOG_qwen35_0.8b.md).</sub>
 
 ---
 
