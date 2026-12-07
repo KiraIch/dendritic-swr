@@ -1,4 +1,8 @@
-"""Remote runner executed on Colab VM via `colab exec -f`."""
+"""Remote runner executed on Colab VM via `colab exec -f`.
+
+Supports PHASE=setup (extract tarball + install packages once) and
+PHASE=run (run a single METHOD while reusing /content/dendritic_swr_ckpt/data_cache).
+"""
 
 import os
 import shutil
@@ -11,6 +15,7 @@ WORK_DIR = Path("/content/dendritic-swr")
 CKPT_DIR = Path("/content/dendritic_swr_ckpt")
 TAR_PATH = Path("/content/dendritic-swr.tar.gz")
 
+PHASE = os.environ.get("PHASE", "run")
 MODEL_NAME = os.environ.get("MODEL_NAME", "Qwen/Qwen2.5-0.5B")
 METHOD = os.environ.get("METHOD", "all")
 BENCHMARK = os.environ.get("BENCHMARK", "fineweb_edu")
@@ -25,7 +30,7 @@ def run_cmd(cmd: list[str], cwd: Path | None = None) -> None:
     subprocess.run(cmd, cwd=str(cwd) if cwd else None, check=True)
 
 
-def main() -> None:
+def do_setup() -> None:
     if WORK_DIR.exists():
         shutil.rmtree(WORK_DIR)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
@@ -38,7 +43,6 @@ def main() -> None:
         TAR_PATH.unlink()
 
     run_cmd(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"])
-
     run_cmd(
         [
             sys.executable,
@@ -52,6 +56,16 @@ def main() -> None:
             "accelerate>=0.33",
         ]
     )
+    print("[Runner] Setup complete.", flush=True)
+
+
+def do_run() -> None:
+    CKPT_DIR.mkdir(parents=True, exist_ok=True)
+    # Remove previous method's checkpoint/log files while preserving data_cache/
+    for fname in ("latest.pt", "best.pt", "final_results.json", "metrics.jsonl", "train.log"):
+        fpath = CKPT_DIR / fname
+        if fpath.exists():
+            fpath.unlink()
 
     print(
         f"[Runner] Starting method={METHOD} | model={MODEL_NAME} | benchmark={BENCHMARK} | seed={SEED}",
@@ -97,6 +111,15 @@ def main() -> None:
         print(f"[Runner] Artifact {fpath}: {size} bytes", flush=True)
         if size <= 0 and fname in ("best.pt", "final_results.json"):
             raise RuntimeError(f"Required artifact missing or empty: {fpath}")
+
+
+def main() -> None:
+    if PHASE == "setup":
+        do_setup()
+    elif PHASE == "run":
+        do_run()
+    else:
+        raise ValueError(f"Unknown PHASE: {PHASE}")
 
 
 if __name__ == "__main__":
