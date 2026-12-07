@@ -1,0 +1,40 @@
+2026-12-07 08:49:09 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-07 08:49:17 | INFO | Streaming HuggingFaceFW/fineweb-edu (sample-10BT) to collect 2000 samples x 6 domains (seq_len=256)...
+2026-12-07 08:49:51 | INFO | FineWeb-Edu scanned 10000 docs | counts={'physics_astronomy': 200, 'biology_medicine': 1631, 'computer_science': 309, 'history_humanities': 744, 'mathematics': 37, 'economics_law': 258}
+2026-12-07 08:51:05 | INFO | FineWeb-Edu scanned 70000 docs | counts={'physics_astronomy': 1350, 'biology_medicine': 2000, 'computer_science': 2000, 'history_humanities': 2000, 'mathematics': 276, 'economics_law': 1797}
+2026-12-07 08:55:13 | INFO | Saved FineWeb-Edu stream cache to /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-07 08:55:13 | INFO | === Starting method 'lora_replay' | model=Qwen/Qwen3.5-0.8B | dummy=False ===
+2026-12-07 08:56:13 | INFO | [lora_replay] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-07 08:59:32 | INFO | [lora_replay] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7616 | swr_buf=512
+2026-12-07 09:00:13 | INFO | [lora_replay] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7630 | swr_buf=512
+2026-12-07 09:00:34 | INFO | [lora_replay] Random replay after Task 0: loss 2.8678 -> 3.0085, cleared=384, retained=128
+2026-12-07 09:01:06 | INFO | [lora_replay] Post-Task 0 eval | avg_seen_ppl=16.2617 | losses=[2.7888, 2.6398, 2.8794, 2.9143, 2.7726, 2.7906]
+2026-12-07 09:01:06 | INFO | [lora_replay] Saved new best.pt & lora_replay_best.pt (avg_seen_ppl=16.2617)
+2026-12-07 09:01:37 | INFO | [lora_replay] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.6580 | swr_buf=512
+2026-12-07 09:02:19 | INFO | [lora_replay] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.7050 | swr_buf=512
+2026-12-07 09:02:50 | INFO | [lora_replay] Random replay after Task 1: loss 2.7798 -> 2.5395, cleared=384, retained=128
+2026-12-07 09:03:20 | INFO | [lora_replay] Post-Task 1 eval | avg_seen_ppl=15.1716 | losses=[2.8063, 2.6243, 2.8854, 2.9067, 2.7767, 2.7856]
+2026-12-07 09:03:20 | INFO | [lora_replay] Saved new best.pt & lora_replay_best.pt (avg_seen_ppl=15.1716)
+2026-12-07 09:03:41 | INFO | [lora_replay] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8905 | swr_buf=512
+2026-12-07 09:04:23 | INFO | [lora_replay] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8595 | swr_buf=512
+2026-12-07 09:05:04 | INFO | [lora_replay] Random replay after Task 2: loss 2.8997 -> 2.7918, cleared=386, retained=126
+2026-12-07 09:05:34 | INFO | [lora_replay] Post-Task 2 eval | avg_seen_ppl=16.0963 | losses=[2.8114, 2.6427, 2.8682, 2.9071, 2.7757, 2.788]
+2026-12-07 09:05:44 | INFO | [lora_replay] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.9511 | swr_buf=326
+2026-12-07 09:06:26 | INFO | [lora_replay] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9366 | swr_buf=512
+2026-12-07 09:07:07 | INFO | [lora_replay] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9340 | swr_buf=512
+2026-12-07 09:07:18 | INFO | [lora_replay] Random replay after Task 3: loss 2.7921 -> 2.3695, cleared=386, retained=126
+2026-12-07 09:07:48 | INFO | [lora_replay] Post-Task 3 eval | avg_seen_ppl=16.6156 | losses=[2.8146, 2.6397, 2.8787, 2.8891, 2.7768, 2.7829]
+2026-12-07 09:08:29 | INFO | [lora_replay] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7610 | swr_buf=512
+2026-12-07 09:09:11 | INFO | [lora_replay] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7043 | swr_buf=512
+2026-12-07 09:09:32 | INFO | [lora_replay] Random replay after Task 4: loss 2.6415 -> 2.7511, cleared=388, retained=124
+2026-12-07 09:10:02 | INFO | [lora_replay] Post-Task 4 eval | avg_seen_ppl=16.5385 | losses=[2.8155, 2.6475, 2.8804, 2.9061, 2.7578, 2.7905]
+2026-12-07 09:10:33 | INFO | [lora_replay] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7786 | swr_buf=512
+2026-12-07 09:11:14 | INFO | [lora_replay] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7333 | swr_buf=512
+2026-12-07 09:11:45 | INFO | [lora_replay] Random replay after Task 5: loss 2.6654 -> 2.5042, cleared=386, retained=126
+2026-12-07 09:12:15 | INFO | [lora_replay] Post-Task 5 eval | avg_seen_ppl=16.4520 | losses=[2.8161, 2.6445, 2.8784, 2.8965, 2.7713, 2.7756]
+2026-12-07 09:12:15 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lora_replay` | 16.4520 | -0.0157 | -0.2521 | 1.59% | +0.0672 | 6.696 |
+2026-12-07 09:12:15 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-07 09:12:15 | INFO | Training entrypoint exiting with code=0

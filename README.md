@@ -33,10 +33,11 @@ Evaluated on a 6-domain continual stream from `HuggingFaceFW/fineweb-edu` (`phys
 | Method | Avg Final PPL (↓) | BWT (NLL, ↑) | BWT (PPL, ↑) | Forgetting Rate (↓) | FWT (NLL, ↑) | Peak VRAM (GB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **`dendritic_swr` (v2)** | **16.1949** | **+0.0052** | **+0.0851** | **0.00%** | **+0.0785** | 11.156 |
+| `lora_replay` (LoRA + 25% Replay) | 16.4520 | -0.0157 | -0.2521 | 1.59% | +0.0672 | 6.696 |
 | `lora` (Standard LoRA) | 16.4675 | -0.0170 | -0.2772 | 1.72% | +0.0665 | 6.221 |
 | `ewc` (LoRA + EWC) | 16.4796 | -0.0184 | -0.2993 | 1.86% | +0.0679 | 7.639 |
 
-<sub>Scaling from 0.5B to 0.8B widens `dendritic_swr`'s lead over LoRA/EWC from `-0.01` to `-0.27` PPL while maintaining `0.00%` forgetting and leading all methods on both BWT and FWT. See [EXPERIMENT_LOG_qwen35_0.8b.md](EXPERIMENT_LOG_qwen35_0.8b.md).</sub>
+<sub>Scaling from 0.5B to 0.8B widens `dendritic_swr`'s lead over LoRA/EWC from `-0.01` to `-0.27` PPL while maintaining `0.00%` forgetting and leading all methods on both BWT and FWT. Adding matched-budget `lora_replay` accounts for only ~6% of the PPL improvement over `lora` (`16.4675 -> 16.4520`) and still suffers `1.59%` forgetting, isolating ~94% of the gain (`16.4520 -> 16.1949`, `0.00%` forgetting) to two-compartment dendritic gating + surprisal-gated SWR + stationary-teacher distillation. See [EXPERIMENT_LOG_qwen35_0.8b.md](EXPERIMENT_LOG_qwen35_0.8b.md) and [EXPERIMENT_LOG_qwen35_0.8b_lora_replay.md](EXPERIMENT_LOG_qwen35_0.8b_lora_replay.md).</sub>
 
 ---
 
@@ -57,3 +58,9 @@ python3 tests/smoke_test.py
 ./scripts/run_qwen35_0.8b_l4.sh
 ```
 Results and logs are saved to `results_qwen35_0.8b/` and `EXPERIMENT_LOG_qwen35_0.8b.md`.
+
+### 4. Run `LoRA + Random Replay` Ablation (`Qwen/Qwen3.5-0.8B`)
+```bash
+./scripts/run_lora_replay_qwen35_l4.sh
+```
+Results and logs are saved to `results_qwen35_0.8b_lora_replay/` and `EXPERIMENT_LOG_qwen35_0.8b_lora_replay.md`.
