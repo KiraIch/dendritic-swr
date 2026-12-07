@@ -25,8 +25,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "[1/5] Packing repository..."
-tar -czf /tmp/dendritic-swr.tar.gz --exclude='.venv' --exclude='.git' --exclude='__pycache__' --exclude='results*' .
+echo "[1/5] Packing repository source code..."
+tar -czf /tmp/dendritic-swr.tar.gz --exclude='__pycache__' --exclude='*.pyc' src train.py eval.py pyproject.toml requirements.txt scripts
 
 echo "[2/5] Provisioning Colab L4 GPU session '${SESSION_NAME}' for ${MODEL_NAME} (up to ${MAX_RETRIES} attempts)..."
 provisioned=0
