@@ -9,6 +9,7 @@ from pathlib import Path
 
 WORK_DIR = Path("/content/dendritic-swr")
 CKPT_DIR = Path("/content/dendritic_swr_ckpt")
+TAR_PATH = Path("/content/dendritic-swr.tar.gz")
 MODEL_NAME = os.environ.get("MODEL_NAME", "Qwen/Qwen2.5-0.5B")
 
 
