@@ -161,7 +161,7 @@ The wake objective is next-token cross-entropy on the current domain (`_compute_
 
 **Table 2.** Backbones and the runs performed on each.
 
-| Model | Role in this draft | Source |
+| Model | Role in this paper | Source |
 | --- | --- | --- |
 | `Qwen/Qwen3.5-0.8B` | main model; 3 seeds (42, 123, 2026); single-seed ablations and baselines | `--model_name Qwen/Qwen3.5-0.8B` override (`train.py` default is Qwen2.5-0.5B) |
 | `Qwen/Qwen3.5-2B` | single seed (42), 4 methods only | results_qwen35_2b |
@@ -354,7 +354,7 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 
 **Table 12.** Calibration of claims by the strength of their evidence.
 
-| Claim | Evidence in this draft | Strength |
+| Claim | Evidence in this paper | Strength |
 | --- | --- | --- |
 | Low-shift forgetting near 0% (clipped), versus 1–2.6% for other methods | 0.8B, 3 seeds; 2B and ablations, single seed | medium (n = 3; apical OFF in eval) |
 | Lower average final PPL than LoRA, EWC and LoRA + replay on low shift | paired t-test over 3 seeds, p < 0.01 for each | medium (n = 3, 2 df) |
@@ -438,7 +438,7 @@ The evidence supports a preliminary claim and no stronger one (see Table 12 for 
 
 ## Reproducibility, Data and Code Availability
 
-- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`.
+- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked).
 - **Configs.** Default arguments are in `train.py` `parse_args` (L870–905). Each reported group was launched by a suite script in `scripts/`: `run_suite1_ablations_qwen35_0.8b.sh` (eight ablation and control methods), `run_suite2_baselines_qwen35_0.8b.sh` (O-LoRA, DER, SI), `run_suite3_multiseed_qwen35_0.8b.sh` (seeds 123 and 2026 for dendritic_swr, lora_replay, lora, ewc), `run_suite4_high_shift_qwen35_0.8b.sh` (`BENCHMARK=high_shift`, 1000 samples per task, seven methods) and `run_suite5_scaling_qwen35_2b.sh` (Qwen3.5-2B, four methods). The seed-42 0.8B main run and the lora_replay run used `run_qwen35_0.8b_l4.sh` and `run_lora_replay_qwen35_l4.sh`. 
 **Code versions per result group.** Commits were mapped from the git history and the run timestamps in each `train.log` (UTC). Suite 1 ran while three fix commits were being made, so its code state is bracketed by `fa01104`, `162fffe` and `3d134e9`; those commits changed the runner, dataset caching, 2B memory handling and retry logic, and we did not diff the algorithm code across them beyond confirming the dendritic path was untouched between `2d3bda9` and `f45ee3f`.
 
@@ -478,63 +478,4 @@ Paper, figures and notes are in later commits (`fbb8c14` and after).
 
 ## References
 
-Keys are from `papers/references.bib`. Entries marked [CITE-NEEDED] are not in the bibliography or have not been checked against a primary source. No citation or number was made up.
-
-**Cited in text (in bib):**
-
-- [@mcclelland1995cls] McClelland, McNaughton & O'Reilly (1995). Psychological Review.
-- [@kumaran2016cls] Kumaran, Hassabis & McClelland (2016). Trends in Cognitive Sciences.
-- [@wilson1994reactivation] Wilson & McNaughton (1994). Science.
-- [@buzsaki2015swr] Buzsáki (2015). Hippocampus.
-- [@diekelmann2010sleep] Diekelmann & Born (2010). Nature Reviews Neuroscience.
-- [@poirazi2001capacity] Poirazi & Mel (2001). Neuron.
-- [@branco2010dendrite] Branco & Häusser (2010). Current Opinion in Neurobiology.
-- [@iyer2022dendrites] Iyer et al. (2022). Frontiers in Neurorobotics.
-- [@pes2024ttfs] Pes et al. (2024). AICAS.
-- [@masse2018xdg] Masse, Grant & Freedman (2018). PNAS.
-- [@tadros2022sleep] Tadros et al. (2022). Nature Communications.
-- [@vandeven2020brain] van de Ven, Siegelmann & Tolias (2020). Nature Communications.
-- [@bazhenov2026sleep] Bazhenov, Delanois & Krishnan (2026). arXiv:2606.08447 (preprint; peer review not confirmed).
-- [@kirkpatrick2017ewc] Kirkpatrick et al. (2017). PNAS.
-- [@zenke2017si] Zenke, Poole & Ganguli (2017). arXiv:1703.04200.
-- [@rebuffi2016icarl] Rebuffi et al. (2016). arXiv:1611.07725.
-- [@lopezpaz2017gem] Lopez-Paz & Ranzato (2017). arXiv:1706.08840.
-- [@chaudhry2018agem] Chaudhry et al. (2018). arXiv:1812.00420.
-- [@rolnick2018er] Rolnick et al. (2018). arXiv:1811.11682.
-- [@buzzega2020der] Buzzega et al. (2020). arXiv:2004.07211.
-- [@shin2017dgr] Shin et al. (2017). arXiv:1705.08690.
-- [@hayes2019remind] Hayes et al. (2019). arXiv:1910.02509.
-- [@wang2023cl_survey] Wang et al. (2023). arXiv:2302.00487.
-- [@vandeven2019scenarios] van de Ven & Tolias (2019). arXiv:1904.07734.
-- [@wu2024llmcl_survey] Wu et al. (2024). arXiv:2402.01364.
-- [@zheng2024lifelong_survey] Zheng et al. (2024). arXiv:2406.06391.
-- [@yang2024foundation_survey] Yang et al. (2024). arXiv:2405.18653.
-- [@luo2023forgetting] Luo et al. (2023). arXiv:2308.08747.
-- [@scialom2022continual] Scialom et al. (2022). arXiv:2205.12393.
-- [@ke2023cpt] Ke et al. (2023). arXiv:2302.03241.
-- [@ibrahim2024cpt] Ibrahim et al. (2024). arXiv:2403.08763.
-- [@hu2021lora] Hu et al. (2021). arXiv:2106.09685.
-- [@wang2023olora] Wang et al. (2023). arXiv:2310.14152.
-- [@liang2024inflora] Liang & Li (2024). arXiv:2404.00228.
-- [@bai2023qwen] Bai et al. (2023). arXiv:2309.16609. (Qwen-1; not the model used.)
-- [@qwen2024qwen25] Qwen Team (2024). arXiv:2412.15115.
-- [@qwen2025qwen3] Yang et al. (2025). arXiv:2505.09388.
-- [@dettmers2023qlora] listed in bib; not cited in this draft.
-
-**Required but not in bib:**
-
-- [@hinton2015distillation] Hinton, Vinyals & Dean (2015). arXiv:1503.02531.
-- [@schaul2016per] Schaul, Quan, Antonoglou & Silver (2016). ICLR 2016. arXiv:1511.05952.
-- [@larkum2013cellular] Larkum (2013). Trends in Neurosciences 36(3):141–151. doi:10.1016/j.tins.2012.11.006 (closed access; PDF not held).
-- [@shazeer2017moe] Shazeer et al. (2017). ICLR 2017. arXiv:1701.06538.
-- [@aljundi2018mas] Aljundi et al. (2018). ECCV 2018. doi:10.1007/978-3-030-01219-9_9.
-- [@mallya2018packnet] Mallya & Lazebnik (2018). CVPR 2018, pp. 7765–7773.
-- [@chaudhry2019tiny] Chaudhry et al. (2019). arXiv:1902.10486 (peer-reviewed venue not checked).
-- [@li2018lwf] Li & Hoiem (2018). IEEE TPAMI 40(12):2935–2947. doi:10.1109/TPAMI.2017.2773081.
-- [@penedo2024fineweb] Penedo et al. (2024). NeurIPS 2024. arXiv:2406.17557. [@lozhkov2024fineweb_edu] FineWeb-Edu dataset card (ODC-By 1.0).
-- [@student1908mean] Student (1908). Biometrika 6(1). doi:10.2307/2331554.
-- [@qwen2026qwen35] Qwen Team (2026), official blog; [@qwen2026qwen35_08b], [@qwen2026qwen35_2b] Hugging Face model cards (Apache-2.0). No technical report found for the Qwen3.5 text models.
-- Datasets: [@cobbe2021gsm8k] GSM8K (arXiv:2110.14168); [@jin2019pubmedqa] PubMedQA (EMNLP-IJCNLP 2019); [@gbharti_finance_alpaca]; [@iamtarun_python18k]; [@wikimedia_wikipedia_20231101] (Hugging Face dataset entries; see `papers/INDEX.md` for licenses).
-- [@lopezpaz2017gem] Lopez-Paz & Ranzato (2017). NeurIPS 2017. FWT and BWT definitions checked against the paper (§4.4).
-
----
+(Generated from `papers/references.bib` at PDF build time.)
