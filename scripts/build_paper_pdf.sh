@@ -30,6 +30,10 @@ link-citations: true
 geometry: margin=2.2cm
 fontsize: 10pt
 colorlinks: true
+header-includes:
+  - \\usepackage{{xurl}}
+  - \\emergencystretch=3em
+  - \\sloppy
 ---
 
 *Master Program for Health and Intelligent Medicine, National Taiwan University*
@@ -40,5 +44,5 @@ PY
 cd "${TMP}"
 FONT_ARGS=()
 [ -n "${FONT}" ] && FONT_ARGS=(-V mainfont="${FONT}")
-pandoc paper.md --citeproc --pdf-engine=tectonic "${FONT_ARGS[@]+"${FONT_ARGS[@]}"}" -o "${ROOT}/paper/PAPER_SUBMISSION.pdf"
+pandoc paper.md --lua-filter "${ROOT}/scripts/breakable_code.lua" --citeproc --pdf-engine=tectonic "${FONT_ARGS[@]+"${FONT_ARGS[@]}"}" -o "${ROOT}/paper/PAPER_SUBMISSION.pdf"
 echo "wrote ${ROOT}/paper/PAPER_SUBMISSION.pdf (font: ${FONT:-Latin Modern})"
