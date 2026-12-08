@@ -11,6 +11,9 @@ ORCID: https://orcid.org/0009-0008-2034-1781
 
 Sequential adaptation of language models overwrites earlier domains, the stability–plasticity problem. We study a preliminary two-compartment design that augments a frozen MLP with (i) a rank-4 slow adapter (basal compartment), (ii) a bank of 8 gated apical branches with top-2 routing, trained during wake, (iii) a surprisal-gated replay buffer, and (iv) an end-of-task sleep phase that distills the wake-phase teacher into the slow adapter against a frozen pre-sleep snapshot. On a six-domain FineWeb-Edu stream with Qwen3.5-0.8B over three seeds, the method reached an average final perplexity of 16.25 ± 0.16 versus 16.56 ± 0.21 for LoRA (paired t-test on seeds, p = 0.0087, n = 3, 2 degrees of freedom; the method had the lowest perplexity in each of the three seeds, and with so few seeds this is an exploratory indication, not a confirmatory result). Average forgetting, clipped at zero, was 0.01 ± 0.01% versus 1.96 ± 0.32% for LoRA. Evaluation disabled the apical branches. On a higher-shift six-task benchmark (single seed), forgetting was 4.97% versus 40.28% for LoRA, but a DER baseline reached comparable perplexity (11.91 vs 11.93) with higher forgetting (7.53%). Single-seed ablations suggest the frozen-teacher snapshot is necessary, while surprisal-based replay selection showed no advantage over random replay.
 
+
+**Keywords:** continual learning; catastrophic forgetting; language models; parameter-efficient fine-tuning; replay; sleep consolidation
+
 ---
 
 ## 1 Introduction
@@ -226,7 +229,6 @@ Let $L_{i,j}$ be the NLL on task $j$'s evaluation set after finishing task $i$ (
 - **Seeds.** Main multi-seed comparison: 42, 123 and 2026 (n = 3). All other results: seed 42 only. The seed sets Python, NumPy and PyTorch RNGs (`train.py` L81–87) and the data shuffle (`stream_dataset.py` L230, L361).
 - **Determinism.** `set_deterministic_seed` (`train.py` L81–86) seeds Python, NumPy and PyTorch (CPU and all CUDA devices) only. `torch.use_deterministic_algorithms` and `torch.backends.cudnn.deterministic` are not set anywhere in `train.py` or `src/` (grep on the current tree), and TF32 is enabled (`train.py` L925–926), so same-seed runs are not guaranteed to be bit-identical. A same-seed repeat has not been run; the seed-to-seed spread in §5.1 includes both seed and hardware nondeterminism only for different seeds.
 - **Precision.** bfloat16 autocast on NVIDIA L4 (24 GB), TF32 matmul enabled, float32 master weights for trainable adapters (`get_amp_dtype`, `metrics.py` L79–85; TF32 flags at `train.py` L925–926, checked on the current tree).
-- **Benchmark reporting.** Timings are NVIDIA L4 wall-clock times from `final_results.json` (`wall_clock_sec`), not M5 or MPS. The project's internal convention of reporting M5/MPS timings is not applicable to these runs, which were executed on Colab L4.
 
 ### 4.6 Parameter budget
 
@@ -248,7 +250,7 @@ Let $L_{i,j}$ be the NLL on task $j$'s evaluation set after finishing task $i$ (
 
 ## 5 Results
 
-All tables use the numbers in `notes/03_results_summary.md`. n is the number of seeds; "single" means seed 42 only. BWT and FWT in §5.1 were recomputed from the per-seed JSON files.
+All table values come from the per-run `final_results.json` files listed under Reproducibility. n is the number of seeds; "single" means seed 42 only. BWT and FWT in §5.1 were recomputed from the per-seed JSON files.
 
 ### 5.1 Main comparison: Qwen3.5-0.8B, FineWeb-Edu, n = 3 seeds
 
@@ -346,7 +348,7 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 | LoRA + random replay | 13.1369 | −0.0163 | 1.65 | +0.0369 | 6.432 | 1415.0 |
 | LoRA | 13.1458 | −0.0195 | 1.98 | +0.0385 | 6.192 | 1363.8 |
 
-**Interpretation.** Single seed and four methods only. SI, DER, O-LoRA and the ablations were not run at 2B. Dendritic wall-clock is 2.1–2.4 times that of the LoRA-family runs at this scale (notes/03 §5). This is a same-family (Qwen3.5) size comparison at one seed each. It is not a scaling-law result (§7).
+**Interpretation.** Single seed and four methods only. SI, DER, O-LoRA and the ablations were not run at 2B. Dendritic wall-clock is 2.1–2.4 times that of the LoRA-family runs at this scale. This is a same-family (Qwen3.5) size comparison at one seed each. It is not a scaling-law result (§7).
 
 ### 5.6 Calibration of claims by evidence
 
@@ -359,7 +361,7 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 | Large forgetting reduction versus LoRA under high shift | single seed | weak to medium |
 | Frozen teacher is required for stability | removing it gives 27.52 PPL and 28.09% forgetting (single seed; consistent with the earlier v1 failure) | medium |
 | Sleep contributes to retention | no-sleep ablation (single seed) is confounded by evaluation mode (§6) | **not supported** until re-evaluated |
-| Gain is not due to parameter count | rank-260 LoRA (12.78M params) is worse (2.60% forgetting, 16.56 PPL) | medium; but wake-phase count of dendritic (12.85M) is the same order (§4.6) |
+| Gain is not due to parameter count | rank-260 LoRA (12.78M params) is worse (2.60% forgetting, 16.56 PPL) | weak: rank-260 LoRA is untuned and the wake-phase count of dendritic (12.85M) is the same order (§4.6) |
 | Gain is not due to replay alone (low shift) | LoRA + random / KL / surprisal replay all near LoRA | medium |
 | Surprisal-based selection helps | random replay (16.17) is not worse than full (16.19) | **no evidence** |
 
@@ -390,7 +392,7 @@ The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n 
 
 **Caveat for "No sleep" (†).** `train.py` L740–751 sets `eval_with_dendrites = (method == "dendritic_no_sleep")`. The row was evaluated with apical branches ON, while the reference row and all other dendritic variants were evaluated with them OFF. The `train.log` for Suite 1 shows "eval (dendrites=True)" for this method at every task. The no-sleep row is therefore not comparable to the reference and **cannot be used to claim that sleep contributes** (16.36 vs 16.19 is confounded). Because the no-sleep variant never runs sleep, its slow adapter is never updated: `slow_B` is zero-initialized (`dendritic_layer.py` L206–210) and only apical parameters receive gradients in the wake phase (`set_phase`, L433–437). Evaluating it with dendrites OFF is therefore identical to the frozen pre-trained backbone, i.e. the zero-shot average PPL of 17.69 (`Zero-shot baseline losses` in `dendritic_no_sleep_train.log`, recomputed from the six task losses). The comparison that can be made is deployment cost: the no-sleep variant needs all 12,853,440 apical parameters at inference to reach 16.36, whereas the full method reaches 16.19 with the 196,608 slow-adapter parameters alone. This does not tell us how much sleep adds on top of wake training when both are evaluated in the same way.
 
-**Frozen teacher.** The no-frozen-teacher variant (`freeze_teacher=False`, teacher uses the live slow weights, `train.py` L357) drifts and collapses (27.52 PPL). This matches the v1 failure, but v1 changed five things at once (teacher, CE weight, L2 anchor, sleep learning rate, perturbation and mixup; notes/01 §5.4). The v1-to-v2 change is therefore a multi-variable revision, and the individual contributions of the other four changes were not isolated.
+**Frozen teacher.** The no-frozen-teacher variant (`freeze_teacher=False`, teacher uses the live slow weights, `train.py` L357) drifts and collapses (27.52 PPL). This matches the v1 failure, but v1 changed five things at once (teacher, CE weight, L2 anchor, sleep learning rate, perturbation and mixup). The v1-to-v2 change is therefore a multi-variable revision, and the individual contributions of the other four changes were not isolated.
 
 **Replay selection.** Surprisal-gated selection (16.19) is not better than random reservoir replay (16.17). The difference is inside single-seed noise. There is no evidence that the surprisal filter contributes. Three properties of the implementation bear on this. While the buffer holds fewer than 128 episodes (a quarter of its 512 capacity), every sequence is admitted; after that a sequence is admitted if its surprisal is at least the running mean plus 0.25 standard deviations, a low threshold (about 40% would pass if surprisal were roughly normal, which we did not check). When the buffer is full the lowest-priority episode is evicted, sampling is priority-weighted, and the post-sleep reservoir keeps the highest-priority quarter per task, so the filter is not purely an admission gate. The admission rate is not logged, so we cannot report it; the telemetry only shows that the buffer reached capacity at every task.
 
@@ -407,20 +409,22 @@ The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n 
 3. **Evaluation confound for the no-sleep ablation.** See §6. The no-sleep result is not usable as a sleep effect.
 4. **Forgetting clipped at zero.** `max(0, ·)` hides improvements. Values of 0.00% mean no earlier task finished worse than its diagonal, not that the loss was constant.
 5. **Parameter budget.** Wake-phase trainable parameters are about 65× rank-4 LoRA (12.85M vs 0.20M). Rank-260 LoRA is the nearest control but is not a matched-compute control. Wall-clock and FLOPs are not matched: dendritic runs take 1.8–2.4× the wall-clock on 0.8B (seed-123 dendritic 1,914 s against 785–1,037 s for the other methods; the 1,037 s and 946 s values are O-LoRA and DER from a separate single-seed suite), 2.4–3.1× on high_shift (1,247 s vs 404–512 s, seed 42) and 2.1–2.4× on 2B. The extra time is not explained by more optimizer steps in sleep: the LoRA + random-replay control ran 300 replay steps against 124 sleep steps for dendritic (0.8B, seed 42). Arithmetic alone does not explain the extra time: at hidden size 1,024 the two active apical branches and the router add 139,264 multiply–accumulates per token per layer against 11,010,048 for the frozen MLP (about 1.3%). The remainder comes from algorithmic extra work (a teacher forward pass during sleep, a pre-sleep evaluation each task) and from implementation costs (float32 context computation, a Python loop over the 8 branches in every layer, gather and scatter), and we did not profile or separate them. We also did not train LoRA longer to equalize cost; with a fixed data stream, longer LoRA training means more passes over the same data, which would change the forgetting behavior it is meant to control. The rank-260 control used the same wake learning rate (5e-4) as every other method; a different learning rate for a larger rank was not tried, so that control is not tuned.
-6. **Sleep budget is not equal across methods.** Dendritic sleep stops early (e.g., 12 steps at 0.5B; 50, 25, 12, 12, 13, 12 steps at 0.8B seed 42, notes/02 §1.1). LoRA + replay always runs 50 steps. Early stopping uses a KL threshold of 0.01, which is already below the starting value for the 0.5B runs, so the early stop fires immediately there.
+6. **Sleep budget is not equal across methods.** Dendritic sleep stops early (e.g., 12 steps at 0.5B; 50, 25, 12, 12, 13, 12 steps at 0.8B seed 42). LoRA + replay always runs 50 steps. Early stopping uses a KL threshold of 0.01, which is already below the starting value for the 0.5B runs, so the early stop fires immediately there.
 7. **Low-shift benchmark.** FineWeb-Edu domains are adjacent in distribution, and LoRA forgets only 1–2%. The regime favors no large differences. The high-shift benchmark is single-seed.
 8. **Domain labels.** FineWeb-Edu domains come from substring keyword counts, not from human or classifier labels. In a 4,000-document check, only about a third of documents were labeled, 55% of labels rest on exactly two keyword hits, and 38% of labels change or disappear under whole-word matching; a single-rater read of 36 labeled documents judged about 70% on topic (§4.2). The domains are keyword-defined topic buckets. The low-shift benchmark may not be as low-shift as intended. The same stream is used for every method, so label noise does not favor one method, but it limits how the "low-shift" label and the forgetting levels can be interpreted.
-9. **Stream prefix, not a random sample.** Documents are taken in streaming order (`stream_dataset.py`, L199–218 per notes/01). Representativeness of the streaming prefix is unknown.
+9. **Stream prefix, not a random sample.** Documents are taken in streaming order (`stream_dataset.py`, L199–218). Representativeness of the streaming prefix is unknown.
 10. **Evaluation set reuse.** The evaluation split is also used for `best.pt` selection (`avg_seen_ppl`, `train.py` L796). Reported numbers use the final row of the loss matrix, not `best.pt`, which reduces but does not remove the concern. No separate test set.
 11. **Padding in surprisal and EMA.** The surprisal top-25% term can include padded positions when the valid length is below T/4, and the causal EMA does not use the attention mask. Tokenizer padding is on the right (`stream_dataset.py` L183), so padded positions lie after real tokens and do not enter the EMA of earlier real tokens. Their effect on the surprisal term is not quantified.
 12. **Hyperparameters.** Chosen at one seed, with limited sweeps. The v2 sleep settings were tuned after the v1 failure, on the same evaluation data No separate validation split exists in the pipeline: the same evaluation split was used for tuning and reporting.
 13. **Determinism.** Deterministic CUDA algorithms are not enabled (§4.5). Same-seed repeats may differ. We expect this nondeterminism to be much smaller than the seed-to-seed standard deviation (about 0.16 PPL), but that is an expectation and has not been measured.
-14. **Hardware and precision.** NVIDIA L4 with bfloat16 autocast. No M5/MPS or CPU timing is reported.
+14. **Hardware and precision.** NVIDIA L4 with bfloat16 autocast; no CPU timing is reported.
 15. **Peak memory.** `max_memory_allocated` only. Reserved memory is excluded. Dendritic peak VRAM varies across runs (9.68–11.16 GB at 0.8B).
 16. **Scope of "scaling".** 0.5B (Qwen2.5) and 0.8B/2B (Qwen3.5) are different families, and each size was run once or with n = 3 on 0.8B only. No scaling claim is made.
-17. **Biological analogy.** Sharp-wave ripples, hippocampal replay, dendritic coincidence detection and slow neocortical consolidation are used as design motivation. The apical branch is a sparse mixture of small MLPs and gated multiplicatively. The sleep phase is offline distillation on buffered sequences. These are engineering approximations.
-18. **Baseline coverage.** Missing: MAS, PackNet, LwF, iCaRL-style exemplar methods on LM tasks, and a PEFT method beyond O-LoRA. Our DER is a DER-style reimplementation.
-19. **Qwen3.5 documentation.** No first-party technical report is in our bibliography (§4.1).
+17. **Missing control: fast-to-slow dual-weight distillation.** We did not run a control that keeps a fast and a slow weight set, trains the fast set during wake, and distills it into the slow set during sleep without apical routing or gating. Without it, the benefit cannot be attributed to the two-compartment structure rather than to fast-to-slow distillation in general.
+18. **Branch reset is heuristic.** Usage $f_k$ sums to 2 over branches (top-2), so uniform routing gives 0.25 per branch, above the 0.15 reset threshold. In practice the EMA rarely reaches that level within a task, and a fraction of the 192 branches is reset per sleep, but the threshold was not tuned and its effect was not ablated.
+19. **Biological analogy.** Sharp-wave ripples, hippocampal replay, dendritic coincidence detection and slow neocortical consolidation are used as design motivation. The apical branch is a sparse mixture of small MLPs and gated multiplicatively. The sleep phase is offline distillation on buffered sequences. These are engineering approximations.
+20. **Baseline coverage.** Missing: MAS, PackNet, LwF, iCaRL-style exemplar methods on LM tasks, and a PEFT method beyond O-LoRA. Our DER is a DER-style reimplementation.
+21. **Qwen3.5 documentation.** No first-party technical report is in our bibliography (§4.1).
 
 ---
 
@@ -434,7 +438,7 @@ The evidence supports a preliminary claim and no stronger one (see Table 12 for 
 
 ## Reproducibility, Data and Code Availability
 
-- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`. Tracked modifications exist (`.gitignore`, `HANDOFF.md`), and `notes/` and `papers/` are untracked.
+- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`.
 - **Configs.** Default arguments are in `train.py` `parse_args` (L870–905). Each reported group was launched by a suite script in `scripts/`: `run_suite1_ablations_qwen35_0.8b.sh` (eight ablation and control methods), `run_suite2_baselines_qwen35_0.8b.sh` (O-LoRA, DER, SI), `run_suite3_multiseed_qwen35_0.8b.sh` (seeds 123 and 2026 for dendritic_swr, lora_replay, lora, ewc), `run_suite4_high_shift_qwen35_0.8b.sh` (`BENCHMARK=high_shift`, 1000 samples per task, seven methods) and `run_suite5_scaling_qwen35_2b.sh` (Qwen3.5-2B, four methods). The seed-42 0.8B main run and the lora_replay run used `run_qwen35_0.8b_l4.sh` and `run_lora_replay_qwen35_l4.sh`. 
 **Code versions per result group.** Commits were mapped from the git history and the run timestamps in each `train.log` (UTC). Suite 1 ran while three fix commits were being made, so its code state is bracketed by `fa01104`, `162fffe` and `3d134e9`; those commits changed the runner, dataset caching, 2B memory handling and retry logic, and we did not diff the algorithm code across them beyond confirming the dendritic path was untouched between `2d3bda9` and `f45ee3f`.
 
