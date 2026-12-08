@@ -378,7 +378,7 @@ The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n 
 **Table 13.** Ablations and controls, Qwen3.5-0.8B, FineWeb-Edu, seed 42 (single run per row).
 
 | Variant | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓) | FWT NLL (↑) | Note |
-| --- | ---: | ---: | ---: | ---: | --- |
+| -------------- | --------: | --------: | --------: | --------: | ------------------------------ |
 | **Dendritic (full)** | 16.1949 | +0.0052 | 0.00 | +0.0785 | reference |
 | Frozen backbone (zero-shot) | 17.6919 | n/a | n/a | n/a | no training; equals the no-sleep variant with apical branches OFF, by construction (`slow_B` = 0) |
 | Random replay instead of surprisal | 16.1745 | +0.0048 | 0.02 | +0.0795 | not worse than full |
@@ -415,7 +415,7 @@ The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n 
 9. **Stream prefix, not a random sample.** Documents are taken in streaming order (`stream_dataset.py`, L199–218). Representativeness of the streaming prefix is unknown.
 10. **Evaluation set reuse.** The evaluation split is also used for `best.pt` selection (`avg_seen_ppl`, `train.py` L796). Reported numbers use the final row of the loss matrix, not `best.pt`, which reduces but does not remove the concern. No separate test set.
 11. **Padding in surprisal and EMA.** The surprisal top-25% term can include padded positions when the valid length is below T/4, and the causal EMA does not use the attention mask. Tokenizer padding is on the right (`stream_dataset.py` L183), so padded positions lie after real tokens and do not enter the EMA of earlier real tokens. Their effect on the surprisal term is not quantified.
-12. **Hyperparameters.** Chosen at one seed, with limited sweeps. The v2 sleep settings were tuned after the v1 failure, on the same evaluation data No separate validation split exists in the pipeline: the same evaluation split was used for tuning and reporting.
+12. **Hyperparameters.** Chosen at one seed, with limited sweeps. The v2 sleep settings were tuned after the v1 failure, on the same evaluation data. No separate validation split exists in the pipeline: the same evaluation split was used for tuning and reporting.
 13. **Determinism.** Deterministic CUDA algorithms are not enabled (§4.5). Same-seed repeats may differ. We expect this nondeterminism to be much smaller than the seed-to-seed standard deviation (about 0.16 PPL), but that is an expectation and has not been measured.
 14. **Hardware and precision.** NVIDIA L4 with bfloat16 autocast; no CPU timing is reported.
 15. **Peak memory.** `max_memory_allocated` only. Reserved memory is excluded. Dendritic peak VRAM varies across runs (9.68–11.16 GB at 0.8B).
@@ -452,13 +452,13 @@ The evidence supports a preliminary claim and no stronger one (see Table 12 for 
 | Suite 1 (ablations, rank-260 LoRA) | `fa01104` to `3d134e9` | `28ea87c` |
 | Suites 2–5 (O-LoRA/DER/SI, seeds 123 and 2026, high_shift, Qwen3.5-2B) | `3d134e9` | `28ea87c` |
 
-Paper, figures and notes are in later commits (`fbb8c14` and after).
+The paper and figures are in later commits (`fbb8c14` and after).
 
 - **Results.** `results*/final_results.json` (per-method loss and PPL matrices, parameter counts, wall-clock, peak VRAM). Per-step logs in `results*/metrics.jsonl` and `train.log`. Checkpoints are not released (`.gitignore` excludes `*.pt`).
 - **Data.** FineWeb-Edu `sample-10BT` and six Hugging Face datasets for high_shift (§4.2). No raw data are redistributed. Licenses recorded from the Hugging Face dataset cards (see `papers/references.bib`): FineWeb-Edu ODC-By 1.0 (also subject to CommonCrawl terms), GSM8K MIT, PubMedQA MIT, Finance-Alpaca MIT, Wikipedia CC-BY-SA 3.0 and GFDL. The Python code-instructions dataset (`iamtarun/python_code_instructions_18k_alpaca`) has **no license stated** on its card and says it derives from another dataset, so its terms are not verified. We did not replace it, and the results on that task should be read with this caveat.
 - **Models.** Qwen3.5-0.8B, Qwen3.5-2B, Qwen2.5-0.5B (Hugging Face). Qwen3.5-0.8B and Qwen3.5-2B are Apache-2.0 per their Hugging Face metadata; Qwen2.5-0.5B is Apache-2.0 per its Hugging Face metadata (checked 2026-12-08). Hugging Face repository revisions (`main` as of 2026-12-08, last modified 2026-03-02 for the Qwen3.5 repositories, before our runs): Qwen3.5-0.8B `2fc06364715b967f1860aea9cf38778875588b17`, Qwen3.5-2B `15852e8c16360a2fea060d615a32b45270f8a8fc`, Qwen2.5-0.5B `060db6499f32faf8b98477b0a26969ef7d8b9987`. The runs did not pin a revision, so these hashes are what `main` pointed to when we looked, not a recorded value from the runs.
 - **Compute.** NVIDIA L4 (24 GB) via Google Colab; per-run wall-clock in the JSONs.
-- **Environment.** `pyproject.toml`, `requirements.txt`. `requirements.txt` uses lower bounds only (torch ≥ 2.2, transformers ≥ 4.44, datasets ≥ 2.20, accelerate ≥ 0.33), so the exact versions behind the reported runs are not recorded. The training logs do not record package versions, so the versions cannot be reconstructed after the fact; future runs should log `pip freeze`.
+- **Environment.** `pyproject.toml` and `requirements.txt`. `requirements.txt` uses lower bounds only (torch ≥ 2.2, transformers ≥ 4.44, datasets ≥ 2.20, accelerate ≥ 0.33), so the exact versions behind the reported runs are not recorded. The training logs do not record package versions, so the versions cannot be reconstructed after the fact; future runs should log `pip freeze`.
 
 ---
 
