@@ -3,6 +3,7 @@
 **ChiaAn Lin** \*
 Master Program for Health and Intelligent Medicine, National Taiwan University
 \* Corresponding author: ntuhibiki@gmail.com
+ORCID: https://orcid.org/0009-0008-2034-1781
 
 ---
 
@@ -404,10 +405,22 @@ The evidence supports a preliminary claim and no stronger one. On a low-shift Fi
 
 ## Reproducibility, Data and Code Availability
 
-- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`. Tracked modifications exist (`.gitignore`, `HANDOFF.md`), and `notes/` and `papers/` are untracked. [TODO: commit hash and tag for each reported result; the results were produced at different commits (notes/02 §1 lists 206cc4d, 56b7960, f45ee3f, dff342f; current code confirmed for the guard in §3.3 only).]
-- **Configs.** Default arguments are in `train.py` `parse_args` (L870–905). Each reported group was launched by a suite script in `scripts/`: `run_suite1_ablations_qwen35_0.8b.sh` (eight ablation and control methods), `run_suite2_baselines_qwen35_0.8b.sh` (O-LoRA, DER, SI), `run_suite3_multiseed_qwen35_0.8b.sh` (seeds 123 and 2026 for dendritic_swr, lora_replay, lora, ewc), `run_suite4_high_shift_qwen35_0.8b.sh` (`BENCHMARK=high_shift`, 1000 samples per task, seven methods) and `run_suite5_scaling_qwen35_2b.sh` (Qwen3.5-2B, four methods). The seed-42 0.8B main run and the lora_replay run used `run_qwen35_0.8b_l4.sh` and `run_lora_replay_qwen35_l4.sh`. [TODO: record the exact commit used for each run.]
+- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`. Tracked modifications exist (`.gitignore`, `HANDOFF.md`), and `notes/` and `papers/` are untracked.
+- **Configs.** Default arguments are in `train.py` `parse_args` (L870–905). Each reported group was launched by a suite script in `scripts/`: `run_suite1_ablations_qwen35_0.8b.sh` (eight ablation and control methods), `run_suite2_baselines_qwen35_0.8b.sh` (O-LoRA, DER, SI), `run_suite3_multiseed_qwen35_0.8b.sh` (seeds 123 and 2026 for dendritic_swr, lora_replay, lora, ewc), `run_suite4_high_shift_qwen35_0.8b.sh` (`BENCHMARK=high_shift`, 1000 samples per task, seven methods) and `run_suite5_scaling_qwen35_2b.sh` (Qwen3.5-2B, four methods). The seed-42 0.8B main run and the lora_replay run used `run_qwen35_0.8b_l4.sh` and `run_lora_replay_qwen35_l4.sh`. 
+**Code versions per result group.** Commits were mapped from the git history and the run timestamps in each `train.log` (UTC). Suite 1 ran while three fix commits were being made, so its code state is bracketed by `fa01104`, `162fffe` and `3d134e9`; those commits changed the runner, dataset caching, 2B memory handling and retry logic, and we did not diff the algorithm code across them beyond confirming the dendritic path was untouched between `2d3bda9` and `f45ee3f`.
+
+| Result group | Code commit at run time | Results committed in |
+| --- | --- | --- |
+| Qwen2.5-0.5B (v1, v2) | `206cc4d` | `206cc4d` |
+| Qwen3.5-0.8B, seed 42, main | `f405b81` | `56b7960` |
+| Qwen3.5-0.8B, LoRA + random replay | `f45ee3f` | `dff342f` |
+| Suite 1 (ablations, rank-260 LoRA) | `fa01104` to `3d134e9` | `28ea87c` |
+| Suites 2–5 (O-LoRA/DER/SI, seeds 123 and 2026, high_shift, Qwen3.5-2B) | `3d134e9` | `28ea87c` |
+
+Paper, figures and notes are in later commits (`fbb8c14` and after).
+
 - **Results.** `results*/final_results.json` (per-method loss and PPL matrices, parameter counts, wall-clock, peak VRAM). Per-step logs in `results*/metrics.jsonl` and `train.log`. Checkpoints are not released (`.gitignore` excludes `*.pt`).
-- **Data.** FineWeb-Edu `sample-10BT` and six Hugging Face datasets for high_shift (§4.2). No raw data are redistributed. Licenses recorded from the Hugging Face dataset cards (see `papers/references.bib`): FineWeb-Edu ODC-By 1.0 (also subject to CommonCrawl terms), GSM8K MIT, PubMedQA MIT, Finance-Alpaca MIT, Wikipedia CC-BY-SA 3.0 and GFDL. The Python code-instructions dataset (`iamtarun/python_code_instructions_18k_alpaca`) has **no license stated** on its card and says it derives from another dataset, so its terms are not verified. [TODO: resolve or drop that dataset.]
+- **Data.** FineWeb-Edu `sample-10BT` and six Hugging Face datasets for high_shift (§4.2). No raw data are redistributed. Licenses recorded from the Hugging Face dataset cards (see `papers/references.bib`): FineWeb-Edu ODC-By 1.0 (also subject to CommonCrawl terms), GSM8K MIT, PubMedQA MIT, Finance-Alpaca MIT, Wikipedia CC-BY-SA 3.0 and GFDL. The Python code-instructions dataset (`iamtarun/python_code_instructions_18k_alpaca`) has **no license stated** on its card and says it derives from another dataset, so its terms are not verified. We did not replace it, and the results on that task should be read with this caveat.
 - **Models.** Qwen3.5-0.8B, Qwen3.5-2B, Qwen2.5-0.5B (Hugging Face). Qwen3.5-0.8B and Qwen3.5-2B are Apache-2.0 per their Hugging Face metadata; Qwen2.5-0.5B is Apache-2.0 per its Hugging Face metadata (checked 2026-12-08).
 - **Compute.** NVIDIA L4 (24 GB) via Google Colab; per-run wall-clock in the JSONs.
 - **Environment.** `pyproject.toml`, `requirements.txt`. `requirements.txt` uses lower bounds only (torch ≥ 2.2, transformers ≥ 4.44, datasets ≥ 2.20, accelerate ≥ 0.33), so the exact versions behind the reported runs are not recorded. The training logs do not record package versions, so the versions cannot be reconstructed after the fact; future runs should log `pip freeze`.
@@ -416,11 +429,11 @@ The evidence supports a preliminary claim and no stronger one. On a low-shift Fi
 
 ## Declarations
 
-**AI-assisted development.** This work was developed with AI coding assistants. The assistants wrote and edited code, tests, notes and text under the direction of the author. The author chose the design, the experiments and the claims, and checked the results. The author is responsible for every claim in this paper. [TODO: confirm the exact tools to name; the FPGA paper names Claude Code, while this project's `AGENTS.md` also lists other agents, and the draft was prepared with Claude Code subagents.]
+**AI-assisted development.** This work was developed with AI coding assistants, namely Antigravity and Claude Code. The assistants wrote and edited code, tests, notes and text under the direction of the author. The author chose the design, the experiments and the claims, and checked the results. The author is responsible for every claim in this paper.
 
 **Competing interests.** The author declares no competing interests.
 
-**Funding.** This work received no funding.
+**Funding.** This work was self-funded by the author and received no external funding.
 
 **Author contributions.** The work was carried out independently by the author, ChiaAn Lin.
 
