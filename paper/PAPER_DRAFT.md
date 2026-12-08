@@ -145,6 +145,8 @@ The gate multiplies $\mathbf{h}_{\text{neo}}$, which includes the slow adapter (
 
 `DendriticSWRModel.set_phase` (`src/models/dendritic_layer.py` L423–445) enables gradients only for the intended group, and `assert_gradient_isolation` (L447–467) raises an `AssertionError` on any violation.
 
+**Table 1.** Training phases, trainable parameters and gradient isolation.
+
 | Phase | Trainable | Dendrites in forward | Purpose |
 | --- | --- | --- | --- |
 | wake | apical (`context_norm`, `router`, `branch_down`, `branch_up`, `alpha`) | ON | learn the current domain |
@@ -210,6 +212,8 @@ The wake objective is next-token cross-entropy on the current domain (`_compute_
 
 ### 4.1 Backbones
 
+**Table 2.** Backbones and the runs performed on each.
+
 | Model | Role in this draft | Source |
 | --- | --- | --- |
 | `Qwen/Qwen3.5-0.8B` | main model; 3 seeds (42, 123, 2026); single-seed ablations and baselines | `--model_name Qwen/Qwen3.5-0.8B` override (`train.py` default is Qwen2.5-0.5B) |
@@ -227,6 +231,8 @@ The loader also drops a document whose tokenized length (non-padding positions) 
 
 **high_shift (high distribution shift).** Six tasks in sequence, 1,000 samples each, with a 100/900 eval/train split (`HIGH_SHIFT_SPECS`, `src/data/stream_dataset.py` L273–318; split at L398–400):
 
+**Table 3.** High-shift task sequence and source datasets.
+
 | Order | Task | Source dataset (HF id) | Config |
 | --- | --- | --- | --- |
 | 1 | Python code | `iamtarun/python_code_instructions_18k_alpaca` | default |
@@ -239,6 +245,8 @@ The loader also drops a document whose tokenized length (non-padding positions) 
 Texts shorter than 80 characters or with fewer than 24 non-padding tokens are skipped. Samples are taken from the head of each stream (not random). Each task is formatted with a per-source template (`formatter`, L274–317). Dataset licenses are listed in the Reproducibility section.
 
 ### 4.3 Baselines
+
+**Table 4.** Baselines and their key settings.
 
 | Name | Mechanism | Key settings (from code) |
 | --- | --- | --- |
@@ -278,6 +286,8 @@ Let $L_{i,j}$ be the NLL on task $j$'s evaluation set after finishing task $i$ (
 
 ### 4.6 Parameter budget
 
+**Table 5.** Parameter budget: evaluation-phase versus wake-phase trainable parameters.
+
 | Setting | Evaluation-phase params | Wake-phase (trainable) params | Source |
 | --- | ---: | ---: | --- |
 | Dendritic, Qwen3.5-0.8B | 196,608 | 12,853,440 | `trainable_params_eval/wake` (s123, s2026, high_shift JSON) |
@@ -303,6 +313,8 @@ All tables use the numbers in `notes/03_results_summary.md`. n is the number of 
 
 ### 5.1 Main comparison: Qwen3.5-0.8B, FineWeb-Edu, n = 3 seeds
 
+**Table 6.** Main comparison, Qwen3.5-0.8B, FineWeb-Edu. Mean ± sample SD over seeds 42, 123 and 2026 (n = 3).
+
 | Method | Avg Final PPL (↓) | Forgetting % (↓, clipped) | BWT, NLL (↑) | FWT, NLL (↑) | Paired t-test vs dendritic (2 df) |
 | --- | ---: | ---: | ---: | ---: | --- |
 | **Dendritic (this work)** | **16.25 ± 0.16** | **0.01 ± 0.01** | +0.0048 ± 0.0007 | +0.0796 ± 0.0010 | — |
@@ -325,6 +337,8 @@ Per-seed dendritic Avg Final PPL: 16.195 (seed 42), 16.428 (seed 123), 16.126 (s
 
 This table answers whether evaluating with apical branches OFF hides a gap. Values are from `dendrite_on_final_ppl` (final model, `train.py` L856–868) and `wake_pre_sleep_ppls` (per-task, pre-sleep, dendrites ON, `train.py` L603–612).
 
+**Table 7.** Final perplexity with apical branches OFF (reported) versus ON.
+
 | Setting | OFF (main, reported) | ON (final model) | ON − OFF |
 | --- | ---: | ---: | ---: |
 | 0.8B, seed 123, FineWeb | 16.4278 | 16.4213 | −0.0065 |
@@ -338,6 +352,8 @@ This table answers whether evaluating with apical branches OFF hides a gap. Valu
 
 For each task t = 1..5 we compare three values from the same run: *before* = PPL on task t before training on it (`ppl_matrix[t-1][t]`, apical OFF); *pre-sleep* = PPL after wake training, before sleep (`wake_pre_sleep_ppls[t]`, apical ON); *post-sleep* = PPL right after sleep (`ppl_matrix[t][t]`, apical OFF). The retained fraction is (before − post) / (before − pre-sleep).
 
+**Table 8.** Per-task transfer from wake to sleep: wake gain and fraction retained after sleep (tasks 1–5).
+
 | Setting | Wake gain, before − pre-sleep (PPL) | Retained after sleep |
 | --- | --- | --- |
 | high_shift, 0.8B, seed 42 | 0.97 – 8.94 | 70.3% – 101.1% |
@@ -350,6 +366,8 @@ In all 20 task points (4 runs × tasks 1–5), post-sleep PPL on the current tas
 Two checks from existing JSON files address the open questions. (i) Anchor ablations, Qwen3.5-0.8B, seed 42, tasks 1–5: retained fraction is 31.8–88.6% without the L2 anchor (88.6, 51.3, 31.8, 36.5, 41.8), 51.3–66.5% without the CE anchor (66.4, 66.5, 51.3, 53.8, 66.1) and 44.2–91.7% with random replay (91.7, 56.2, 44.2, 59.5, 52.8). Removing an anchor did not raise the fraction toward 100%, so the anchors are not the explanation for the gap; we do not know what is, and a limited 50-step sleep or the rank-4 capacity of the slow adapter are untested candidates. (ii) Plain LoRA, seed 123, tasks 1–5, PPL gain on the current task from training (before − after): 0.144, 0.252, 0.267, 0.380, 0.277. The dendritic model's retained gain after sleep at the same seed is 0.288, 0.118, 0.111, 0.128, 0.068 (§5.2.1 table inputs). Apart from task 1, LoRA ends each task with a larger current-task gain, so the dendritic model appears to trade some plasticity for stability. This is a descriptive observation at one seed and not a tested claim.
 
 ### 5.3 Low-shift single-seed comparison (Qwen3.5-0.8B, seed 42)
+
+**Table 9.** Low-shift comparison, Qwen3.5-0.8B, FineWeb-Edu, seed 42 (single run).
 
 | Method | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓, clipped) | FWT NLL (↑) | Peak VRAM (GB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -368,6 +386,8 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 ![Figure 2](figures/fig2_high_shift_heatmap.png)
 
 **Figure 2.** High-shift benchmark, Qwen3.5-0.8B, seed 42 (single run). Each cell is the change in perplexity on an earlier task, as a percentage of its perplexity right after that task was learned; rows are training stages and columns are evaluated tasks. Forgetting values in the panel titles are the clipped forgetting rates reported in this section's table. Data from `results_suite4_high_shift/final_results.json`.
+
+**Table 10.** High-shift benchmark, Qwen3.5-0.8B, seed 42 (single run).
 
 | Method | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓, clipped) | FWT NLL (↑) | Wall-clock (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -388,6 +408,8 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 
 ### 5.5 Scale comparison: Qwen3.5-2B, FineWeb-Edu, seed 42 (n = 1, 4 methods)
 
+**Table 11.** Qwen3.5-2B, FineWeb-Edu, seed 42 (single run, four methods).
+
 | Method | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓, clipped) | FWT NLL (↑) | Peak VRAM (GB) | Wall-clock (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Dendritic** | **12.9294** | **+0.0063** | **0.00** | **+0.0468** | 8.144 | 3218.8 |
@@ -403,6 +425,8 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 > - 缺：2B 的 zero-shot 基準列。
 
 ### 5.6 Calibration of claims by evidence
+
+**Table 12.** Calibration of claims by the strength of their evidence.
 
 | Claim | Evidence in this draft | Strength |
 | --- | --- | --- |
@@ -424,6 +448,8 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 **Figure 3.** Ablations and controls, Qwen3.5-0.8B, FineWeb-Edu, seed 42 (single run per bar). Left: average final perplexity, with the axis truncated at 16.0 and the no-frozen-teacher bar off scale (27.52). Right: clipped forgetting rate. The hatched no-sleep bar was evaluated with apical branches ON and is not comparable to the others (§6). Data from `results_suite1_ablations`, `results_qwen35_0.8b` and `results_qwen35_0.8b_lora_replay`.
 
 The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n = 1):
+
+**Table 13.** Ablations and controls, Qwen3.5-0.8B, FineWeb-Edu, seed 42 (single run per row).
 
 | Variant | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓) | FWT NLL (↑) | Note |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -489,7 +515,7 @@ The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n 
 
 We describe a two-compartment adapter design for a frozen language model. Its slow adapter is consolidated during sleep from a stationary pre-sleep teacher, with the apical branches used only during wake. On a low-shift FineWeb-Edu stream with Qwen3.5-0.8B over three seeds, the method had lower average final perplexity and lower clipped forgetting than LoRA, EWC and LoRA with replay. These results are statistically weak (n = 3). On a higher-shift benchmark, the method forgot much less than LoRA, but DER reached comparable perplexity with higher forgetting. Ablations suggest the frozen-teacher snapshot is important, while surprisal-based selection gives no visible advantage over random replay. The sleep ablation is confounded by an evaluation-mode difference and is not reported as evidence for sleep. Further work needs more seeds, the no-sleep re-evaluation, and matched-compute baselines.
 
-The evidence supports a preliminary claim and no stronger one. On a low-shift FineWeb-Edu stream the method showed near-zero clipped forgetting and a small perplexity advantage over LoRA, EWC and random replay at n = 3 seeds. On a higher-shift stream its forgetting was much lower than LoRA's at a single seed, while a DER baseline matched its perplexity. The no-sleep ablation is not yet comparable, surprisal selection showed no advantage, and the wake-phase parameter count is about 65 times that of LoRA. Multi-seed evidence for the baselines, the ablations, high_shift and the 2B backbone is still missing.
+The evidence supports a preliminary claim and no stronger one (see Table 12 for the claim-by-claim calibration). On a low-shift FineWeb-Edu stream the method showed near-zero clipped forgetting and a small perplexity advantage over LoRA, EWC and random replay at n = 3 seeds. On a higher-shift stream its forgetting was much lower than LoRA's at a single seed, while a DER baseline matched its perplexity. The no-sleep ablation is not yet comparable, surprisal selection showed no advantage, and the wake-phase parameter count is about 65 times that of LoRA. Multi-seed evidence for the baselines, the ablations, high_shift and the 2B backbone is still missing.
 
 ---
 
@@ -498,6 +524,8 @@ The evidence supports a preliminary claim and no stronger one. On a low-shift Fi
 - **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`. Tracked modifications exist (`.gitignore`, `HANDOFF.md`), and `notes/` and `papers/` are untracked.
 - **Configs.** Default arguments are in `train.py` `parse_args` (L870–905). Each reported group was launched by a suite script in `scripts/`: `run_suite1_ablations_qwen35_0.8b.sh` (eight ablation and control methods), `run_suite2_baselines_qwen35_0.8b.sh` (O-LoRA, DER, SI), `run_suite3_multiseed_qwen35_0.8b.sh` (seeds 123 and 2026 for dendritic_swr, lora_replay, lora, ewc), `run_suite4_high_shift_qwen35_0.8b.sh` (`BENCHMARK=high_shift`, 1000 samples per task, seven methods) and `run_suite5_scaling_qwen35_2b.sh` (Qwen3.5-2B, four methods). The seed-42 0.8B main run and the lora_replay run used `run_qwen35_0.8b_l4.sh` and `run_lora_replay_qwen35_l4.sh`. 
 **Code versions per result group.** Commits were mapped from the git history and the run timestamps in each `train.log` (UTC). Suite 1 ran while three fix commits were being made, so its code state is bracketed by `fa01104`, `162fffe` and `3d134e9`; those commits changed the runner, dataset caching, 2B memory handling and retry logic, and we did not diff the algorithm code across them beyond confirming the dendritic path was untouched between `2d3bda9` and `f45ee3f`.
+
+**Table 14.** Code commit at run time for each result group.
 
 | Result group | Code commit at run time | Results committed in |
 | --- | --- | --- |
