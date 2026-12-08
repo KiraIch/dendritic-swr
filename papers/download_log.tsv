@@ -1,0 +1,51 @@
+filename	url	download_date	status	label
+2016_Hawkins_thousands-of-synapses.pdf	https://arxiv.org/pdf/1511.00083	2026-12-07	downloaded	Hawkins & Ahmad 2016
+2022_Iyer_active-dendrites-multitask.pdf	https://arxiv.org/pdf/2201.00042	2026-12-07	downloaded	Iyer et al. 2022
+2018_Masse_context-gating-XdG.pdf	https://arxiv.org/pdf/1802.01569	2026-12-07	downloaded	Masse et al. 2018
+2024_Pes_TTFS-active-dendrites.pdf	https://arxiv.org/pdf/2404.19419	2026-12-07	downloaded	Pes et al. 2024
+2026_Bazhenov_sleep-replay-followup.pdf	https://arxiv.org/pdf/2606.08447	2026-12-07	downloaded	Bazhenov et al. 2026
+2017_Kirkpatrick_EWC.pdf	https://arxiv.org/pdf/1612.00796	2026-12-07	downloaded	EWC
+2017_Zenke_synaptic-intelligence.pdf	https://arxiv.org/pdf/1703.04200	2026-12-07	downloaded	SI
+2016_Rebuffi_iCaRL.pdf	https://arxiv.org/pdf/1611.07725	2026-12-07	downloaded	iCaRL
+2017_LopezPaz_GEM.pdf	https://arxiv.org/pdf/1706.08840	2026-12-07	downloaded	GEM
+2018_Chaudhry_AGEM.pdf	https://arxiv.org/pdf/1812.00420	2026-12-07	downloaded	A-GEM
+2018_Rolnick_experience-replay.pdf	https://arxiv.org/pdf/1811.11682	2026-12-07	downloaded	ER
+2020_Buzzega_DER.pdf	https://arxiv.org/pdf/2004.07211	2026-12-07	downloaded	DER
+2017_Shin_deep-generative-replay.pdf	https://arxiv.org/pdf/1705.08690	2026-12-07	downloaded	DGR
+2019_Hayes_REMIND.pdf	https://arxiv.org/pdf/1910.02509	2026-12-07	downloaded	REMIND
+2019_vanDeVen_three-scenarios.pdf	https://arxiv.org/pdf/1904.07734	2026-12-07	downloaded	three scenarios
+2023_Wang_CL-survey.pdf	https://arxiv.org/pdf/2302.00487	2026-12-07	downloaded	CL survey
+2024_Wu_LLM-CL-survey.pdf	https://arxiv.org/pdf/2402.01364	2026-12-07	downloaded	LLM CL survey
+2024_Zheng_lifelong-LLM-survey.pdf	https://arxiv.org/pdf/2406.06391	2026-12-07	downloaded	lifelong LLM survey
+2024_Yang_foundation-LM-CL-survey.pdf	https://arxiv.org/pdf/2405.18653	2026-12-07	downloaded	foundation LM CL survey
+2023_Luo_LLM-forgetting-finetuning.pdf	https://arxiv.org/pdf/2308.08747	2026-12-07	downloaded	LLM forgetting
+2022_Scialom_finetuned-LM-continual.pdf	https://arxiv.org/pdf/2205.12393	2026-12-07	downloaded	fine-tuned LM continual
+2023_Ke_continual-pretraining.pdf	https://arxiv.org/pdf/2302.03241	2026-12-07	downloaded	CPT
+2024_Ibrahim_continual-pretraining-scalable.pdf	https://arxiv.org/pdf/2403.08763	2026-12-07	downloaded	CPT scalable
+2021_Hu_LoRA.pdf	https://arxiv.org/pdf/2106.09685	2026-12-07	downloaded	LoRA
+2023_Dettmers_QLoRA.pdf	https://arxiv.org/pdf/2305.14314	2026-12-07	downloaded	QLoRA
+2023_Wang_O-LoRA.pdf	https://arxiv.org/pdf/2310.14152	2026-12-07	downloaded	O-LoRA
+2024_Liang_InfLoRA.pdf	https://arxiv.org/pdf/2404.00228	2026-12-07	downloaded	InfLoRA
+2023_Bai_Qwen-technical-report.pdf	https://arxiv.org/pdf/2309.16609	2026-12-07	downloaded	Qwen
+2024_Qwen_Qwen2.5-technical-report.pdf	https://arxiv.org/pdf/2412.15115	2026-12-07	downloaded	Qwen2.5
+2025_Qwen_Qwen3-technical-report.pdf	https://arxiv.org/pdf/2505.09388	2026-12-07	downloaded	Qwen3
+2012_Kumaran_recurrent-episodic-hippocampus.pdf	https://europepmc.org/articles/PMC3444305?pdf=render	2026-12-07	failed_http	Kumaran & McClelland 2012 (PMC OA)
+2015_Buzsaki_SWR-cognitive-biomarker.pdf	https://europepmc.org/articles/PMC4648295?pdf=render	2026-12-07	failed_http	Buzsaki 2015 (PMC OA)
+2022_Tadros_sleep-replay-ANN.pdf	https://www.nature.com/articles/s41467-022-34938-7.pdf	2026-12-07	downloaded	Tadros et al. 2022 (Nat Commun OA)
+2020_vanDeVen_brain-inspired-replay.pdf	https://www.nature.com/articles/s41467-020-17866-2.pdf	2026-12-07	downloaded	van de Ven et al. 2020 (Nat Commun OA)
+2012_Kumaran_recurrent-episodic-hippocampus.pdf	https://pmc.ncbi.nlm.nih.gov/articles/PMC3444305/pdf/	2026-12-07	invalid_text/html	KM2012 PMC
+2015_Buzsaki_SWR-cognitive-biomarker.pdf	https://pmc.ncbi.nlm.nih.gov/articles/PMC4648295/pdf/	2026-12-07	invalid_text/html	Buzsaki PMC
+2012_Kumaran_recurrent-episodic-hippocampus.pdf	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3444305/fullTextPDF	2026-12-07	failed_http	KM2012 EPMC REST
+2015_Buzsaki_SWR-cognitive-biomarker.pdf	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4648295/fullTextPDF	2026-12-07	failed_http	Buzsaki EPMC REST
+2012_Kumaran_recurrent-episodic-hippocampus.pdf	https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC3444305&blobtype=pdf	2026-12-07	failed_http	KM2012 EPMC render
+2015_Buzsaki_SWR-cognitive-biomarker.pdf	https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC4648295&blobtype=pdf	2026-12-07	failed_http	Buzsaki EPMC render
+2015_Hinton_distilling-knowledge.pdf	https://arxiv.org/pdf/1503.02531	2026-12-08	downloaded	Hinton et al. 2015 (distillation)
+2016_Schaul_prioritized-replay.pdf	https://arxiv.org/pdf/1511.05952	2026-12-08	downloaded	Schaul et al. 2016 (PER)
+2017_Shazeer_sparsely-gated-moe.pdf	https://arxiv.org/pdf/1701.06538	2026-12-08	downloaded	Shazeer et al. 2017 (MoE; arXiv version)
+2024_Penedo_FineWeb.pdf	https://arxiv.org/pdf/2406.17557	2026-12-08	downloaded	Penedo et al. 2024 (FineWeb)
+2019_Chaudhry_tiny-episodic-memories.pdf	https://arxiv.org/pdf/1902.10486	2026-12-08	downloaded	Chaudhry et al. 2019 (tiny episodic memories)
+2018_Aljundi_memory-aware-synapses.pdf	https://arxiv.org/pdf/1711.09601	2026-12-08	downloaded	Aljundi et al. 2018 (MAS; arXiv version)
+2018_Mallya_PackNet.pdf	https://arxiv.org/pdf/1711.05769	2026-12-08	downloaded	Mallya & Lazebnik 2018 (PackNet; arXiv version)
+2018_Li_learning-without-forgetting.pdf	https://arxiv.org/pdf/1606.09282	2026-12-08	downloaded	Li & Hoiem (LwF; arXiv version)
+2021_Cobbe_GSM8K.pdf	https://arxiv.org/pdf/2110.14168	2026-12-08	downloaded	Cobbe et al. 2021 (GSM8K paper)
+2019_Jin_PubMedQA.pdf	https://arxiv.org/pdf/1909.06146	2026-12-08	downloaded	Jin et al. 2019 (PubMedQA paper)
