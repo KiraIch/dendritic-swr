@@ -1,6 +1,6 @@
 # Multi-Seed Statistical Summary
 
-- **Seeds aggregated**: 4 (`results_qwen35_0.8b/final_results.json, results_qwen35_0.8b_lora_replay/final_results.json, results_qwen35_0.8b_s123/final_results.json, results_qwen35_0.8b_s2026/final_results.json`)
+- **Seeds aggregated**: 3 (`[42, 123, 2026]`, from 4 result files: `results_qwen35_0.8b/final_results.json, results_qwen35_0.8b_lora_replay/final_results.json, results_qwen35_0.8b_s123/final_results.json, results_qwen35_0.8b_s2026/final_results.json`)
 
 | Method | Avg Final PPL (mean ± std) | BWT NLL (mean ± std) | Forgetting % (mean ± std) | FWT NLL (mean ± std) | Paired t-test vs `dendritic_swr` (PPL p-value) |
 | --- | ---: | ---: | ---: | ---: | ---: |

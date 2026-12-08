@@ -35,8 +35,11 @@ def _paired_ttest(a: list[float], b: list[float]) -> tuple[float, float]:
 
         p_val = float(stats.t.sf(abs(t_stat), df=n - 1) * 2.0)
     except Exception:
-        # Normal approximation fallback if scipy is not installed
-        p_val = math.erfc(abs(t_stat) / math.sqrt(2.0))
+        if n - 1 == 2:
+            # Exact analytical two-sided Student's t p-value for df=2
+            p_val = 1.0 - abs(t_stat) / math.sqrt(t_stat * t_stat + 2.0)
+        else:
+            p_val = math.erfc(abs(t_stat) / math.sqrt(2.0))
     return t_stat, p_val
 
 
@@ -48,15 +51,19 @@ def main() -> None:
     args = parser.parse_args()
 
     by_method: dict[str, list[dict[str, Any]]] = {}
+    distinct_seeds: set[int] = set()
     for p_str in args.inputs:
         data = json.loads(Path(p_str).read_text(encoding="utf-8"))
+        if "seed" in data:
+            distinct_seeds.add(int(data["seed"]))
         for method, mdata in data.get("results", {}).items():
             by_method.setdefault(method, []).append(mdata)
 
+    seed_list = sorted(distinct_seeds)
     lines = [
         "# Multi-Seed Statistical Summary",
         "",
-        f"- **Seeds aggregated**: {len(args.inputs)} (`{', '.join(args.inputs)}`)",
+        f"- **Seeds aggregated**: {len(seed_list)} (`{seed_list}`, from {len(args.inputs)} result files: `{', '.join(args.inputs)}`)",
         "",
         "| Method | Avg Final PPL (mean ± std) | BWT NLL (mean ± std) | Forgetting % (mean ± std) | FWT NLL (mean ± std) | Paired t-test vs `dendritic_swr` (PPL p-value) |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
