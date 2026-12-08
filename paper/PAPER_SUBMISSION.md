@@ -249,7 +249,7 @@ All tables use the numbers in `notes/03_results_summary.md`. n is the number of 
 
 Values are mean ± sample SD over seeds 42, 123 and 2026 (BWT and FWT recomputed from the per-seed `final_results.json` files and matching `MULTISEED_SUMMARY_qwen35_0.8b.md`).
 
-Per-seed dendritic Avg Final PPL: 16.195 (seed 42), 16.428 (seed 123), 16.126 (seed 2026). Per-seed dendritic forgetting in the JSON: 0.00 (seed 42, clipped), 0.0221 (seed 123), 0.0028 (seed 2026) SD is the sample SD (ddof = 1; checked on the dendritic PPL values: 0.158).
+Per-seed dendritic Avg Final PPL: 16.195 (seed 42), 16.428 (seed 123), 16.126 (seed 2026). Per-seed dendritic forgetting in the JSON: 0.00 (seed 42, clipped), 0.0221 (seed 123), 0.0028 (seed 2026). SD is the sample SD (ddof = 1; checked on the dendritic PPL values: 0.158).
 
 **Interpretation.** Dendritic had the lowest PPL and the lowest forgetting in all three seeds. With n = 3, the paired t-test has 2 degrees of freedom, so p values are sensitive to seed-to-seed variance and should be read as a preliminary indication, not a settled result. The seed-123 and seed-2026 dendritic runs show nonzero forgetting (0.02% and 0.003%), so "≈0%" is the accurate description, not "zero".
 
@@ -293,7 +293,7 @@ Two checks from existing JSON files address the open questions. (i) Anchor ablat
 | LoRA | 16.4675 | −0.0170 | 1.72 | +0.0665 | 6.221 |
 | EWC | 16.4796 | −0.0184 | 1.86 | +0.0679 | 7.639 |
 
-n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or less at seed 42 and are within the seed-to-seed spread of Table 1 (SD ≈ 0.16–0.21 for the LoRA-family methods; SI, DER and O-LoRA have no multi-seed run). Peak VRAM for dendritic varies across runs (9.68 GB at seed 123 and 11.16 GB at seed 42), and we did not investigate the reason.
+n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or less at seed 42 and are within the seed-to-seed spread in §5.1 (SD ≈ 0.16–0.21 for the LoRA-family methods; SI, DER and O-LoRA have no multi-seed run). Peak VRAM for dendritic varies across runs (9.68 GB at seed 123 and 11.16 GB at seed 42), and we did not investigate the reason.
 
 ### 5.4 High-shift benchmark (Qwen3.5-0.8B, seed 42, n = 1)
 
@@ -345,7 +345,7 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 
 **Figure 3.** Ablations and controls, Qwen3.5-0.8B, FineWeb-Edu, seed 42 (single run per bar). Left: average final perplexity, with the axis truncated at 16.0 and the no-frozen-teacher bar off scale (27.52). Right: clipped forgetting rate. The hatched no-sleep bar was evaluated with apical branches ON and is not comparable to the others (§6). Data from `results_suite1_ablations`, `results_qwen35_0.8b` and `results_qwen35_0.8b_lora_replay`.
 
-Table 6.1 (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n = 1):
+The ablation table below (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n = 1):
 
 | Variant | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓) | FWT NLL (↑) | Note |
 | --- | ---: | ---: | ---: | ---: | --- |
