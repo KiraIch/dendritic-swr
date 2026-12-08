@@ -1,0 +1,47 @@
+2026-12-08 01:56:49 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 01:56:52 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-08 01:56:52 | INFO | === Starting method 'si' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 01:57:39 | INFO | [si] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-08 01:58:32 | INFO | [si] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7615 | buf=0
+2026-12-08 01:59:13 | INFO | [si] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7630 | buf=0
+2026-12-08 01:59:23 | INFO | [si] Updated SI importance Omega after Task 0
+2026-12-08 01:59:55 | INFO | [si] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=16.2277 | losses=[2.7867, 2.6375, 2.8767, 2.9144, 2.7708, 2.791]
+2026-12-08 01:59:55 | INFO | [si] Saved new best.pt & si_best.pt (avg_seen_ppl=16.2277)
+2026-12-08 02:00:28 | INFO | [si] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.6562 | buf=0
+2026-12-08 02:01:12 | INFO | [si] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.7030 | buf=0
+2026-12-08 02:01:33 | INFO | [si] Updated SI importance Omega after Task 1
+2026-12-08 02:02:04 | INFO | [si] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.1323 | losses=[2.8036, 2.6218, 2.8808, 2.902, 2.7764, 2.7829]
+2026-12-08 02:02:04 | INFO | [si] Saved new best.pt & si_best.pt (avg_seen_ppl=15.1323)
+2026-12-08 02:02:26 | INFO | [si] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8857 | buf=0
+2026-12-08 02:03:10 | INFO | [si] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8550 | buf=0
+2026-12-08 02:03:42 | INFO | [si] Updated SI importance Omega after Task 2
+2026-12-08 02:04:12 | INFO | [si] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=15.9744 | losses=[2.8036, 2.6356, 2.8603, 2.901, 2.7686, 2.7807]
+2026-12-08 02:04:23 | INFO | [si] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.9435 | buf=0
+2026-12-08 02:05:07 | INFO | [si] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9300 | buf=0
+2026-12-08 02:05:51 | INFO | [si] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9268 | buf=0
+2026-12-08 02:05:51 | INFO | [si] Updated SI importance Omega after Task 3
+2026-12-08 02:06:21 | INFO | [si] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.5056 | losses=[2.8067, 2.6338, 2.8725, 2.8825, 2.7689, 2.7768]
+2026-12-08 02:07:05 | INFO | [si] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7527 | buf=0
+2026-12-08 02:07:49 | INFO | [si] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.6958 | buf=0
+2026-12-08 02:08:00 | INFO | [si] Updated SI importance Omega after Task 4
+2026-12-08 02:08:30 | INFO | [si] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.3530 | losses=[2.8039, 2.6362, 2.8683, 2.8934, 2.7493, 2.7793]
+2026-12-08 02:09:03 | INFO | [si] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7676 | buf=0
+2026-12-08 02:09:47 | INFO | [si] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7228 | buf=0
+2026-12-08 02:10:09 | INFO | [si] Updated SI importance Omega after Task 5
+2026-12-08 02:10:39 | INFO | [si] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.2706 | losses=[2.8036, 2.6339, 2.8669, 2.8867, 2.7606, 2.764]
+2026-12-08 02:10:39 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `si` | 16.2706 | -0.0102 | -0.1624 | 1.03% | +0.0737 | 6.224 | 826.9 | 196,608 |
+2026-12-08 02:10:39 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 02:10:39 | INFO | Training entrypoint exiting with code=0
+2026-12-08 02:28:19 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 02:28:22 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-08 02:28:22 | INFO | Auto-resuming from /content/dendritic_swr_ckpt/latest.pt | completed_methods=['si'] | current_method=None
+2026-12-08 02:28:22 | INFO | Skipping already completed method 'si'.
+2026-12-08 02:28:22 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `si` | 16.2706 | -0.0102 | -0.1624 | 1.03% | +0.0737 | 6.224 | 826.9 | 196,608 |
+2026-12-08 02:28:22 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 02:28:22 | INFO | Training entrypoint exiting with code=0

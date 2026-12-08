@@ -1,0 +1,37 @@
+2026-12-07 16:19:21 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-07 16:19:24 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-07 16:19:24 | INFO | === Starting method 'lora_kl_replay' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-07 16:20:09 | INFO | [lora_kl_replay] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-07 16:21:04 | INFO | [lora_kl_replay] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7615 | buf=374
+2026-12-07 16:21:48 | INFO | [lora_kl_replay] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7630 | buf=512
+2026-12-07 16:22:21 | INFO | [lora_kl_replay] LoRA KL replay after Task 0: {'sleep_kl_start': 0.0, 'sleep_kl_end': 0.004912, 'sleep_steps_run': 50, 'cleared_items': 384, 'retained_reservoir': 128}
+2026-12-07 16:22:52 | INFO | [lora_kl_replay] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=16.1963 | losses=[2.7848, 2.6365, 2.8745, 2.9108, 2.7692, 2.7882]
+2026-12-07 16:22:52 | INFO | [lora_kl_replay] Saved new best.pt & lora_kl_replay_best.pt (avg_seen_ppl=16.1963)
+2026-12-07 16:23:26 | INFO | [lora_kl_replay] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.6569 | buf=317
+2026-12-07 16:24:11 | INFO | [lora_kl_replay] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.7050 | buf=512
+2026-12-07 16:24:55 | INFO | [lora_kl_replay] LoRA KL replay after Task 1: {'sleep_kl_start': -0.0, 'sleep_kl_end': 0.004372, 'sleep_steps_run': 50, 'cleared_items': 384, 'retained_reservoir': 128}
+2026-12-07 16:25:25 | INFO | [lora_kl_replay] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.1612 | losses=[2.8059, 2.6233, 2.8825, 2.9042, 2.7768, 2.7842]
+2026-12-07 16:25:25 | INFO | [lora_kl_replay] Saved new best.pt & lora_kl_replay_best.pt (avg_seen_ppl=15.1612)
+2026-12-07 16:25:47 | INFO | [lora_kl_replay] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8891 | buf=333
+2026-12-07 16:26:32 | INFO | [lora_kl_replay] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8590 | buf=512
+2026-12-07 16:27:28 | INFO | [lora_kl_replay] LoRA KL replay after Task 2: {'sleep_kl_start': -0.0, 'sleep_kl_end': 0.004763, 'sleep_steps_run': 50, 'cleared_items': 386, 'retained_reservoir': 126}
+2026-12-07 16:27:58 | INFO | [lora_kl_replay] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=16.0462 | losses=[2.8068, 2.6423, 2.8643, 2.9059, 2.7738, 2.7864]
+2026-12-07 16:28:09 | INFO | [lora_kl_replay] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.9511 | buf=247
+2026-12-07 16:28:53 | INFO | [lora_kl_replay] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9360 | buf=512
+2026-12-07 16:29:38 | INFO | [lora_kl_replay] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9338 | buf=512
+2026-12-07 16:30:00 | INFO | [lora_kl_replay] LoRA KL replay after Task 3: {'sleep_kl_start': -0.0, 'sleep_kl_end': 0.005373, 'sleep_steps_run': 50, 'cleared_items': 384, 'retained_reservoir': 128}
+2026-12-07 16:30:30 | INFO | [lora_kl_replay] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.6457 | losses=[2.8156, 2.6423, 2.8825, 2.8889, 2.7775, 2.7831]
+2026-12-07 16:31:14 | INFO | [lora_kl_replay] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7610 | buf=415
+2026-12-07 16:31:59 | INFO | [lora_kl_replay] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7032 | buf=512
+2026-12-07 16:32:33 | INFO | [lora_kl_replay] LoRA KL replay after Task 4: {'sleep_kl_start': 0.0, 'sleep_kl_end': 0.004346, 'sleep_steps_run': 50, 'cleared_items': 387, 'retained_reservoir': 125}
+2026-12-07 16:33:02 | INFO | [lora_kl_replay] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.5281 | losses=[2.8157, 2.6482, 2.8787, 2.9054, 2.7564, 2.7905]
+2026-12-07 16:33:36 | INFO | [lora_kl_replay] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7780 | buf=361
+2026-12-07 16:34:20 | INFO | [lora_kl_replay] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7327 | buf=512
+2026-12-07 16:35:05 | INFO | [lora_kl_replay] LoRA KL replay after Task 5: {'sleep_kl_start': -0.0, 'sleep_kl_end': 0.004803, 'sleep_steps_run': 50, 'cleared_items': 386, 'retained_reservoir': 126}
+2026-12-07 16:35:35 | INFO | [lora_kl_replay] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.4606 | losses=[2.8158, 2.6441, 2.8781, 2.8981, 2.775, 2.7743]
+2026-12-07 16:35:35 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lora_kl_replay` | 16.4606 | -0.0187 | -0.3011 | 1.89% | +0.0686 | 9.060 | 971.1 | 196,608 |
+2026-12-07 16:35:35 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-07 16:35:35 | INFO | Training entrypoint exiting with code=0

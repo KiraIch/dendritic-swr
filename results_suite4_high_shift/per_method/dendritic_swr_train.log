@@ -1,0 +1,41 @@
+2026-12-08 07:09:44 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 07:09:52 | INFO | [High-Shift] Streaming iamtarun/python_code_instructions_18k_alpaca (python_code)...
+2026-12-08 07:09:57 | INFO | [High-Shift] Streaming openai/gsm8k (gsm8k_math)...
+2026-12-08 07:10:02 | INFO | [High-Shift] Streaming qiaojin/PubMedQA (pubmed_medical)...
+2026-12-08 07:10:07 | INFO | [High-Shift] Streaming gbharti/finance-alpaca (finance_alpaca)...
+2026-12-08 07:10:14 | INFO | [High-Shift] Streaming wikimedia/wikipedia (japanese_wiki)...
+2026-12-08 07:10:36 | INFO | [High-Shift] Streaming wikimedia/wikipedia (german_wiki)...
+2026-12-08 07:11:04 | INFO | Saved high-shift stream cache to /content/dendritic_swr_ckpt/data_cache/high_shift_6tasks_1000_256_s42.pt
+2026-12-08 07:11:04 | INFO | === Starting method 'dendritic_swr' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 07:11:44 | INFO | [dendritic_swr] Zero-shot baseline losses: [1.2788, 1.4106, 3.0935, 3.2232, 3.1369, 2.6674]
+2026-12-08 07:16:16 | INFO | [dendritic_swr] Task 0 (python_code) step 200/225 | global_step=200 | loss=1.0577 | buf=260
+2026-12-08 07:16:37 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 0: ppl=2.5518
+2026-12-08 07:17:15 | INFO | [dendritic_swr] Sleep consolidation after Task 0: KL 0.3255 -> 0.0212, branches_reset=118, cleared=155
+2026-12-08 07:17:30 | INFO | [dendritic_swr] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=2.5792 | losses=[0.9475, 1.3858, 3.0629, 3.2001, 3.1273, 2.656]
+2026-12-08 07:17:31 | INFO | [dendritic_swr] Saved new best.pt & dendritic_swr_best.pt (avg_seen_ppl=2.5792)
+2026-12-08 07:19:06 | INFO | [dendritic_swr] Task 1 (gsm8k_math) step 175/225 | global_step=400 | loss=1.1925 | buf=512
+2026-12-08 07:19:38 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 1: ppl=2.9511
+2026-12-08 07:20:15 | INFO | [dendritic_swr] Sleep consolidation after Task 1: KL 0.4956 -> 0.0282, branches_reset=100, cleared=384
+2026-12-08 07:20:30 | INFO | [dendritic_swr] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=2.7967 | losses=[0.9405, 1.1093, 3.0731, 3.1794, 3.1246, 2.6491]
+2026-12-08 07:21:50 | INFO | [dendritic_swr] Task 2 (pubmed_medical) step 150/225 | global_step=600 | loss=2.7717 | buf=512
+2026-12-08 07:22:35 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 2: ppl=12.6699
+2026-12-08 07:23:11 | INFO | [dendritic_swr] Sleep consolidation after Task 2: KL 0.3485 -> 0.0263, branches_reset=101, cleared=440
+2026-12-08 07:23:26 | INFO | [dendritic_swr] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=6.1299 | losses=[0.9606, 1.1644, 2.5315, 3.1449, 3.1274, 2.6505]
+2026-12-08 07:24:31 | INFO | [dendritic_swr] Task 3 (finance_alpaca) step 125/225 | global_step=800 | loss=3.0236 | buf=512
+2026-12-08 07:25:27 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 3: ppl=19.3997
+2026-12-08 07:26:03 | INFO | [dendritic_swr] Sleep consolidation after Task 3: KL 0.1246 -> 0.0129, branches_reset=94, cleared=422
+2026-12-08 07:26:18 | INFO | [dendritic_swr] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=9.5296 | losses=[1.0552, 1.1875, 2.5338, 2.9635, 3.1317, 2.654]
+2026-12-08 07:27:08 | INFO | [dendritic_swr] Task 4 (japanese_wiki) step 100/225 | global_step=1000 | loss=3.1032 | buf=487
+2026-12-08 07:28:14 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 4: ppl=19.8406
+2026-12-08 07:28:49 | INFO | [dendritic_swr] Sleep consolidation after Task 4: KL 0.0652 -> 0.0194, branches_reset=82, cleared=436
+2026-12-08 07:29:04 | INFO | [dendritic_swr] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=11.7273 | losses=[1.0601, 1.1837, 2.5354, 2.9642, 3.0196, 2.5971]
+2026-12-08 07:29:42 | INFO | [dendritic_swr] Task 5 (german_wiki) step 75/225 | global_step=1200 | loss=2.5997 | buf=359
+2026-12-08 07:31:00 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 5: ppl=12.4544
+2026-12-08 07:31:35 | INFO | [dendritic_swr] Sleep consolidation after Task 5: KL 0.0623 -> 0.0124, branches_reset=89, cleared=425
+2026-12-08 07:31:51 | INFO | [dendritic_swr] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=11.9317 | losses=[1.0794, 1.1885, 2.5489, 2.9711, 3.0114, 2.5449]
+2026-12-08 07:32:21 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dendritic_swr` | 11.9317 | -0.0456 | -0.1630 | 4.97% | +0.0398 | 9.678 | 1246.6 | 196,608 |
+2026-12-08 07:32:21 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 07:32:21 | INFO | Training entrypoint exiting with code=0

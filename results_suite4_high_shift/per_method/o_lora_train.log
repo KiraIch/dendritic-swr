@@ -1,0 +1,39 @@
+2026-12-08 07:55:19 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 07:55:22 | INFO | Loading cached high-shift stream from /content/dendritic_swr_ckpt/data_cache/high_shift_6tasks_1000_256_s42.pt
+2026-12-08 07:55:22 | INFO | === Starting method 'o_lora' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 07:55:47 | INFO | [o_lora] Zero-shot baseline losses: [1.2788, 1.4106, 3.0935, 3.2232, 3.1369, 2.6674]
+2026-12-08 07:56:39 | INFO | [o_lora] Task 0 (python_code) step 200/225 | global_step=200 | loss=0.9074 | buf=0
+2026-12-08 07:56:44 | INFO | [o_lora] Committed orthogonal LoRA subspace after Task 0
+2026-12-08 07:57:00 | INFO | [o_lora] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=2.4097 | losses=[0.8795, 1.3943, 3.0507, 3.2625, 3.1578, 2.6766]
+2026-12-08 07:57:01 | INFO | [o_lora] Saved new best.pt & o_lora_best.pt (avg_seen_ppl=2.4097)
+2026-12-08 07:57:37 | INFO | [o_lora] Task 1 (gsm8k_math) step 175/225 | global_step=400 | loss=1.0792 | buf=0
+2026-12-08 07:57:48 | INFO | [o_lora] Committed orthogonal LoRA subspace after Task 1
+2026-12-08 07:58:02 | INFO | [o_lora] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=2.9836 | losses=[1.1557, 1.0263, 3.2533, 3.202, 3.206, 2.7202]
+2026-12-08 07:58:35 | INFO | [o_lora] Task 2 (pubmed_medical) step 150/225 | global_step=600 | loss=2.6338 | buf=0
+2026-12-08 07:58:51 | INFO | [o_lora] Committed orthogonal LoRA subspace after Task 2
+2026-12-08 07:59:06 | INFO | [o_lora] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=6.8351 | losses=[1.3202, 1.5514, 2.4885, 3.2841, 3.2462, 2.7694]
+2026-12-08 07:59:34 | INFO | [o_lora] Task 3 (finance_alpaca) step 125/225 | global_step=800 | loss=2.9803 | buf=0
+2026-12-08 07:59:56 | INFO | [o_lora] Committed orthogonal LoRA subspace after Task 3
+2026-12-08 08:00:11 | INFO | [o_lora] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=13.0281 | losses=[1.3917, 1.4204, 3.2211, 2.939, 3.2216, 2.7406]
+2026-12-08 08:00:34 | INFO | [o_lora] Task 4 (japanese_wiki) step 100/225 | global_step=1000 | loss=3.0525 | buf=0
+2026-12-08 08:01:03 | INFO | [o_lora] Committed orthogonal LoRA subspace after Task 4
+2026-12-08 08:01:17 | INFO | [o_lora] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=14.3239 | losses=[1.2151, 1.4156, 3.1393, 3.0992, 2.9372, 2.6246]
+2026-12-08 08:01:35 | INFO | [o_lora] Task 5 (german_wiki) step 75/225 | global_step=1200 | loss=2.5963 | buf=0
+2026-12-08 08:02:11 | INFO | [o_lora] Committed orthogonal LoRA subspace after Task 5
+2026-12-08 08:02:25 | INFO | [o_lora] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=14.7725 | losses=[1.2957, 1.4667, 3.1103, 3.2059, 3.0587, 2.5048]
+2026-12-08 08:02:25 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `o_lora` | 14.7725 | -0.3734 | -4.2780 | 47.34% | -0.0493 | 6.223 | 423.3 | 196,608 |
+2026-12-08 08:02:25 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 08:02:25 | INFO | Training entrypoint exiting with code=0
+2026-12-08 08:02:29 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 08:02:32 | INFO | Loading cached high-shift stream from /content/dendritic_swr_ckpt/data_cache/high_shift_6tasks_1000_256_s42.pt
+2026-12-08 08:02:32 | INFO | Auto-resuming from /content/dendritic_swr_ckpt/latest.pt | completed_methods=['o_lora'] | current_method=None
+2026-12-08 08:02:32 | INFO | Skipping already completed method 'o_lora'.
+2026-12-08 08:02:32 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `o_lora` | 14.7725 | -0.3734 | -4.2780 | 47.34% | -0.0493 | 6.223 | 423.3 | 196,608 |
+2026-12-08 08:02:32 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 08:02:32 | INFO | Training entrypoint exiting with code=0

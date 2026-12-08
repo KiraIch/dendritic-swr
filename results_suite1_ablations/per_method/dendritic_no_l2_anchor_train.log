@@ -1,0 +1,43 @@
+2026-12-07 18:14:20 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-07 18:14:23 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-07 18:14:23 | INFO | === Starting method 'dendritic_no_l2_anchor' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-07 18:15:09 | INFO | [dendritic_no_l2_anchor] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-07 18:17:08 | INFO | [dendritic_no_l2_anchor] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7975 | buf=349
+2026-12-07 18:18:52 | INFO | [dendritic_no_l2_anchor] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7691 | buf=512
+2026-12-07 18:19:28 | INFO | [dendritic_no_l2_anchor] Pre-sleep wake eval (dendrites=ON) Task 0: ppl=16.6498
+2026-12-07 18:20:03 | INFO | [dendritic_no_l2_anchor] Sleep consolidation after Task 0: KL 0.0899 -> 0.0137, branches_reset=62, cleared=384
+2026-12-07 18:20:33 | INFO | [dendritic_no_l2_anchor] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=16.4908 | losses=[2.8028, 2.6411, 2.8816, 2.9046, 2.7735, 2.7873]
+2026-12-07 18:20:34 | INFO | [dendritic_no_l2_anchor] Saved new best.pt & dendritic_no_l2_anchor_best.pt (avg_seen_ppl=16.4908)
+2026-12-07 18:21:50 | INFO | [dendritic_no_l2_anchor] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.7033 | buf=329
+2026-12-07 18:23:26 | INFO | [dendritic_no_l2_anchor] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.6655 | buf=512
+2026-12-07 18:24:23 | INFO | [dendritic_no_l2_anchor] Pre-sleep wake eval (dendrites=ON) Task 1: ppl=13.7838
+2026-12-07 18:24:38 | INFO | [dendritic_no_l2_anchor] Sleep consolidation after Task 1: KL 0.0172 -> 0.0090, branches_reset=72, cleared=384
+2026-12-07 18:25:08 | INFO | [dendritic_no_l2_anchor] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.0658 | losses=[2.7924, 2.6255, 2.8733, 2.8939, 2.7642, 2.7755]
+2026-12-07 18:25:09 | INFO | [dendritic_no_l2_anchor] Saved new best.pt & dendritic_no_l2_anchor_best.pt (avg_seen_ppl=15.0658)
+2026-12-07 18:25:56 | INFO | [dendritic_no_l2_anchor] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8556 | buf=324
+2026-12-07 18:27:32 | INFO | [dendritic_no_l2_anchor] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8543 | buf=512
+2026-12-07 18:28:50 | INFO | [dendritic_no_l2_anchor] Pre-sleep wake eval (dendrites=ON) Task 2: ppl=17.4975
+2026-12-07 18:28:59 | INFO | [dendritic_no_l2_anchor] Sleep consolidation after Task 2: KL 0.0114 -> 0.0078, branches_reset=70, cleared=386
+2026-12-07 18:29:29 | INFO | [dendritic_no_l2_anchor] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=15.8880 | losses=[2.7898, 2.6242, 2.8675, 2.8922, 2.7589, 2.7716]
+2026-12-07 18:29:52 | INFO | [dendritic_no_l2_anchor] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.8736 | buf=237
+2026-12-07 18:31:24 | INFO | [dendritic_no_l2_anchor] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9364 | buf=512
+2026-12-07 18:32:55 | INFO | [dendritic_no_l2_anchor] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9292 | buf=512
+2026-12-07 18:33:04 | INFO | [dendritic_no_l2_anchor] Pre-sleep wake eval (dendrites=ON) Task 3: ppl=17.7685
+2026-12-07 18:33:12 | INFO | [dendritic_no_l2_anchor] Sleep consolidation after Task 3: KL 0.0094 -> 0.0092, branches_reset=75, cleared=384
+2026-12-07 18:33:42 | INFO | [dendritic_no_l2_anchor] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.4132 | losses=[2.7912, 2.6252, 2.8676, 2.8875, 2.7578, 2.7704]
+2026-12-07 18:35:13 | INFO | [dendritic_no_l2_anchor] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7417 | buf=394
+2026-12-07 18:36:44 | INFO | [dendritic_no_l2_anchor] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7176 | buf=512
+2026-12-07 18:37:15 | INFO | [dendritic_no_l2_anchor] Pre-sleep wake eval (dendrites=ON) Task 4: ppl=15.6039
+2026-12-07 18:37:23 | INFO | [dendritic_no_l2_anchor] Sleep consolidation after Task 4: KL 0.0127 -> 0.0087, branches_reset=77, cleared=387
+2026-12-07 18:37:54 | INFO | [dendritic_no_l2_anchor] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.2669 | losses=[2.7909, 2.6261, 2.8658, 2.8875, 2.7541, 2.77]
+2026-12-07 18:39:00 | INFO | [dendritic_no_l2_anchor] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7286 | buf=327
+2026-12-07 18:40:32 | INFO | [dendritic_no_l2_anchor] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7863 | buf=512
+2026-12-07 18:41:25 | INFO | [dendritic_no_l2_anchor] Pre-sleep wake eval (dendrites=ON) Task 5: ppl=15.8088
+2026-12-07 18:41:33 | INFO | [dendritic_no_l2_anchor] Sleep consolidation after Task 5: KL 0.0119 -> 0.0080, branches_reset=71, cleared=386
+2026-12-07 18:42:03 | INFO | [dendritic_no_l2_anchor] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.1833 | losses=[2.7899, 2.6243, 2.8643, 2.8853, 2.7526, 2.7661]
+2026-12-07 18:42:59 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dendritic_no_l2_anchor` | 16.1833 | +0.0042 | +0.0694 | 0.00% | +0.0803 | 9.679 | 1660.9 | 196,608 |
+2026-12-07 18:42:59 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-07 18:42:59 | INFO | Training entrypoint exiting with code=0

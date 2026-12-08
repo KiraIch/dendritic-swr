@@ -1,0 +1,41 @@
+2026-12-08 03:43:06 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 03:43:09 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s123.pt
+2026-12-08 03:43:09 | INFO | === Starting method 'lora' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 03:43:54 | INFO | [lora] Zero-shot baseline losses: [2.8633, 2.761, 2.9829, 3.0133, 2.788, 2.8997]
+2026-12-08 03:44:46 | INFO | [lora] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7528 | buf=0
+2026-12-08 03:45:26 | INFO | [lora] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7499 | buf=0
+2026-12-08 03:46:08 | INFO | [lora] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=15.9590 | losses=[2.77, 2.6799, 2.9114, 2.9406, 2.7215, 2.8253]
+2026-12-08 03:46:08 | INFO | [lora] Saved new best.pt & lora_best.pt (avg_seen_ppl=15.9590)
+2026-12-08 03:46:39 | INFO | [lora] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.6669 | buf=0
+2026-12-08 03:47:19 | INFO | [lora] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.6787 | buf=0
+2026-12-08 03:48:09 | INFO | [lora] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.3206 | losses=[2.7851, 2.67, 2.9135, 2.9389, 2.7316, 2.8208]
+2026-12-08 03:48:10 | INFO | [lora] Saved new best.pt & lora_best.pt (avg_seen_ppl=15.3206)
+2026-12-08 03:48:30 | INFO | [lora] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8687 | buf=0
+2026-12-08 03:49:11 | INFO | [lora] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8470 | buf=0
+2026-12-08 03:50:11 | INFO | [lora] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=16.3803 | losses=[2.7916, 2.6854, 2.8997, 2.9446, 2.7245, 2.8206]
+2026-12-08 03:50:21 | INFO | [lora] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.8998 | buf=0
+2026-12-08 03:51:01 | INFO | [lora] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9271 | buf=0
+2026-12-08 03:51:42 | INFO | [lora] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9460 | buf=0
+2026-12-08 03:52:12 | INFO | [lora] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=17.0668 | losses=[2.7979, 2.6844, 2.9162, 2.9304, 2.7315, 2.824]
+2026-12-08 03:52:52 | INFO | [lora] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7307 | buf=0
+2026-12-08 03:53:33 | INFO | [lora] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7452 | buf=0
+2026-12-08 03:54:13 | INFO | [lora] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.7100 | losses=[2.7988, 2.6926, 2.9126, 2.9431, 2.7064, 2.8287]
+2026-12-08 03:54:44 | INFO | [lora] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7498 | buf=0
+2026-12-08 03:55:24 | INFO | [lora] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7679 | buf=0
+2026-12-08 03:56:14 | INFO | [lora] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.7989 | losses=[2.807, 2.6906, 2.9172, 2.943, 2.7333, 2.8121]
+2026-12-08 03:56:14 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lora` | 16.7989 | -0.0229 | -0.3736 | 2.32% | +0.0694 | 6.223 | 785.4 | 196,608 |
+2026-12-08 03:56:14 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 03:56:14 | INFO | Training entrypoint exiting with code=0
+2026-12-08 04:29:10 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 04:29:13 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s123.pt
+2026-12-08 04:29:13 | INFO | Auto-resuming from /content/dendritic_swr_ckpt/latest.pt | completed_methods=['lora'] | current_method=None
+2026-12-08 04:29:13 | INFO | Skipping already completed method 'lora'.
+2026-12-08 04:29:13 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lora` | 16.7989 | -0.0229 | -0.3736 | 2.32% | +0.0694 | 6.223 | 785.4 | 196,608 |
+2026-12-08 04:29:13 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 04:29:13 | INFO | Training entrypoint exiting with code=0

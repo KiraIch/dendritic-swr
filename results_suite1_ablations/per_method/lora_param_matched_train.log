@@ -1,0 +1,31 @@
+2026-12-07 18:43:24 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-07 18:43:27 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-07 18:43:27 | INFO | === Starting method 'lora_param_matched' | model=Qwen/Qwen3.5-0.8B | rank=260 | dummy=False ===
+2026-12-07 18:44:14 | INFO | [lora_param_matched] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-07 18:45:08 | INFO | [lora_param_matched] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7504 | buf=0
+2026-12-07 18:45:50 | INFO | [lora_param_matched] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7360 | buf=0
+2026-12-07 18:46:33 | INFO | [lora_param_matched] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=16.1902 | losses=[2.7844, 2.6387, 2.8764, 2.9068, 2.7708, 2.7877]
+2026-12-07 18:46:34 | INFO | [lora_param_matched] Saved new best.pt & lora_param_matched_best.pt (avg_seen_ppl=16.1902)
+2026-12-07 18:47:06 | INFO | [lora_param_matched] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.6883 | buf=0
+2026-12-07 18:47:48 | INFO | [lora_param_matched] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.6585 | buf=0
+2026-12-07 18:48:39 | INFO | [lora_param_matched] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.1230 | losses=[2.8035, 2.6206, 2.8849, 2.9013, 2.7778, 2.7841]
+2026-12-07 18:48:40 | INFO | [lora_param_matched] Saved new best.pt & lora_param_matched_best.pt (avg_seen_ppl=15.1230)
+2026-12-07 18:49:02 | INFO | [lora_param_matched] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8759 | buf=0
+2026-12-07 18:49:44 | INFO | [lora_param_matched] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8584 | buf=0
+2026-12-07 18:50:44 | INFO | [lora_param_matched] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=16.0648 | losses=[2.8086, 2.6442, 2.8643, 2.908, 2.7728, 2.7896]
+2026-12-07 18:50:56 | INFO | [lora_param_matched] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.9086 | buf=0
+2026-12-07 18:51:38 | INFO | [lora_param_matched] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9368 | buf=0
+2026-12-07 18:52:19 | INFO | [lora_param_matched] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9455 | buf=0
+2026-12-07 18:52:49 | INFO | [lora_param_matched] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.6670 | losses=[2.8169, 2.6463, 2.8831, 2.8888, 2.7754, 2.7854]
+2026-12-07 18:53:32 | INFO | [lora_param_matched] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7278 | buf=0
+2026-12-07 18:54:14 | INFO | [lora_param_matched] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7420 | buf=0
+2026-12-07 18:54:54 | INFO | [lora_param_matched] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.6268 | losses=[2.8178, 2.6561, 2.8877, 2.9152, 2.7568, 2.7992]
+2026-12-07 18:55:26 | INFO | [lora_param_matched] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7513 | buf=0
+2026-12-07 18:56:07 | INFO | [lora_param_matched] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7740 | buf=0
+2026-12-07 18:56:58 | INFO | [lora_param_matched] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.5628 | losses=[2.8234, 2.6528, 2.8851, 2.9069, 2.7751, 2.7791]
+2026-12-07 18:56:59 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lora_param_matched` | 16.5628 | -0.0257 | -0.4162 | 2.60% | +0.0659 | 6.513 | 811.7 | 12,779,520 |
+2026-12-07 18:56:59 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-07 18:56:59 | INFO | Training entrypoint exiting with code=0

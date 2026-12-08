@@ -1,0 +1,29 @@
+2026-12-08 08:12:07 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 08:12:10 | INFO | Loading cached high-shift stream from /content/dendritic_swr_ckpt/data_cache/high_shift_6tasks_1000_256_s42.pt
+2026-12-08 08:12:10 | INFO | === Starting method 'si' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 08:12:35 | INFO | [si] Zero-shot baseline losses: [1.2788, 1.4106, 3.0935, 3.2232, 3.1369, 2.6674]
+2026-12-08 08:13:27 | INFO | [si] Task 0 (python_code) step 200/225 | global_step=200 | loss=0.9075 | buf=0
+2026-12-08 08:13:32 | INFO | [si] Updated SI importance Omega after Task 0
+2026-12-08 08:13:49 | INFO | [si] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=2.4102 | losses=[0.8797, 1.3955, 3.0521, 3.2633, 3.1583, 2.6769]
+2026-12-08 08:13:49 | INFO | [si] Saved new best.pt & si_best.pt (avg_seen_ppl=2.4102)
+2026-12-08 08:14:27 | INFO | [si] Task 1 (gsm8k_math) step 175/225 | global_step=400 | loss=1.0794 | buf=0
+2026-12-08 08:14:38 | INFO | [si] Updated SI importance Omega after Task 1
+2026-12-08 08:14:53 | INFO | [si] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=3.0066 | losses=[1.1705, 1.0259, 3.2535, 3.2081, 3.2167, 2.7331]
+2026-12-08 08:15:25 | INFO | [si] Task 2 (pubmed_medical) step 150/225 | global_step=600 | loss=2.6369 | buf=0
+2026-12-08 08:15:42 | INFO | [si] Updated SI importance Omega after Task 2
+2026-12-08 08:15:56 | INFO | [si] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=6.7788 | losses=[1.3223, 1.5025, 2.4925, 3.292, 3.2583, 2.7935]
+2026-12-08 08:16:24 | INFO | [si] Task 3 (finance_alpaca) step 125/225 | global_step=800 | loss=2.9842 | buf=0
+2026-12-08 08:16:45 | INFO | [si] Updated SI importance Omega after Task 3
+2026-12-08 08:17:00 | INFO | [si] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=12.5246 | losses=[1.4281, 1.3594, 3.1389, 2.9421, 3.2406, 2.7619]
+2026-12-08 08:17:22 | INFO | [si] Task 4 (japanese_wiki) step 100/225 | global_step=1000 | loss=3.0606 | buf=0
+2026-12-08 08:17:49 | INFO | [si] Updated SI importance Omega after Task 4
+2026-12-08 08:18:04 | INFO | [si] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=13.3352 | losses=[1.1984, 1.3151, 2.9905, 3.0363, 2.9399, 2.6394]
+2026-12-08 08:18:20 | INFO | [si] Task 5 (german_wiki) step 75/225 | global_step=1200 | loss=2.6080 | buf=0
+2026-12-08 08:18:52 | INFO | [si] Updated SI importance Omega after Task 5
+2026-12-08 08:19:07 | INFO | [si] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=13.8479 | losses=[1.2831, 1.3693, 2.9567, 3.144, 3.0353, 2.5103]
+2026-12-08 08:19:07 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `si` | 13.8479 | -0.3016 | -3.1235 | 36.42% | -0.0579 | 6.224 | 417.4 | 196,608 |
+2026-12-08 08:19:07 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 08:19:07 | INFO | Training entrypoint exiting with code=0

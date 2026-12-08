@@ -1,0 +1,46 @@
+2026-12-07 15:25:58 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-07 15:26:06 | INFO | Streaming HuggingFaceFW/fineweb-edu (sample-10BT) to collect 2000 samples x 6 domains (seq_len=256)...
+2026-12-07 15:26:40 | INFO | FineWeb-Edu scanned 10000 docs | counts={'physics_astronomy': 200, 'biology_medicine': 1631, 'computer_science': 309, 'history_humanities': 744, 'mathematics': 37, 'economics_law': 258}
+2026-12-07 15:27:55 | INFO | FineWeb-Edu scanned 70000 docs | counts={'physics_astronomy': 1350, 'biology_medicine': 2000, 'computer_science': 2000, 'history_humanities': 2000, 'mathematics': 276, 'economics_law': 1797}
+2026-12-07 15:32:02 | INFO | Saved FineWeb-Edu stream cache to /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-07 15:32:02 | INFO | === Starting method 'dendritic_random_replay' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-07 15:33:05 | INFO | [dendritic_random_replay] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-07 15:37:29 | INFO | [dendritic_random_replay] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7975 | buf=512
+2026-12-07 15:39:11 | INFO | [dendritic_random_replay] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7689 | buf=512
+2026-12-07 15:39:48 | INFO | [dendritic_random_replay] Pre-sleep wake eval (dendrites=ON) Task 0: ppl=16.6434
+2026-12-07 15:40:24 | INFO | [dendritic_random_replay] Sleep consolidation after Task 0: KL 0.0683 -> 0.0116, branches_reset=64, cleared=384
+2026-12-07 15:40:54 | INFO | [dendritic_random_replay] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=16.5949 | losses=[2.8091, 2.644, 2.8853, 2.9081, 2.7773, 2.7916]
+2026-12-07 15:40:54 | INFO | [dendritic_random_replay] Saved new best.pt & dendritic_random_replay_best.pt (avg_seen_ppl=16.5949)
+2026-12-07 15:42:09 | INFO | [dendritic_random_replay] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.7049 | buf=512
+2026-12-07 15:43:42 | INFO | [dendritic_random_replay] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.6662 | buf=512
+2026-12-07 15:44:37 | INFO | [dendritic_random_replay] Pre-sleep wake eval (dendrites=ON) Task 1: ppl=13.7825
+2026-12-07 15:44:55 | INFO | [dendritic_random_replay] Sleep consolidation after Task 1: KL 0.0242 -> 0.0084, branches_reset=74, cleared=384
+2026-12-07 15:45:25 | INFO | [dendritic_random_replay] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.0855 | losses=[2.7951, 2.6251, 2.8729, 2.8953, 2.763, 2.7761]
+2026-12-07 15:45:25 | INFO | [dendritic_random_replay] Saved new best.pt & dendritic_random_replay_best.pt (avg_seen_ppl=15.0855)
+2026-12-07 15:46:12 | INFO | [dendritic_random_replay] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8570 | buf=512
+2026-12-07 15:47:45 | INFO | [dendritic_random_replay] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8544 | buf=512
+2026-12-07 15:49:03 | INFO | [dendritic_random_replay] Pre-sleep wake eval (dendrites=ON) Task 2: ppl=17.4792
+2026-12-07 15:49:12 | INFO | [dendritic_random_replay] Sleep consolidation after Task 2: KL 0.0112 -> 0.0083, branches_reset=73, cleared=386
+2026-12-07 15:49:42 | INFO | [dendritic_random_replay] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=15.9003 | losses=[2.7927, 2.6251, 2.8662, 2.8936, 2.7594, 2.7729]
+2026-12-07 15:50:05 | INFO | [dendritic_random_replay] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.8746 | buf=326
+2026-12-07 15:51:38 | INFO | [dendritic_random_replay] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9366 | buf=512
+2026-12-07 15:53:11 | INFO | [dendritic_random_replay] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9286 | buf=512
+2026-12-07 15:53:20 | INFO | [dendritic_random_replay] Pre-sleep wake eval (dendrites=ON) Task 3: ppl=17.7630
+2026-12-07 15:53:29 | INFO | [dendritic_random_replay] Sleep consolidation after Task 3: KL 0.0104 -> 0.0087, branches_reset=75, cleared=386
+2026-12-07 15:53:59 | INFO | [dendritic_random_replay] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.4008 | losses=[2.7918, 2.6245, 2.866, 2.8864, 2.7575, 2.7705]
+2026-12-07 15:55:31 | INFO | [dendritic_random_replay] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7422 | buf=512
+2026-12-07 15:57:02 | INFO | [dendritic_random_replay] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7176 | buf=512
+2026-12-07 15:57:35 | INFO | [dendritic_random_replay] Pre-sleep wake eval (dendrites=ON) Task 4: ppl=15.6024
+2026-12-07 15:57:47 | INFO | [dendritic_random_replay] Sleep consolidation after Task 4: KL 0.0161 -> 0.0081, branches_reset=82, cleared=387
+2026-12-07 15:58:17 | INFO | [dendritic_random_replay] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.2453 | losses=[2.7914, 2.6244, 2.8635, 2.8868, 2.7515, 2.77]
+2026-12-07 15:59:25 | INFO | [dendritic_random_replay] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7281 | buf=512
+2026-12-07 16:00:56 | INFO | [dendritic_random_replay] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7864 | buf=512
+2026-12-07 16:01:50 | INFO | [dendritic_random_replay] Pre-sleep wake eval (dendrites=ON) Task 5: ppl=15.8006
+2026-12-07 16:01:58 | INFO | [dendritic_random_replay] Sleep consolidation after Task 5: KL 0.0085 -> 0.0070, branches_reset=67, cleared=386
+2026-12-07 16:02:29 | INFO | [dendritic_random_replay] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.1745 | losses=[2.7909, 2.623, 2.8632, 2.8848, 2.7525, 2.7648]
+2026-12-07 16:03:25 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dendritic_random_replay` | 16.1745 | +0.0048 | +0.0789 | 0.02% | +0.0795 | 9.678 | 1826.9 | 196,608 |
+2026-12-07 16:03:25 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-07 16:03:25 | INFO | Training entrypoint exiting with code=0

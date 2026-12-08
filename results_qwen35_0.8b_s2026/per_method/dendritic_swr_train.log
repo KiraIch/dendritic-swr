@@ -1,0 +1,46 @@
+2026-12-08 04:52:24 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 04:52:32 | INFO | Streaming HuggingFaceFW/fineweb-edu (sample-10BT) to collect 2000 samples x 6 domains (seq_len=256)...
+2026-12-08 04:53:05 | INFO | FineWeb-Edu scanned 10000 docs | counts={'physics_astronomy': 200, 'biology_medicine': 1631, 'computer_science': 309, 'history_humanities': 744, 'mathematics': 37, 'economics_law': 258}
+2026-12-08 04:54:19 | INFO | FineWeb-Edu scanned 70000 docs | counts={'physics_astronomy': 1350, 'biology_medicine': 2000, 'computer_science': 2000, 'history_humanities': 2000, 'mathematics': 276, 'economics_law': 1797}
+2026-12-08 04:58:24 | INFO | Saved FineWeb-Edu stream cache to /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s2026.pt
+2026-12-08 04:58:24 | INFO | === Starting method 'dendritic_swr' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 04:59:25 | INFO | [dendritic_swr] Zero-shot baseline losses: [2.8319, 2.7449, 2.9454, 3.0195, 2.7894, 2.8693]
+2026-12-08 05:03:53 | INFO | [dendritic_swr] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7915 | buf=348
+2026-12-08 05:05:39 | INFO | [dendritic_swr] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7941 | buf=512
+2026-12-08 05:06:16 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 0: ppl=15.8032
+2026-12-08 05:06:51 | INFO | [dendritic_swr] Sleep consolidation after Task 0: KL 0.0879 -> 0.0113, branches_reset=65, cleared=384
+2026-12-08 05:07:22 | INFO | [dendritic_swr] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=15.7457 | losses=[2.7566, 2.6751, 2.8808, 2.9542, 2.7328, 2.8023]
+2026-12-08 05:07:22 | INFO | [dendritic_swr] Saved new best.pt & dendritic_swr_best.pt (avg_seen_ppl=15.7457)
+2026-12-08 05:08:39 | INFO | [dendritic_swr] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.6812 | buf=317
+2026-12-08 05:10:19 | INFO | [dendritic_swr] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.6903 | buf=512
+2026-12-08 05:11:19 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 1: ppl=14.1898
+2026-12-08 05:11:40 | INFO | [dendritic_swr] Sleep consolidation after Task 1: KL 0.0210 -> 0.0091, branches_reset=70, cleared=384
+2026-12-08 05:12:12 | INFO | [dendritic_swr] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=14.8755 | losses=[2.7414, 2.6562, 2.8662, 2.9377, 2.7197, 2.787]
+2026-12-08 05:12:12 | INFO | [dendritic_swr] Saved new best.pt & dendritic_swr_best.pt (avg_seen_ppl=14.8755)
+2026-12-08 05:13:03 | INFO | [dendritic_swr] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8751 | buf=318
+2026-12-08 05:14:44 | INFO | [dendritic_swr] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8594 | buf=512
+2026-12-08 05:16:08 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 2: ppl=17.2801
+2026-12-08 05:16:17 | INFO | [dendritic_swr] Sleep consolidation after Task 2: KL 0.0113 -> 0.0097, branches_reset=73, cleared=386
+2026-12-08 05:16:49 | INFO | [dendritic_swr] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=15.7063 | losses=[2.7389, 2.6546, 2.8582, 2.9357, 2.7148, 2.7817]
+2026-12-08 05:17:14 | INFO | [dendritic_swr] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.9602 | buf=244
+2026-12-08 05:18:55 | INFO | [dendritic_swr] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9128 | buf=512
+2026-12-08 05:20:33 | INFO | [dendritic_swr] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9208 | buf=512
+2026-12-08 05:20:44 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 3: ppl=18.6479
+2026-12-08 05:20:52 | INFO | [dendritic_swr] Sleep consolidation after Task 3: KL 0.0114 -> 0.0083, branches_reset=73, cleared=384
+2026-12-08 05:21:24 | INFO | [dendritic_swr] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.4506 | losses=[2.7379, 2.6539, 2.8581, 2.9291, 2.7123, 2.7797]
+2026-12-08 05:23:05 | INFO | [dendritic_swr] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7162 | buf=374
+2026-12-08 05:24:44 | INFO | [dendritic_swr] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7485 | buf=512
+2026-12-08 05:25:19 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 4: ppl=14.8180
+2026-12-08 05:25:29 | INFO | [dendritic_swr] Sleep consolidation after Task 4: KL 0.0103 -> 0.0084, branches_reset=71, cleared=387
+2026-12-08 05:25:59 | INFO | [dendritic_swr] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.1602 | losses=[2.7376, 2.6541, 2.8575, 2.9303, 2.7072, 2.7803]
+2026-12-08 05:27:11 | INFO | [dendritic_swr] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7163 | buf=326
+2026-12-08 05:28:44 | INFO | [dendritic_swr] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7559 | buf=512
+2026-12-08 05:29:40 | INFO | [dendritic_swr] Pre-sleep wake eval (dendrites=ON) Task 5: ppl=15.9552
+2026-12-08 05:29:49 | INFO | [dendritic_swr] Sleep consolidation after Task 5: KL 0.0095 -> 0.0075, branches_reset=74, cleared=386
+2026-12-08 05:30:19 | INFO | [dendritic_swr] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.1255 | losses=[2.7374, 2.6526, 2.8552, 2.9293, 2.7066, 2.7754]
+2026-12-08 05:31:16 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dendritic_swr` | 16.1255 | +0.0052 | +0.0814 | 0.00% | +0.0798 | 9.681 | 1915.3 | 196,608 |
+2026-12-08 05:31:16 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 05:31:16 | INFO | Training entrypoint exiting with code=0

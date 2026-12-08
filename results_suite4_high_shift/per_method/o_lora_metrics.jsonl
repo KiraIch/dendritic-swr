@@ -1,0 +1,12 @@
+{"event": "train_step", "method": "o_lora", "task_id": 0, "domain": "python_code", "step_in_task": 200, "global_step": 200, "loss": 0.907351, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "o_lora", "task_id": 0, "domain": "python_code", "global_step": 225, "avg_seen_ppl": 2.4097, "eval_losses": [0.879496, 1.39432, 3.05065, 3.262525, 3.157791, 2.676607]}
+{"event": "train_step", "method": "o_lora", "task_id": 1, "domain": "gsm8k_math", "step_in_task": 175, "global_step": 400, "loss": 1.079177, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "o_lora", "task_id": 1, "domain": "gsm8k_math", "global_step": 450, "avg_seen_ppl": 2.9836, "eval_losses": [1.155711, 1.026341, 3.253326, 3.201951, 3.205992, 2.720236]}
+{"event": "train_step", "method": "o_lora", "task_id": 2, "domain": "pubmed_medical", "step_in_task": 150, "global_step": 600, "loss": 2.633839, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "o_lora", "task_id": 2, "domain": "pubmed_medical", "global_step": 675, "avg_seen_ppl": 6.8351, "eval_losses": [1.320231, 1.551419, 2.488468, 3.284052, 3.246205, 2.769417]}
+{"event": "train_step", "method": "o_lora", "task_id": 3, "domain": "finance_alpaca", "step_in_task": 125, "global_step": 800, "loss": 2.980328, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "o_lora", "task_id": 3, "domain": "finance_alpaca", "global_step": 900, "avg_seen_ppl": 13.0281, "eval_losses": [1.391691, 1.420365, 3.221053, 2.939044, 3.221619, 2.740597]}
+{"event": "train_step", "method": "o_lora", "task_id": 4, "domain": "japanese_wiki", "step_in_task": 100, "global_step": 1000, "loss": 3.05251, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "o_lora", "task_id": 4, "domain": "japanese_wiki", "global_step": 1125, "avg_seen_ppl": 14.3239, "eval_losses": [1.21512, 1.415556, 3.139328, 3.099171, 2.937159, 2.624575]}
+{"event": "train_step", "method": "o_lora", "task_id": 5, "domain": "german_wiki", "step_in_task": 75, "global_step": 1200, "loss": 2.596264, "swr_buffer_len": 0}
+{"event": "task_eval", "method": "o_lora", "task_id": 5, "domain": "german_wiki", "global_step": 1350, "avg_seen_ppl": 14.7725, "eval_losses": [1.295685, 1.466713, 3.110271, 3.20594, 3.058662, 2.50483]}

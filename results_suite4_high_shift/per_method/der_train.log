@@ -1,0 +1,29 @@
+2026-12-08 08:03:19 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 08:03:22 | INFO | Loading cached high-shift stream from /content/dendritic_swr_ckpt/data_cache/high_shift_6tasks_1000_256_s42.pt
+2026-12-08 08:03:22 | INFO | === Starting method 'der' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 08:03:47 | INFO | [der] Zero-shot baseline losses: [1.2788, 1.4106, 3.0935, 3.2232, 3.1369, 2.6674]
+2026-12-08 08:04:44 | INFO | [der] Task 0 (python_code) step 200/225 | global_step=200 | loss=0.9076 | buf=512
+2026-12-08 08:05:01 | INFO | [der] DER++ replay after Task 0: loss 1.3782 -> 0.5275, cleared=384, retained=128
+2026-12-08 08:05:18 | INFO | [der] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=2.3893 | losses=[0.871, 1.385, 3.0121, 3.2128, 3.1469, 2.6703]
+2026-12-08 08:05:18 | INFO | [der] Saved new best.pt & der_best.pt (avg_seen_ppl=2.3893)
+2026-12-08 08:05:59 | INFO | [der] Task 1 (gsm8k_math) step 175/225 | global_step=400 | loss=1.0790 | buf=512
+2026-12-08 08:06:22 | INFO | [der] DER++ replay after Task 1: loss 1.1983 -> 0.8510, cleared=384, retained=128
+2026-12-08 08:06:37 | INFO | [der] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=2.6542 | losses=[0.9135, 1.035, 3.1109, 3.1845, 3.1842, 2.7041]
+2026-12-08 08:07:12 | INFO | [der] Task 2 (pubmed_medical) step 150/225 | global_step=600 | loss=2.6136 | buf=512
+2026-12-08 08:07:41 | INFO | [der] DER++ replay after Task 2: loss 2.3875 -> 1.6018, cleared=386, retained=126
+2026-12-08 08:07:56 | INFO | [der] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=5.9864 | losses=[0.942, 1.1584, 2.5022, 3.182, 3.2139, 2.7291]
+2026-12-08 08:08:26 | INFO | [der] Task 3 (finance_alpaca) step 125/225 | global_step=800 | loss=2.9691 | buf=512
+2026-12-08 08:09:01 | INFO | [der] DER++ replay after Task 3: loss 1.7890 -> 1.9727, cleared=384, retained=128
+2026-12-08 08:09:16 | INFO | [der] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=9.6025 | losses=[1.0032, 1.117, 2.5996, 2.9533, 3.2078, 2.73]
+2026-12-08 08:09:39 | INFO | [der] Task 4 (japanese_wiki) step 100/225 | global_step=1000 | loss=3.0562 | buf=512
+2026-12-08 08:10:20 | INFO | [der] DER++ replay after Task 4: loss 1.8060 -> 1.6085, cleared=387, retained=125
+2026-12-08 08:10:35 | INFO | [der] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=11.6333 | losses=[0.9633, 1.1114, 2.5946, 2.9971, 2.9491, 2.6335]
+2026-12-08 08:10:52 | INFO | [der] Task 5 (german_wiki) step 75/225 | global_step=1200 | loss=2.6032 | buf=425
+2026-12-08 08:11:39 | INFO | [der] DER++ replay after Task 5: loss 1.4591 -> 1.4001, cleared=386, retained=126
+2026-12-08 08:11:54 | INFO | [der] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=11.9064 | losses=[0.9637, 1.1253, 2.5819, 3.0036, 2.9984, 2.5098]
+2026-12-08 08:11:54 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `der` | 11.9064 | -0.0724 | -0.6927 | 7.53% | +0.0025 | 8.583 | 512.0 | 196,608 |
+2026-12-08 08:11:54 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 08:11:54 | INFO | Training entrypoint exiting with code=0

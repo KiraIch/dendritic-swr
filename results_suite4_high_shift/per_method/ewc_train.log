@@ -1,0 +1,29 @@
+2026-12-08 07:47:33 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 07:47:36 | INFO | Loading cached high-shift stream from /content/dendritic_swr_ckpt/data_cache/high_shift_6tasks_1000_256_s42.pt
+2026-12-08 07:47:36 | INFO | === Starting method 'ewc' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-08 07:48:01 | INFO | [ewc] Zero-shot baseline losses: [1.2788, 1.4106, 3.0935, 3.2232, 3.1369, 2.6674]
+2026-12-08 07:48:53 | INFO | [ewc] Task 0 (python_code) step 200/225 | global_step=200 | loss=0.9073 | buf=0
+2026-12-08 07:49:06 | INFO | [ewc] Updated diagonal Fisher matrix after Task 0
+2026-12-08 07:49:21 | INFO | [ewc] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=2.4091 | losses=[0.8793, 1.3949, 3.0524, 3.2639, 3.1591, 2.677]
+2026-12-08 07:49:21 | INFO | [ewc] Saved new best.pt & ewc_best.pt (avg_seen_ppl=2.4091)
+2026-12-08 07:49:58 | INFO | [ewc] Task 1 (gsm8k_math) step 175/225 | global_step=400 | loss=1.0836 | buf=0
+2026-12-08 07:50:16 | INFO | [ewc] Updated diagonal Fisher matrix after Task 1
+2026-12-08 07:50:30 | INFO | [ewc] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=3.0505 | losses=[1.1978, 1.0254, 3.2481, 3.2077, 3.2228, 2.7403]
+2026-12-08 07:51:02 | INFO | [ewc] Task 2 (pubmed_medical) step 150/225 | global_step=600 | loss=2.6410 | buf=0
+2026-12-08 07:51:25 | INFO | [ewc] Updated diagonal Fisher matrix after Task 2
+2026-12-08 07:51:40 | INFO | [ewc] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=6.9103 | losses=[1.3693, 1.5607, 2.4879, 3.2679, 3.2745, 2.8147]
+2026-12-08 07:52:07 | INFO | [ewc] Task 3 (finance_alpaca) step 125/225 | global_step=800 | loss=2.9806 | buf=0
+2026-12-08 07:52:34 | INFO | [ewc] Updated diagonal Fisher matrix after Task 3
+2026-12-08 07:52:49 | INFO | [ewc] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=13.1451 | losses=[1.4374, 1.4234, 3.2255, 2.9473, 3.2413, 2.7553]
+2026-12-08 07:53:11 | INFO | [ewc] Task 4 (japanese_wiki) step 100/225 | global_step=1000 | loss=3.0785 | buf=0
+2026-12-08 07:53:44 | INFO | [ewc] Updated diagonal Fisher matrix after Task 4
+2026-12-08 07:53:59 | INFO | [ewc] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=13.9641 | losses=[1.2597, 1.3563, 3.0612, 3.0956, 2.9424, 2.6448]
+2026-12-08 07:54:15 | INFO | [ewc] Task 5 (german_wiki) step 75/225 | global_step=1200 | loss=2.5821 | buf=0
+2026-12-08 07:54:53 | INFO | [ewc] Updated diagonal Fisher matrix after Task 5
+2026-12-08 07:55:08 | INFO | [ewc] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=14.1146 | losses=[1.3005, 1.3832, 3.0112, 3.1609, 3.0361, 2.5097]
+2026-12-08 07:55:08 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ewc` | 14.1146 | -0.3219 | -3.4275 | 39.56% | -0.0531 | 7.640 | 451.7 | 196,608 |
+2026-12-08 07:55:08 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 07:55:08 | INFO | Training entrypoint exiting with code=0

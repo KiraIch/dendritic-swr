@@ -1,0 +1,51 @@
+2026-12-08 12:20:45 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-08 12:20:48 | INFO | Loading cached FineWeb-Edu 6-domain stream from /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-08 12:20:48 | INFO | === Starting method 'lora_replay' | model=Qwen/Qwen3.5-2B | rank=4 | dummy=False ===
+2026-12-08 12:22:11 | INFO | [lora_replay] Zero-shot baseline losses: [2.6206, 2.4676, 2.7013, 2.6834, 2.5944, 2.6085]
+2026-12-08 12:22:58 | INFO | [lora_replay] Task 0 (physics_astronomy) step 200/900 | global_step=200 | loss=2.4953 | buf=400
+2026-12-08 12:23:33 | INFO | [lora_replay] Task 0 (physics_astronomy) step 400/900 | global_step=400 | loss=2.5340 | buf=512
+2026-12-08 12:24:07 | INFO | [lora_replay] Task 0 (physics_astronomy) step 600/900 | global_step=600 | loss=2.5226 | buf=512
+2026-12-08 12:24:42 | INFO | [lora_replay] Task 0 (physics_astronomy) step 800/900 | global_step=800 | loss=2.5276 | buf=512
+2026-12-08 12:25:08 | INFO | [lora_replay] Replay after Task 0: loss 2.3695 -> 2.7631, cleared=384, retained=128
+2026-12-08 12:26:03 | INFO | [lora_replay] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=12.8883 | losses=[2.5563, 2.4171, 2.6543, 2.6443, 2.5529, 2.5619]
+2026-12-08 12:26:03 | INFO | [lora_replay] Saved new best.pt & lora_replay_best.pt (avg_seen_ppl=12.8883)
+2026-12-08 12:26:21 | INFO | [lora_replay] Task 1 (biology_medicine) step 100/900 | global_step=1000 | loss=2.4211 | buf=328
+2026-12-08 12:26:56 | INFO | [lora_replay] Task 1 (biology_medicine) step 300/900 | global_step=1200 | loss=2.4113 | buf=512
+2026-12-08 12:27:31 | INFO | [lora_replay] Task 1 (biology_medicine) step 500/900 | global_step=1400 | loss=2.4830 | buf=512
+2026-12-08 12:28:06 | INFO | [lora_replay] Task 1 (biology_medicine) step 700/900 | global_step=1600 | loss=2.4615 | buf=512
+2026-12-08 12:28:41 | INFO | [lora_replay] Task 1 (biology_medicine) step 900/900 | global_step=1800 | loss=2.4630 | buf=512
+2026-12-08 12:28:49 | INFO | [lora_replay] Replay after Task 1: loss 2.1579 -> 2.3274, cleared=384, retained=128
+2026-12-08 12:29:43 | INFO | [lora_replay] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=12.1260 | losses=[2.5774, 2.406, 2.6645, 2.6435, 2.558, 2.5612]
+2026-12-08 12:29:43 | INFO | [lora_replay] Saved new best.pt & lora_replay_best.pt (avg_seen_ppl=12.1260)
+2026-12-08 12:30:18 | INFO | [lora_replay] Task 2 (computer_science) step 200/900 | global_step=2000 | loss=2.6601 | buf=512
+2026-12-08 12:30:53 | INFO | [lora_replay] Task 2 (computer_science) step 400/900 | global_step=2200 | loss=2.6243 | buf=512
+2026-12-08 12:31:29 | INFO | [lora_replay] Task 2 (computer_science) step 600/900 | global_step=2400 | loss=2.6778 | buf=512
+2026-12-08 12:32:04 | INFO | [lora_replay] Task 2 (computer_science) step 800/900 | global_step=2600 | loss=2.6366 | buf=512
+2026-12-08 12:32:30 | INFO | [lora_replay] Replay after Task 2: loss 2.4265 -> 2.5822, cleared=386, retained=126
+2026-12-08 12:33:24 | INFO | [lora_replay] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=12.8889 | losses=[2.5811, 2.4222, 2.6521, 2.6504, 2.5575, 2.5607]
+2026-12-08 12:33:41 | INFO | [lora_replay] Task 3 (history_humanities) step 100/900 | global_step=2800 | loss=2.7129 | buf=326
+2026-12-08 12:34:17 | INFO | [lora_replay] Task 3 (history_humanities) step 300/900 | global_step=3000 | loss=2.6742 | buf=512
+2026-12-08 12:34:52 | INFO | [lora_replay] Task 3 (history_humanities) step 500/900 | global_step=3200 | loss=2.7102 | buf=512
+2026-12-08 12:35:27 | INFO | [lora_replay] Task 3 (history_humanities) step 700/900 | global_step=3400 | loss=2.6652 | buf=512
+2026-12-08 12:36:02 | INFO | [lora_replay] Task 3 (history_humanities) step 900/900 | global_step=3600 | loss=2.6897 | buf=512
+2026-12-08 12:36:11 | INFO | [lora_replay] Replay after Task 3: loss 2.5817 -> 2.5218, cleared=387, retained=125
+2026-12-08 12:37:04 | INFO | [lora_replay] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=13.2349 | losses=[2.5882, 2.422, 2.6666, 2.6373, 2.5642, 2.5632]
+2026-12-08 12:37:40 | INFO | [lora_replay] Task 4 (mathematics) step 200/900 | global_step=3800 | loss=2.5090 | buf=512
+2026-12-08 12:38:15 | INFO | [lora_replay] Task 4 (mathematics) step 400/900 | global_step=4000 | loss=2.5192 | buf=512
+2026-12-08 12:38:50 | INFO | [lora_replay] Task 4 (mathematics) step 600/900 | global_step=4200 | loss=2.5311 | buf=512
+2026-12-08 12:39:25 | INFO | [lora_replay] Task 4 (mathematics) step 800/900 | global_step=4400 | loss=2.4929 | buf=512
+2026-12-08 12:39:51 | INFO | [lora_replay] Replay after Task 4: loss 2.3034 -> 2.3582, cleared=388, retained=124
+2026-12-08 12:40:44 | INFO | [lora_replay] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=13.1861 | losses=[2.5838, 2.4281, 2.6655, 2.6534, 2.5469, 2.5746]
+2026-12-08 12:41:02 | INFO | [lora_replay] Task 5 (economics_law) step 100/900 | global_step=4600 | loss=2.5301 | buf=324
+2026-12-08 12:41:37 | INFO | [lora_replay] Task 5 (economics_law) step 300/900 | global_step=4800 | loss=2.5719 | buf=512
+2026-12-08 12:42:11 | INFO | [lora_replay] Task 5 (economics_law) step 500/900 | global_step=5000 | loss=2.5445 | buf=512
+2026-12-08 12:42:46 | INFO | [lora_replay] Task 5 (economics_law) step 700/900 | global_step=5200 | loss=2.5306 | buf=512
+2026-12-08 12:43:21 | INFO | [lora_replay] Task 5 (economics_law) step 900/900 | global_step=5400 | loss=2.5073 | buf=512
+2026-12-08 12:43:30 | INFO | [lora_replay] Replay after Task 5: loss 2.5641 -> 3.0907, cleared=386, retained=126
+2026-12-08 12:44:23 | INFO | [lora_replay] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=13.1369 | losses=[2.5846, 2.4249, 2.6609, 2.6486, 2.5613, 2.5547]
+2026-12-08 12:44:23 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lora_replay` | 13.1369 | -0.0163 | -0.2100 | 1.65% | +0.0369 | 6.432 | 1415.0 | 393,216 |
+2026-12-08 12:44:23 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-08 12:44:23 | INFO | Training entrypoint exiting with code=0

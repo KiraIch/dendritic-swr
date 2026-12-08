@@ -1,0 +1,46 @@
+2026-12-07 17:36:32 | INFO | CUDA device: NVIDIA L4 | TF32 enabled | AMP dtype=torch.bfloat16
+2026-12-07 17:36:40 | INFO | Streaming HuggingFaceFW/fineweb-edu (sample-10BT) to collect 2000 samples x 6 domains (seq_len=256)...
+2026-12-07 17:37:14 | INFO | FineWeb-Edu scanned 10000 docs | counts={'physics_astronomy': 200, 'biology_medicine': 1631, 'computer_science': 309, 'history_humanities': 744, 'mathematics': 37, 'economics_law': 258}
+2026-12-07 17:38:34 | INFO | FineWeb-Edu scanned 70000 docs | counts={'physics_astronomy': 1350, 'biology_medicine': 2000, 'computer_science': 2000, 'history_humanities': 2000, 'mathematics': 276, 'economics_law': 1797}
+2026-12-07 17:42:41 | INFO | Saved FineWeb-Edu stream cache to /content/dendritic_swr_ckpt/data_cache/fineweb_6domains_2000_256_s42.pt
+2026-12-07 17:42:41 | INFO | === Starting method 'dendritic_no_ce_anchor' | model=Qwen/Qwen3.5-0.8B | rank=4 | dummy=False ===
+2026-12-07 17:43:41 | INFO | [dendritic_no_ce_anchor] Zero-shot baseline losses: [2.8824, 2.7176, 2.9501, 2.9725, 2.8357, 2.8599]
+2026-12-07 17:48:09 | INFO | [dendritic_no_ce_anchor] Task 0 (physics_astronomy) step 200/450 | global_step=200 | loss=2.7975 | buf=349
+2026-12-07 17:49:55 | INFO | [dendritic_no_ce_anchor] Task 0 (physics_astronomy) step 400/450 | global_step=400 | loss=2.7689 | buf=512
+2026-12-07 17:50:32 | INFO | [dendritic_no_ce_anchor] Pre-sleep wake eval (dendrites=ON) Task 0: ppl=16.6466
+2026-12-07 17:50:52 | INFO | [dendritic_no_ce_anchor] Sleep consolidation after Task 0: KL 0.0851 -> 0.0089, branches_reset=66, cleared=384
+2026-12-07 17:51:23 | INFO | [dendritic_no_ce_anchor] Post-Task 0 eval (dendrites=False) | avg_seen_ppl=16.8155 | losses=[2.8223, 2.6565, 2.8965, 2.9182, 2.7884, 2.8026]
+2026-12-07 17:51:23 | INFO | [dendritic_no_ce_anchor] Saved new best.pt & dendritic_no_ce_anchor_best.pt (avg_seen_ppl=16.8155)
+2026-12-07 17:52:41 | INFO | [dendritic_no_ce_anchor] Task 1 (biology_medicine) step 150/450 | global_step=600 | loss=2.7126 | buf=337
+2026-12-07 17:54:18 | INFO | [dendritic_no_ce_anchor] Task 1 (biology_medicine) step 350/450 | global_step=800 | loss=2.6711 | buf=512
+2026-12-07 17:55:14 | INFO | [dendritic_no_ce_anchor] Pre-sleep wake eval (dendrites=ON) Task 1: ppl=13.8508
+2026-12-07 17:55:20 | INFO | [dendritic_no_ce_anchor] Sleep consolidation after Task 1: KL 0.0217 -> 0.0101, branches_reset=78, cleared=384
+2026-12-07 17:55:51 | INFO | [dendritic_no_ce_anchor] Post-Task 1 eval (dendrites=False) | avg_seen_ppl=15.2648 | losses=[2.8061, 2.6379, 2.8814, 2.903, 2.7721, 2.7847]
+2026-12-07 17:55:51 | INFO | [dendritic_no_ce_anchor] Saved new best.pt & dendritic_no_ce_anchor_best.pt (avg_seen_ppl=15.2648)
+2026-12-07 17:56:39 | INFO | [dendritic_no_ce_anchor] Task 2 (computer_science) step 100/450 | global_step=1000 | loss=2.8646 | buf=331
+2026-12-07 17:58:15 | INFO | [dendritic_no_ce_anchor] Task 2 (computer_science) step 300/450 | global_step=1200 | loss=2.8594 | buf=512
+2026-12-07 17:59:35 | INFO | [dendritic_no_ce_anchor] Pre-sleep wake eval (dendrites=ON) Task 2: ppl=17.5572
+2026-12-07 17:59:40 | INFO | [dendritic_no_ce_anchor] Sleep consolidation after Task 2: KL 0.0148 -> 0.0074, branches_reset=71, cleared=386
+2026-12-07 18:00:11 | INFO | [dendritic_no_ce_anchor] Post-Task 2 eval (dendrites=False) | avg_seen_ppl=15.9862 | losses=[2.7982, 2.6313, 2.8709, 2.8971, 2.7643, 2.7767]
+2026-12-07 18:00:35 | INFO | [dendritic_no_ce_anchor] Task 3 (history_humanities) step 50/450 | global_step=1400 | loss=2.8777 | buf=241
+2026-12-07 18:02:09 | INFO | [dendritic_no_ce_anchor] Task 3 (history_humanities) step 250/450 | global_step=1600 | loss=2.9402 | buf=512
+2026-12-07 18:03:41 | INFO | [dendritic_no_ce_anchor] Task 3 (history_humanities) step 450/450 | global_step=1800 | loss=2.9316 | buf=512
+2026-12-07 18:03:51 | INFO | [dendritic_no_ce_anchor] Pre-sleep wake eval (dendrites=ON) Task 3: ppl=17.8186
+2026-12-07 18:03:56 | INFO | [dendritic_no_ce_anchor] Sleep consolidation after Task 3: KL 0.0127 -> 0.0069, branches_reset=67, cleared=384
+2026-12-07 18:04:27 | INFO | [dendritic_no_ce_anchor] Post-Task 3 eval (dendrites=False) | avg_seen_ppl=16.4616 | losses=[2.7971, 2.6286, 2.8695, 2.8885, 2.7618, 2.7723]
+2026-12-07 18:05:59 | INFO | [dendritic_no_ce_anchor] Task 4 (mathematics) step 200/450 | global_step=2000 | loss=2.7449 | buf=404
+2026-12-07 18:07:33 | INFO | [dendritic_no_ce_anchor] Task 4 (mathematics) step 400/450 | global_step=2200 | loss=2.7203 | buf=512
+2026-12-07 18:08:06 | INFO | [dendritic_no_ce_anchor] Pre-sleep wake eval (dendrites=ON) Task 4: ppl=15.6466
+2026-12-07 18:08:12 | INFO | [dendritic_no_ce_anchor] Sleep consolidation after Task 4: KL 0.0131 -> 0.0062, branches_reset=80, cleared=387
+2026-12-07 18:08:42 | INFO | [dendritic_no_ce_anchor] Post-Task 4 eval (dendrites=False) | avg_seen_ppl=16.3090 | losses=[2.7963, 2.6284, 2.868, 2.8891, 2.7556, 2.7722]
+2026-12-07 18:09:52 | INFO | [dendritic_no_ce_anchor] Task 5 (economics_law) step 150/450 | global_step=2400 | loss=2.7302 | buf=328
+2026-12-07 18:11:24 | INFO | [dendritic_no_ce_anchor] Task 5 (economics_law) step 350/450 | global_step=2600 | loss=2.7881 | buf=512
+2026-12-07 18:12:19 | INFO | [dendritic_no_ce_anchor] Pre-sleep wake eval (dendrites=ON) Task 5: ppl=15.8336
+2026-12-07 18:12:25 | INFO | [dendritic_no_ce_anchor] Sleep consolidation after Task 5: KL 0.0103 -> 0.0054, branches_reset=67, cleared=386
+2026-12-07 18:12:55 | INFO | [dendritic_no_ce_anchor] Post-Task 5 eval (dendrites=False) | avg_seen_ppl=16.2232 | losses=[2.7954, 2.6269, 2.8667, 2.8864, 2.7564, 2.7656]
+2026-12-07 18:13:51 | INFO | Final Comparison Table:
+| Method | Avg Final PPL | BWT (NLL, ↑ better) | BWT (PPL) | Forgetting Rate (%) | FWT (NLL, ↑ better) | Peak VRAM (GB) | Wall-Clock (s) | Eval Params |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dendritic_no_ce_anchor` | 16.2232 | +0.0087 | +0.1393 | 0.02% | +0.0734 | 9.203 | 1814.5 | 196,608 |
+2026-12-07 18:13:51 | INFO | Verified required artifacts in /content/dendritic_swr_ckpt
+2026-12-07 18:13:51 | INFO | Training entrypoint exiting with code=0
