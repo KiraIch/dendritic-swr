@@ -43,7 +43,7 @@ Master Program for Health and Intelligent Medicine, National Taiwan University
 
 ## Abstract
 
-Sequential adaptation of language models overwrites earlier domains, the stability–plasticity problem. We study a preliminary two-compartment design that augments a frozen MLP with (i) a rank-4 slow adapter (basal compartment), (ii) a bank of 8 gated apical branches with top-2 routing, trained during wake, (iii) a surprisal-gated replay buffer, and (iv) an end-of-task sleep phase that distills the wake-phase teacher into the slow adapter against a frozen pre-sleep snapshot. On a six-domain FineWeb-Edu stream with Qwen3.5-0.8B over three seeds, the method reached an average final perplexity of 16.25 ± 0.16 versus 16.56 ± 0.21 for LoRA (paired t-test on seeds, p = 0.0087, n = 3, 2 degrees of freedom). Average forgetting, clipped at zero, was 0.01 ± 0.01% versus 1.96 ± 0.32% for LoRA. Evaluation disabled the apical branches. On a higher-shift six-task benchmark (single seed), forgetting was 4.97% versus 40.28% for LoRA, but a DER baseline reached comparable perplexity (11.91 vs 11.93) with higher forgetting (7.53%). Single-seed ablations suggest the frozen-teacher snapshot is necessary, while surprisal-based replay selection showed no advantage over random replay. [TODO: final seed count; 2B baselines; re-evaluation of the no-sleep ablation with dendrites OFF.]
+Sequential adaptation of language models overwrites earlier domains, the stability–plasticity problem. We study a preliminary two-compartment design that augments a frozen MLP with (i) a rank-4 slow adapter (basal compartment), (ii) a bank of 8 gated apical branches with top-2 routing, trained during wake, (iii) a surprisal-gated replay buffer, and (iv) an end-of-task sleep phase that distills the wake-phase teacher into the slow adapter against a frozen pre-sleep snapshot. On a six-domain FineWeb-Edu stream with Qwen3.5-0.8B over three seeds, the method reached an average final perplexity of 16.25 ± 0.16 versus 16.56 ± 0.21 for LoRA (paired t-test on seeds, p = 0.0087, n = 3, 2 degrees of freedom). Average forgetting, clipped at zero, was 0.01 ± 0.01% versus 1.96 ± 0.32% for LoRA. Evaluation disabled the apical branches. On a higher-shift six-task benchmark (single seed), forgetting was 4.97% versus 40.28% for LoRA, but a DER baseline reached comparable perplexity (11.91 vs 11.93) with higher forgetting (7.53%). Single-seed ablations suggest the frozen-teacher snapshot is necessary, while surprisal-based replay selection showed no advantage over random replay.
 
 > Drafting notes: about 200 words. Keep the seed count and statistical caveats in the abstract when the numbers change.
 
@@ -98,6 +98,10 @@ The complementary-learning-systems framing [@mcclelland1995cls; @kumaran2016cls]
 ## 3 Method
 
 ### 3.1 Notation and overview
+
+![Figure 1](figures/fig1_architecture.png)
+
+**Figure 1.** Overview of the method. In wake, the apical bank is trained while the frozen MLP and the slow adapter stay fixed. At the end of each task, a sleep phase distills a frozen snapshot of the apical-ON model (teacher) into the slow adapter (student) using buffered sequences, with a cross-entropy anchor and an L2 anchor. Reported evaluations switch the apical branches off. Schematic drawn from the implementation in `src/models/`.
 
 Let $\mathbf{x} \in \mathbb{R}^{B \times T \times H}$ be the input to the MLP of a transformer block. The backbone is frozen. Only the wrapper (`TwoCompartmentFFN`, `src/models/dendritic_layer.py` L170) is trained. Training alternates between a **wake** phase (apical parameters updated on the task stream), a **sleep** phase (slow parameters updated from buffered episodes), and an **eval** phase (all parameters frozen, apical branches disabled).
 
@@ -232,7 +236,7 @@ The loader also drops a document whose tokenized length (non-padding positions) 
 | 5 | Japanese Wikipedia | `wikimedia/wikipedia` | `20231101.ja` |
 | 6 | German Wikipedia | `wikimedia/wikipedia` | `20231101.de` |
 
-Texts shorter than 80 characters or with fewer than 24 non-padding tokens are skipped. Samples are taken from the head of each stream (not random). Each task is formatted with a per-source template (`formatter`, L274–317). [TODO: confirm dataset licenses and terms of use for each source before submission.]
+Texts shorter than 80 characters or with fewer than 24 non-padding tokens are skipped. Samples are taken from the head of each stream (not random). Each task is formatted with a per-source template (`formatter`, L274–317). Dataset licenses are listed in the Reproducibility section.
 
 ### 4.3 Baselines
 
@@ -357,9 +361,13 @@ Two checks from existing JSON files address the open questions. (i) Anchor ablat
 | LoRA | 16.4675 | −0.0170 | 1.72 | +0.0665 | 6.221 |
 | EWC | 16.4796 | −0.0184 | 1.86 | +0.0679 | 7.639 |
 
-n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or less at seed 42 and are within the seed-to-seed spread of Table 1 (SD ≈ 0.16–0.21 for the LoRA-family methods; SI, DER and O-LoRA have no multi-seed run). Peak VRAM for dendritic varies across runs (9.68 GB at seed 123 and 11.16 GB at seed 42), and the reason is [TODO].
+n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or less at seed 42 and are within the seed-to-seed spread of Table 1 (SD ≈ 0.16–0.21 for the LoRA-family methods; SI, DER and O-LoRA have no multi-seed run). Peak VRAM for dendritic varies across runs (9.68 GB at seed 123 and 11.16 GB at seed 42), and we did not investigate the reason.
 
 ### 5.4 High-shift benchmark (Qwen3.5-0.8B, seed 42, n = 1)
+
+![Figure 2](figures/fig2_high_shift_heatmap.png)
+
+**Figure 2.** High-shift benchmark, Qwen3.5-0.8B, seed 42 (single run). Each cell is the change in perplexity on an earlier task, as a percentage of its perplexity right after that task was learned; rows are training stages and columns are evaluated tasks. Forgetting values in the panel titles are the clipped forgetting rates reported in this section's table. Data from `results_suite4_high_shift/final_results.json`.
 
 | Method | Avg Final PPL (↓) | BWT NLL (↑) | Forgetting % (↓, clipped) | FWT NLL (↑) | Wall-clock (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -410,6 +418,10 @@ n = 1 for every row. Differences among SI, DER and dendritic are 0.08 PPL or les
 ---
 
 ## 6 Ablations
+
+![Figure 3](figures/fig3_ablation.png)
+
+**Figure 3.** Ablations and controls, Qwen3.5-0.8B, FineWeb-Edu, seed 42 (single run per bar). Left: average final perplexity, with the axis truncated at 16.0 and the no-frozen-teacher bar off scale (27.52). Right: clipped forgetting rate. The hatched no-sleep bar was evaluated with apical branches ON and is not comparable to the others (§6). Data from `results_suite1_ablations`, `results_qwen35_0.8b` and `results_qwen35_0.8b_lora_replay`.
 
 Table 6.1 (Suite 1, Qwen3.5-0.8B, FineWeb-Edu, single seed 42, n = 1):
 
@@ -483,13 +495,13 @@ The evidence supports a preliminary claim and no stronger one. On a low-shift Fi
 
 ## Reproducibility, Data and Code Availability
 
-- **Code.** Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`. Tracked modifications exist (`.gitignore`, `HANDOFF.md`), and `notes/` and `papers/` are untracked. [TODO: commit hash and tag for each reported result; the results were produced at different commits (notes/02 §1 lists 206cc4d, 56b7960, f45ee3f, dff342f; current code confirmed for the guard in §3.3 only).]
+- **Code.** Licensed under MIT (`LICENSE`). Repository: `dendritic-swr` (public URL: https://github.com/KiraIch/dendritic-swr; the repository returned HTTP 200 without authentication when checked). Git HEAD at the time of this draft: `c4f9855`. Tracked modifications exist (`.gitignore`, `HANDOFF.md`), and `notes/` and `papers/` are untracked. [TODO: commit hash and tag for each reported result; the results were produced at different commits (notes/02 §1 lists 206cc4d, 56b7960, f45ee3f, dff342f; current code confirmed for the guard in §3.3 only).]
 - **Configs.** Default arguments are in `train.py` `parse_args` (L870–905). Each reported group was launched by a suite script in `scripts/`: `run_suite1_ablations_qwen35_0.8b.sh` (eight ablation and control methods), `run_suite2_baselines_qwen35_0.8b.sh` (O-LoRA, DER, SI), `run_suite3_multiseed_qwen35_0.8b.sh` (seeds 123 and 2026 for dendritic_swr, lora_replay, lora, ewc), `run_suite4_high_shift_qwen35_0.8b.sh` (`BENCHMARK=high_shift`, 1000 samples per task, seven methods) and `run_suite5_scaling_qwen35_2b.sh` (Qwen3.5-2B, four methods). The seed-42 0.8B main run and the lora_replay run used `run_qwen35_0.8b_l4.sh` and `run_lora_replay_qwen35_l4.sh`. [TODO: record the exact commit used for each run.]
 - **Results.** `results*/final_results.json` (per-method loss and PPL matrices, parameter counts, wall-clock, peak VRAM). Per-step logs in `results*/metrics.jsonl` and `train.log`. Checkpoints are not released (`.gitignore` excludes `*.pt`).
 - **Data.** FineWeb-Edu `sample-10BT` and six Hugging Face datasets for high_shift (§4.2). No raw data are redistributed. Licenses recorded from the Hugging Face dataset cards (see `papers/references.bib`): FineWeb-Edu ODC-By 1.0 (also subject to CommonCrawl terms), GSM8K MIT, PubMedQA MIT, Finance-Alpaca MIT, Wikipedia CC-BY-SA 3.0 and GFDL. The Python code-instructions dataset (`iamtarun/python_code_instructions_18k_alpaca`) has **no license stated** on its card and says it derives from another dataset, so its terms are not verified. [TODO: resolve or drop that dataset.]
-- **Models.** Qwen3.5-0.8B, Qwen3.5-2B, Qwen2.5-0.5B (Hugging Face). Qwen3.5-0.8B and Qwen3.5-2B are Apache-2.0 per their Hugging Face metadata; the Qwen2.5-0.5B license has not been checked [TODO].
+- **Models.** Qwen3.5-0.8B, Qwen3.5-2B, Qwen2.5-0.5B (Hugging Face). Qwen3.5-0.8B and Qwen3.5-2B are Apache-2.0 per their Hugging Face metadata; Qwen2.5-0.5B is Apache-2.0 per its Hugging Face metadata (checked 2026-12-08).
 - **Compute.** NVIDIA L4 (24 GB) via Google Colab; per-run wall-clock in the JSONs.
-- **Environment.** `pyproject.toml`, `requirements.txt`. `requirements.txt` uses lower bounds only (torch ≥ 2.2, transformers ≥ 4.44, datasets ≥ 2.20, accelerate ≥ 0.33), so the exact versions behind the reported runs are not recorded. [TODO: read them from the Colab run logs or a `pip freeze` of the runtime.]
+- **Environment.** `pyproject.toml`, `requirements.txt`. `requirements.txt` uses lower bounds only (torch ≥ 2.2, transformers ≥ 4.44, datasets ≥ 2.20, accelerate ≥ 0.33), so the exact versions behind the reported runs are not recorded. The training logs do not record package versions, so the versions cannot be reconstructed after the fact; future runs should log `pip freeze`.
 
 ---
 
@@ -588,9 +600,9 @@ Keys are from `papers/references.bib`. Entries marked [CITE-NEEDED] are not in t
 
 **Figures and tables**
 
-- [ ] Figure 1: architecture (wake: apical bank and gate; sleep: teacher snapshot, KL, CE, L2; eval: apical OFF).
-- [ ] Figure 2: high_shift 6×6 loss or forgetting heatmap for dendritic versus LoRA and DER (from `ppl_matrix`).
-- [ ] Figure 3: ablation bar chart with the no-sleep bar annotated as confounded, or removed.
+- [x] Figure 1 (`paper/figures/fig1_architecture.png`, script `scripts/make_paper_figures.py`): architecture (wake: apical bank and gate; sleep: teacher snapshot, KL, CE, L2; eval: apical OFF).
+- [x] Figure 2 (`fig2_high_shift_heatmap.png`): high_shift 6×6 loss or forgetting heatmap for dendritic versus LoRA and DER (from `ppl_matrix`).
+- [x] Figure 3 (`fig3_ablation.png`): ablation bar chart with the no-sleep bar annotated as confounded, or removed.
 - [ ] Table 1 (multi-seed), Table 2 (high_shift), Table 3 (2B), Table 4 (ablations), Table 5 (ON versus OFF), Table 6 (parameter budget).
 - [ ] Figure for low-shift loss matrix (optional).
 
@@ -607,7 +619,7 @@ Keys are from `papers/references.bib`. Entries marked [CITE-NEEDED] are not in t
 - [ ] No human participants or personal data. State this explicitly [TODO: confirm for each dataset].
 - [ ] Data availability statement: which datasets, where to obtain them, and which derived artifacts (JSON results) are released.
 - [ ] Dataset and model licenses recorded in Reproducibility; still open: the Python code-instructions dataset (no license) and Qwen2.5-0.5B.
-- [ ] Code license: the repository has **no LICENSE file**; choose one before posting [TODO].
+- [x] Code license: MIT `LICENSE` added (copyright ChiaAn Lin); change it if another license is preferred, and state it in Reproducibility.
 - [ ] Research Square posting policy and required statements (AI disclosure, data availability, competing interests) [TODO: check the current platform policy].
 
 **Language and style**
